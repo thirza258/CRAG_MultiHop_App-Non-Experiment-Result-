@@ -4,7 +4,7 @@
 
 English remains the canonical source. Localized routes use `/en/...`, `/zh-CN/...`, `/ja/...`, `/hi/...`, `/id/...`, `/es/...`, and `/ru/...`. The frontend still uses an SPA shell, so the production build creates a static HTML shell for each public route with its locale-specific title, description, canonical, robots policy, Open Graph locale, Twitter metadata, document language, and eligible hreflang links. Google can also update metadata after React loads.
 
-`npm run build` runs `scripts/generate-localized-seo.mjs`. It creates route directories in `dist/` and generates `dist/sitemap.xml` from page publication status. Private chat, login, error, and API routes are excluded. The sitemap omits `lastmod` because the repository does not track reliable per-page translation dates.
+`npm run build` runs `scripts/generate-localized-seo.mjs`. It creates route directories in `dist/` and generates `dist/sitemap.xml` from page indexability. It writes the same generated XML to `public/sitemap.xml` so the checked-in sitemap stays current; the SEO validator checks that both copies match. Private chat, login, error, and API routes are excluded. The sitemap omits `lastmod` because the repository does not track reliable per-page translation dates.
 
 The static route shells have an empty React root and rely on JavaScript for page copy. Social crawlers that do not execute JavaScript receive the correct metadata, while a crawler that requires fully rendered page text still needs server-side rendering or prerendered content. The current build does not provide that.
 

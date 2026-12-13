@@ -1,152 +1,766 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core pages -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://crag.nevatal.id/</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://crag.nevatal.id/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/about</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/features/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/features/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/features/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/features/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/features/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/features/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/features/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/features/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/privacy</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/how-it-works/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/terms</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/benchmarks/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/login</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Product & Architecture Sections -->
-  <url>
-    <loc>https://crag.nevatal.id/features</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/models/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/models/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/models/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/models/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/models/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/models/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/how-it-works</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/self-host/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/self-host/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/self-host/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/self-host/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/self-host/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/self-host/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/self-host/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/benchmarks</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/faq/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/models</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/self-host</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://crag.nevatal.id/en/docs/landing-page/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/landing-page/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/landing-page/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/faq</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Documentation Overview & Guides -->
-  <url>
-    <loc>https://crag.nevatal.id/docs</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://crag.nevatal.id/en/docs/account-creation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/account-creation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/account-creation/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/landing-page</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/document-ingestion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/document-ingestion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/document-ingestion/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/account-creation</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/initialization/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/initialization/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/initialization/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/document-ingestion</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/chat-interaction/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/chat-interaction/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/chat-interaction/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/initialization</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/deep-analysis/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/deep-analysis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/deep-analysis/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/chat-interaction</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/ground-truth/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/ground-truth/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/ground-truth/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/deep-analysis</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/hybrid-processing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/hybrid-processing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/hybrid-processing/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/ground-truth</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/scoring-results/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/scoring-results/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/scoring-results/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/hybrid-processing</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/sidebar-configuration/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/sidebar-configuration/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/sidebar-configuration/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/scoring-results</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/ground-truth-selection/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/ground-truth-selection/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/ground-truth-selection/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/sidebar-configuration</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/docs/evaluation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/docs/evaluation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/docs/evaluation/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/ground-truth-selection</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/about/" />
   </url>
   <url>
-    <loc>https://crag.nevatal.id/docs/evaluation</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crag.nevatal.id/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/privacy/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/terms/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/terms/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/terms/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/terms/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/features/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/features/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/features/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/features/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/features/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/features/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/features/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/features/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/how-it-works/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/benchmarks/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/models/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/models/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/models/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/models/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/models/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/models/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/self-host/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/self-host/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/self-host/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/self-host/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/self-host/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/self-host/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/self-host/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/faq/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/privacy/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/zh-CN/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/terms/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/terms/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/terms/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/terms/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/features/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/features/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/features/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/features/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/features/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/features/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/features/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/features/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/how-it-works/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/benchmarks/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/models/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/models/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/models/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/models/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/models/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/models/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/self-host/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/self-host/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/self-host/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/self-host/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/self-host/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/self-host/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/self-host/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/faq/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/privacy/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ja/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/terms/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/terms/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/terms/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/terms/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/features/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/features/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/features/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/features/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/features/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/features/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/features/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/features/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/how-it-works/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/benchmarks/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/models/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/models/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/models/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/models/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/models/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/models/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/self-host/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/self-host/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/self-host/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/self-host/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/self-host/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/self-host/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/self-host/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/faq/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/privacy/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/hi/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/terms/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/terms/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/terms/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/terms/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/features/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/features/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/features/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/features/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/features/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/features/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/features/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/features/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/how-it-works/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/benchmarks/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/models/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/models/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/models/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/models/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/models/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/models/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/self-host/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/self-host/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/self-host/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/self-host/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/self-host/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/self-host/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/self-host/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/faq/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/privacy/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/id/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/terms/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/terms/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/terms/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/terms/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/features/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/features/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/features/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/features/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/features/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/features/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/features/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/features/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/how-it-works/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/benchmarks/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/models/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/models/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/models/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/models/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/models/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/models/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/self-host/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/self-host/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/self-host/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/self-host/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/self-host/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/self-host/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/self-host/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/faq/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/privacy/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/es/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/terms/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/terms/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/terms/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/terms/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/features/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/features/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/features/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/features/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/features/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/features/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/features/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/features/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/how-it-works/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/benchmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/benchmarks/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/models/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/models/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/models/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/models/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/models/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/models/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/self-host/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/self-host/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/self-host/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/self-host/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/self-host/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/self-host/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/self-host/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/self-host/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/faq/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/privacy/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://crag.nevatal.id/ru/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://crag.nevatal.id/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://crag.nevatal.id/zh-CN/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://crag.nevatal.id/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://crag.nevatal.id/hi/terms/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://crag.nevatal.id/id/terms/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://crag.nevatal.id/es/terms/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://crag.nevatal.id/ru/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://crag.nevatal.id/en/terms/" />
   </url>
 </urlset>

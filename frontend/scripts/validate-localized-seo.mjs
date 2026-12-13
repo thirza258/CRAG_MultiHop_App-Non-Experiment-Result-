@@ -70,6 +70,8 @@ for (const locale of locales) {
 }
 
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+const sourceSitemap = await readFile(path.join(root, "public", "sitemap.xml"), "utf8");
+assert.equal(sourceSitemap, sitemap, "public sitemap is out of sync with the generated sitemap");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
 assert.equal(sitemapUrls.length, expectedSitemapCount, "sitemap count does not match published routes");
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "sitemap contains duplicate URLs");

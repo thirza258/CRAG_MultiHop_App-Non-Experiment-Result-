@@ -159,4 +159,5 @@ const sitemap = [
   "</urlset>",
 ].join("\n");
 await writeFile(path.join(dist, "sitemap.xml"), `${sitemap}\n`);
+await writeFile(path.join(root, "public", "sitemap.xml"), `${sitemap}\n`);
 console.log(`Generated localized route heads and sitemap entries for ${sitemapUrls.size} indexable pages.`);
