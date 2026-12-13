@@ -67,10 +67,16 @@ export function indexableLocalesFor(path: string): Locale[] {
   return LOCALES.filter((locale) => isPageIndexable(locale, key));
 }
 
+function localizedSeoPath(path: string, locale: Locale): string {
+  const url = new URL(localizedPath(path, locale), `${SITE_URL}/`);
+  if (!url.pathname.endsWith("/")) url.pathname += "/";
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 export function useSeo({ title, description, path, noindex = false, jsonLd }: SeoOptions) {
   const locale = useLocale();
   const { t } = useTranslation("seo");
-  const localizedPathname = localizedPath(path, locale);
+  const localizedPathname = localizedSeoPath(path, locale);
   const pageKey = routeKey(path);
   const canonicalPath = stripLocale(path);
   const docSlug = canonicalPath.match(/^\/docs\/([^/]+)/)?.[1];
@@ -106,9 +112,9 @@ export function useSeo({ title, description, path, noindex = false, jsonLd }: Se
     setLink("canonical", url);
     for (const link of document.head.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')) link.remove();
     for (const alternateLocale of indexableLocalesFor(path)) {
-      setLink("alternate", `${SITE_URL}${localizedPath(path, alternateLocale)}`, alternateLocale);
+      setLink("alternate", `${SITE_URL}${localizedSeoPath(path, alternateLocale)}`, alternateLocale);
     }
-    setLink("alternate", `${SITE_URL}${localizedPath(path, "en")}`, "x-default");
+    setLink("alternate", `${SITE_URL}${localizedSeoPath(path, "en")}`, "x-default");
 
     let scriptEl: HTMLScriptElement | null = null;
     const schema = jsonLd ?? {
@@ -119,7 +125,7 @@ export function useSeo({ title, description, path, noindex = false, jsonLd }: Se
       name: translatedTitle,
       description: translatedDescription,
       inLanguage: locale,
-      isPartOf: { "@id": `${SITE_URL}/#website` },
+      isPartOf: { "@id": `${SITE_URL}/${locale}/#website` },
     };
     scriptEl = document.createElement("script");
     scriptEl.type = "application/ld+json";

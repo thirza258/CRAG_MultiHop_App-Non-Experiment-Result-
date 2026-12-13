@@ -21,7 +21,7 @@ export const publicRoutes = [
 ];
 
 export function absoluteUrl(locale, route) {
-  const pathName = route.path === "/" ? `/${locale}/` : `/${locale}${route.path}`;
+  const pathName = route.path === "/" ? `/${locale}/` : `/${locale}${route.path}/`;
   return `${siteUrl}${pathName}`;
 }
 
