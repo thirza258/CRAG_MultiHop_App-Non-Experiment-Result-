@@ -1,0 +1,16 @@
+{
+  "contextDetails": "Detail konteks",
+  "documentList": "Daftar dokumen",
+  "itemCount_other": "{{count}} item",
+  "uploadPrompt": "Unggah dokumen dengan tombol lampiran untuk memulai.",
+  "status.pending": "Menunggu",
+  "status.indexing": "Mengindeks",
+  "status.ready": "Siap",
+  "status.failed": "Gagal",
+  "unknown": "Tidak diketahui",
+  "deleteDocument": "Hapus dokumen",
+  "confirmDelete": "Yakin ingin menghapus “{{name}}”?",
+  "recentHistory": "Riwayat terbaru",
+  "noHistory": "Belum ada riwayat.",
+  "chat": "Obrolan"
+}

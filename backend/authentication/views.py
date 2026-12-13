@@ -16,12 +16,14 @@ class SignUpView(GenericAPIView):
 
             email = serializer.validated_data["EMAIL"]
             username = serializer.validated_data["USERNAME"]
+            language = serializer.validated_data.get("LANGUAGE")
 
             user, created = GuestUser.objects.get_or_create(
                 email=email,
                 username=username,
+                defaults={"preferred_language": language or "en"},
             )
-            
+
             response_dict = {
                 "response": "User created successfully!" if created else "User already exists",
                 "username": username,

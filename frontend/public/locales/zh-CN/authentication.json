@@ -1,0 +1,10 @@
+{
+  "missingFields": "请输入用户名和电子邮箱。",
+  "signUpFailed": "注册失败。",
+  "signIn": "登录",
+  "researchBuild": "CRAG MultiHop RAG — 研究版本",
+  "username": "用户名",
+  "email": "电子邮箱",
+  "login": "登录",
+  "goBack": "返回"
+}

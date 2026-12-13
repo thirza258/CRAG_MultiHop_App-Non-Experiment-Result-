@@ -1,0 +1,36 @@
+{
+  "backHome": "返回首页",
+  "privacyTitle": "隐私政策",
+  "termsTitle": "服务条款",
+  "effectiveDate": "CRAG Multi-Hop RAG 平台 · 生效日期：2026年11月",
+  "privacy": {
+    "hostingHeading": "1. 100% 自托管与本地数据隔离",
+    "hostingBody": "CRAG Multi-Hop 是一款开源、完全自托管的纠正式检索增强生成引擎。所有上传的 PDF 文档、提取出的文本片段、存储在 ChromaDB 中的向量嵌入、会话日志和评估指标，都仅保存在您自行托管的服务器上。",
+    "telemetryBody": "本平台不包含遥测、跟踪信标、跨站分析或数据变现流程。未经您明确操作，研究语料不会离开自托管数据库的边界。",
+    "providerHeading": "2. AI 推理与 OpenRouter 服务商说明",
+    "providerBody": "在拆分查询、执行多跳推理、纠正性评估来源或合成最终回答时，后端会通过 OpenRouter 调用大型语言模型。",
+    "architectureLead": "在此架构下：",
+    "promptTransfer": "只有提示词以及回答问题所需的最少检索上下文片段会通过 TLS 传输至 OpenRouter 的 API 端点。",
+    "databaseTransfer": "您的整个私人文档数据库不会与外部模型服务商同步或共享。",
+    "providerPolicies": "上游 AI 服务商政策",
+    "providerPrivacyLink": "OpenRouter 隐私政策",
+    "providerTermsLink": "OpenRouter 服务条款",
+    "storageHeading": "3. 文档与缓存管理",
+    "storageBody": "文档上传内容和中间向量表示存储在容器化的本地卷中。管理员可随时通过项目命令清空向量数据库或刷新索引。",
+    "contactHeading": "4. 隐私联系信息",
+    "contactBody": "如有数据隐私或服务器运维方面的问题，请通过以下方式联系我们："
+  },
+  "terms": {
+    "acceptanceHeading": "1. 接受条款",
+    "acceptanceBody": "使用此自托管的 CRAG Multi-Hop 实例，即表示您同意遵守本服务条款。本软件用于研究、文档评估和技术探索。",
+    "aiHeading": "2. AI 输出与学术声明",
+    "aiBody": "多跳流程生成的回答、引文和评估指标由人工智能驱动，必须对照来源文献进行核实。",
+    "verificationBody": "维护者不保证结果完全没有幻觉，也不保证其在科学上绝对正确。请务必将提供的片段引用与原始来源文稿交叉核对。",
+    "useHeading": "3. 可接受的使用方式",
+    "useBody": "除非具备相应合规控制措施，否则您不得使用此流程处理机密的个人健康信息；也不得提交旨在违反 OpenRouter 服务条款所述上游模型服务商政策的查询。",
+    "warrantyHeading": "4. 免责声明",
+    "warrantyBody": "本应用按“现状”提供，不附带任何形式的保证。在任何情况下，作者或版权持有人均不对任何索赔、损害或其他责任承担责任。",
+    "contactHeading": "5. 条款联系信息",
+    "contactBody": "如对使用条款有疑问，请联系："
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "backHome": "Kembali ke beranda",
+  "privacyTitle": "Kebijakan Privasi",
+  "termsTitle": "Ketentuan Layanan",
+  "effectiveDate": "Platform CRAG Multi-Hop RAG · Berlaku November 2026",
+  "privacy": {
+    "hostingHeading": "1. Sepenuhnya Dihosting Sendiri dan Isolasi Data Lokal",
+    "hostingBody": "CRAG Multi-Hop adalah mesin corrective retrieval-augmented generation yang bersifat open-source dan sepenuhnya dapat dihosting sendiri. Semua dokumen PDF yang diunggah, potongan teks hasil ekstraksi, embedding vektor di ChromaDB, log sesi, dan metrik evaluasi hanya tersimpan di server yang Anda kelola sendiri.",
+    "telemetryBody": "Platform ini tidak menggunakan telemetri, pelacak, analitik lintas situs, atau proses monetisasi data. Korpus riset Anda tidak keluar dari batas basis data yang Anda kelola tanpa tindakan eksplisit dari Anda.",
+    "providerHeading": "2. Inferensi AI dan Informasi Penyedia OpenRouter",
+    "providerBody": "Untuk menguraikan kueri, menjalankan penalaran multi-hop, mengevaluasi sumber secara korektif, atau menyusun jawaban akhir, backend berinteraksi dengan model bahasa besar melalui OpenRouter.",
+    "architectureLead": "Dalam arsitektur ini:",
+    "promptTransfer": "Hanya prompt dan potongan konteks hasil retrieval seminimal mungkin yang diperlukan untuk menjawab kueri dikirim melalui TLS ke endpoint API OpenRouter.",
+    "databaseTransfer": "Seluruh basis data dokumen pribadi Anda tidak disinkronkan atau dibagikan kepada penyedia model eksternal.",
+    "providerPolicies": "Kebijakan Penyedia AI Eksternal",
+    "providerPrivacyLink": "Kebijakan Privasi OpenRouter",
+    "providerTermsLink": "Ketentuan Layanan OpenRouter",
+    "storageHeading": "3. Pengelolaan Dokumen dan Cache",
+    "storageBody": "Dokumen yang diunggah dan representasi vektor perantara disimpan di volume lokal dalam kontainer. Administrator dapat mengosongkan basis data vektor atau menghapus indeks kapan saja melalui perintah proyek.",
+    "contactHeading": "4. Kontak Privasi",
+    "contactBody": "Untuk pertanyaan tentang privasi data atau pengoperasian server, hubungi:"
+  },
+  "terms": {
+    "acceptanceHeading": "1. Persetujuan Ketentuan",
+    "acceptanceBody": "Dengan menggunakan instance CRAG Multi-Hop yang dihosting sendiri ini, Anda setuju untuk mematuhi Ketentuan Layanan ini. Perangkat lunak ini ditujukan untuk riset, evaluasi dokumen, dan eksplorasi teknis.",
+    "aiHeading": "2. Hasil AI dan Pemberitahuan Akademis",
+    "aiBody": "Jawaban, kutipan, dan metrik evaluasi yang dihasilkan pipeline multi-hop didukung kecerdasan buatan dan harus diverifikasi terhadap sumber aslinya.",
+    "verificationBody": "Pengelola tidak menjamin bahwa hasilnya bebas halusinasi atau selalu benar secara ilmiah. Selalu cocokkan kutipan potongan yang diberikan dengan naskah sumber aslinya.",
+    "useHeading": "3. Penggunaan yang Dapat Diterima",
+    "useBody": "Anda setuju untuk tidak menggunakan pipeline ini guna memproses informasi kesehatan pribadi yang rahasia tanpa kontrol kepatuhan, dan tidak mengirim kueri yang dirancang untuk melanggar kebijakan penyedia model hulu sebagaimana tercantum dalam Ketentuan Layanan OpenRouter.",
+    "warrantyHeading": "4. Penyangkalan Jaminan",
+    "warrantyBody": "Aplikasi ini disediakan “APA ADANYA” tanpa jaminan apa pun. Penulis atau pemegang hak cipta tidak bertanggung jawab atas klaim, kerugian, atau tanggung jawab lainnya.",
+    "contactHeading": "5. Kontak Ketentuan",
+    "contactBody": "Untuk pertanyaan tentang ketentuan penggunaan, hubungi:"
+  }
+}

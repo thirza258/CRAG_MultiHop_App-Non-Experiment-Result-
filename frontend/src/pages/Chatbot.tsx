@@ -11,6 +11,8 @@ import { generateChatStream, ChatStream } from "../services/websocket";
 import { useSeo } from "../lib/seo";
 import { usePipelineConfig } from "../context/PipelineConfigContext";
 import { useApiKeys } from "../context/ApiKeysContext";
+import { useTranslation } from "react-i18next";
+import { localizedPath, useLocale } from "../i18n/locales";
 
 function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -28,6 +30,8 @@ function Chatbot() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const navigate = useNavigate();
+  const locale = useLocale();
+  const { t } = useTranslation("chat");
   const { config: pipelineConfig, setConfig } = usePipelineConfig();
   const { keysForRequest } = useApiKeys();
 
@@ -51,9 +55,9 @@ function Chatbot() {
   useEffect(() => {
     const username = localStorage.getItem("username");
     if (!username) {
-      navigate("/login");
+      navigate(localizedPath("/login", locale));
     }
-  }, [navigate]);
+  }, [navigate, locale]);
 
   const resetModalInputs = () => {
     setFileLocal(null);
@@ -74,7 +78,7 @@ function Chatbot() {
   setMessages((prev) => [...prev, userMessage]);
   setInput("");
   setChatLoading(true);
-  setStatusText("Starting...");
+  setStatusText(t("starting", { defaultValue: "Starting…" }));
 
   const username = localStorage.getItem("username") || "";
 
@@ -106,7 +110,7 @@ function Chatbot() {
     (errorMsg) => {
       setMessages((prev) => [...prev, {
         user: "bot",
-        text: errorMsg || "Sorry, something went wrong.",
+        text: errorMsg || t("queryFailed"),
       }]);
       setStatusText("");
       setChatLoading(false);
@@ -115,6 +119,17 @@ function Chatbot() {
     configRef.current,
     // keys — a separate top-level field, never folded into config
     keysRef.current(),
+    locale,
+    {
+      connectionFailed: t("connectionFailed"),
+      connectionTimedOut: t("connectionTimedOut"),
+      answerTimedOut: t("answerTimedOut"),
+      invalidResponse: t("invalidResponse"),
+      answerMissing: t("answerMissing"),
+      queryFailed: t("queryFailed"),
+      reconnecting: (attempt, max) => t("reconnecting", { attempt, max }),
+      connectionLost: t("connectionLost"),
+    },
   );
   wsRef.current = ws;
 };
@@ -158,7 +173,7 @@ useEffect(() => {
 
   const handleModalSubmit = async () => {
     if (!fileLocal && !url.trim() && !textInput.trim()) {
-      alert("Please upload a file, enter a URL, or paste text.");
+    alert(t("chooseContent", { defaultValue: "Please upload a file, enter a URL, or paste text." }));
       return;
     }
 
@@ -168,10 +183,10 @@ useEffect(() => {
     let payload: SubmitPayload;
 
     if (fileLocal) {
-      userMessageText = `Uploaded file: ${fileLocal.name}`;
+      userMessageText = t("uploadedFile", { name: fileLocal.name, defaultValue: `Uploaded file: ${fileLocal.name}` });
       payload = { type: "file", file: fileLocal };
     } else if (url) {
-      userMessageText = `Submitted URL: ${url}`;
+      userMessageText = t("submittedUrl", { url, defaultValue: `Submitted URL: ${url}` });
       payload = { type: "url", url };
     } else {
       userMessageText = textInput;
@@ -187,7 +202,7 @@ useEffect(() => {
 
     setIsModalOpen(false);
     setModalSubmitting(true);
-    setStatusText("Uploading document…");
+    setStatusText(t("uploadingDocument", { defaultValue: "Uploading document…" }));
     const controller = new AbortController();
     uploadRef.current = controller;
 
@@ -223,7 +238,7 @@ useEffect(() => {
       if (controller.signal.aborted) return;
       documentsChanged();
       await service.waitForDocument(response.data, username, (document) => {
-        setStatusText(document.status === "pending" ? "Waiting for indexing to start…" : "Indexing your document…");
+        setStatusText(document.status === "pending" ? t("waitingForIndexing", { defaultValue: "Waiting for indexing to start…" }) : t("indexingDocument", { defaultValue: "Indexing your document…" }));
       }, controller.signal);
       // An upload makes the intent to chat with the user's documents explicit.
       setConfig({ corpus: "user" });
@@ -231,7 +246,7 @@ useEffect(() => {
       resetModalInputs();
       setMessages((prev) => [...prev, {
         user: "bot",
-        text: `“${response.data.name}” is ready. Ask a question about your document.`,
+        text: t("documentReady", { name: response.data.name, defaultValue: `“${response.data.name}” is ready. Ask a question about your document.` }),
       }]);
     } catch (error) {
       if (controller.signal.aborted) return;
@@ -266,7 +281,7 @@ useEffect(() => {
         {(chatLoading || modalSubmitting) && (
           <div role="status" aria-live="polite" className="flex items-center gap-2 text-[hsl(var(--muted-foreground))] text-sm px-4 pb-2">
             <span className="animate-pulse">●</span>
-            <span>{statusText || "Thinking..."}</span>
+            <span>{statusText || t("thinking", { defaultValue: "Thinking…" })}</span>
           </div>
         )}
       </div>
@@ -278,8 +293,8 @@ useEffect(() => {
           onClick={() => setIsModalOpen(true)}
           disabled={chatLoading || modalSubmitting}
           className="mr-2 px-3 py-2 rounded bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))] hover:bg-[hsl(var(--secondary)/0.8)] transition-colors duration-200 disabled:opacity-50"
-          aria-label="Upload file, URL, or text"
-          title="Attach content"
+          aria-label={t("attachLabel", { defaultValue: "Upload file, URL, or text" })}
+          title={t("attachTitle", { defaultValue: "Attach content" })}
         >
           📎
         </button>
@@ -290,7 +305,7 @@ useEffect(() => {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && !chatLoading && !modalSubmitting && sendMessage()}
-          placeholder={modalSubmitting ? "Wait for your document to be ready…" : "Ask about your documents"}
+          placeholder={modalSubmitting ? t("waitForDocument", { defaultValue: "Wait for your document to be ready…" }) : t("askDocuments", { defaultValue: "Ask about your documents" })}
           disabled={chatLoading || modalSubmitting}
         />
         <button
@@ -302,7 +317,7 @@ useEffect(() => {
           onClick={sendMessage}
           disabled={chatLoading || modalSubmitting}
         >
-          {modalSubmitting ? "Indexing…" : chatLoading ? "Sending..." : "Send"}
+          {modalSubmitting ? t("indexing", { defaultValue: "Indexing…" }) : chatLoading ? t("sending", { defaultValue: "Sending…" }) : t("send", { defaultValue: "Send"})}
         </button>
       </div>
 
@@ -310,7 +325,7 @@ useEffect(() => {
       {isModalOpen && (
         <div className="fixed inset-0 bg-[hsl(var(--foreground))]/30 flex items-center justify-center z-50">
           <div className="bg-[hsl(var(--card))] rounded shadow-xl w-full max-w-md p-6 relative">
-            <h2 className="text-xl font-semibold mb-4">Attach Content</h2>
+            <h2 className="text-xl font-semibold mb-4">{t("attachContent", { defaultValue: "Attach Content" })}</h2>
             <div className="space-y-4">
               <FileUploadSection
                 inputRef={fileInputRef}
@@ -342,14 +357,14 @@ useEffect(() => {
                 disabled={modalSubmitting}
                 className="px-4 py-2 rounded bg-[hsl(var(--muted))] text-[hsl(var(--muted-foreground))]"
               >
-                Cancel
+                {t("cancel", { defaultValue: "Cancel" })}
               </button>
               <button
                 onClick={handleModalSubmit}
                 disabled={modalSubmitting || (!fileLocal && !url.trim() && !textInput.trim())}
                 className="px-4 py-2 rounded bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
               >
-                {modalSubmitting ? "Processing..." : "Submit"}
+                {modalSubmitting ? t("processing", { defaultValue: "Processing…" }) : t("submit", { defaultValue: "Submit" })}
               </button>
             </div>
           </div>

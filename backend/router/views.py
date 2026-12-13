@@ -29,13 +29,36 @@ from router.serializers import (
     InsertDataSerializer, 
     InsertTextSerializer, 
     InsertURLSerializer, 
-    QuerySerializer 
+    QuerySerializer,
+    LanguagePreferenceSerializer,
 )
 from common.schema import get_responses
 from chroma.chroma_settings import get_chroma_client
 
 
 logger = logging.getLogger(__name__)
+
+
+class LanguagePreferenceView(APIView):
+    """Read or update a guest profile's UI language preference."""
+
+    def get(self, request, username):
+        try:
+            user = GuestUser.objects.get(username=username)
+        except GuestUser.DoesNotExist:
+            return Response({"message": "User not found"}, status=status.HTTP_404_NOT_FOUND)
+        return Response({"language": user.preferred_language}, status=status.HTTP_200_OK)
+
+    def patch(self, request, username):
+        serializer = LanguagePreferenceSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            user = GuestUser.objects.get(username=username)
+        except GuestUser.DoesNotExist:
+            return Response({"message": "User not found"}, status=status.HTTP_404_NOT_FOUND)
+        user.preferred_language = serializer.validated_data["language"]
+        user.save(update_fields=["preferred_language", "updated_at"])
+        return Response({"language": user.preferred_language}, status=status.HTTP_200_OK)
 
 
 def _runtime_token(serializer):

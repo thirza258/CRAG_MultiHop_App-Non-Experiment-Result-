@@ -5,6 +5,7 @@ import uuid
 class GuestUser(models.Model):
     email = models.EmailField(unique=True)
     username = models.CharField(max_length=255, unique=True)
+    preferred_language = models.CharField(max_length=5, default="en")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

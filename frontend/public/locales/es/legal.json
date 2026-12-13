@@ -1,0 +1,36 @@
+{
+  "backHome": "Volver al inicio",
+  "privacyTitle": "Política de privacidad",
+  "termsTitle": "Términos del servicio",
+  "effectiveDate": "Plataforma CRAG Multi-Hop RAG · Vigente desde noviembre de 2026",
+  "privacy": {
+    "hostingHeading": "1. Alojamiento propio e aislamiento local de los datos",
+    "hostingBody": "CRAG Multi-Hop es un motor de generación aumentada por recuperación correctiva, de código abierto y totalmente autogestionado. Todos los documentos PDF subidos, los fragmentos de texto extraídos, los embeddings vectoriales almacenados en ChromaDB, los registros de sesión y las métricas de evaluación permanecen exclusivamente en el servidor que alojas.",
+    "telemetryBody": "La plataforma no incluye telemetría, rastreadores, analítica entre sitios ni procesos de monetización de datos. El corpus de investigación no sale de los límites de la base de datos autogestionada sin una acción explícita del usuario.",
+    "providerHeading": "2. Inferencia de IA e información sobre OpenRouter",
+    "providerBody": "Para descomponer consultas, realizar razonamiento de varios pasos, evaluar fuentes de forma correctiva o sintetizar la respuesta final, el backend se comunica con modelos de lenguaje grandes a través de OpenRouter.",
+    "architectureLead": "Con esta arquitectura:",
+    "promptTransfer": "Solo se envían por TLS a los puntos de acceso de la API de OpenRouter el prompt y los fragmentos mínimos de contexto recuperado necesarios para responder la consulta.",
+    "databaseTransfer": "La base de datos completa de documentos privados no se sincroniza ni se comparte con proveedores externos de modelos.",
+    "providerPolicies": "Políticas del proveedor de IA externo",
+    "providerPrivacyLink": "Política de privacidad de OpenRouter",
+    "providerTermsLink": "Términos del servicio de OpenRouter",
+    "storageHeading": "3. Gestión de documentos y caché",
+    "storageBody": "Las subidas de documentos y las representaciones vectoriales intermedias se almacenan en volúmenes locales dentro de contenedores. Los administradores pueden vaciar la base de datos vectorial o borrar los índices en cualquier momento mediante los comandos del proyecto.",
+    "contactHeading": "4. Contacto sobre privacidad",
+    "contactBody": "Para consultas sobre privacidad de datos o funcionamiento del servidor, escríbenos a:"
+  },
+  "terms": {
+    "acceptanceHeading": "1. Aceptación de los términos",
+    "acceptanceBody": "Al utilizar esta instancia autogestionada de CRAG Multi-Hop, aceptas cumplir estos términos del servicio. Este software está destinado a la investigación, la evaluación de documentos y la exploración técnica.",
+    "aiHeading": "2. Resultados de IA y aviso académico",
+    "aiBody": "Las respuestas, citas y métricas de evaluación generadas por el proceso de varios pasos se basan en inteligencia artificial y deben verificarse con las fuentes originales.",
+    "verificationBody": "Las personas responsables del proyecto no garantizan que no haya alucinaciones ni que los resultados sean científicamente infalibles. Contrasta siempre las citas de fragmentos con los manuscritos originales.",
+    "useHeading": "3. Uso aceptable",
+    "useBody": "Aceptas no utilizar este proceso para tratar información confidencial de salud personal sin controles de cumplimiento, ni enviar consultas destinadas a infringir las políticas de los proveedores de modelos externos recogidas en los términos del servicio de OpenRouter.",
+    "warrantyHeading": "4. Exención de garantías",
+    "warrantyBody": "La aplicación se proporciona «TAL CUAL», sin garantías de ningún tipo. En ningún caso los autores o titulares de los derechos de autor serán responsables de reclamaciones, daños u otras responsabilidades.",
+    "contactHeading": "5. Contacto sobre los términos",
+    "contactBody": "Para consultas sobre las condiciones de uso, escribe a:"
+  }
+}

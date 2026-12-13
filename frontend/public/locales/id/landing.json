@@ -1,0 +1,282 @@
+{
+  "actions": {
+    "openChat": "Buka chat",
+    "startChat": "Mulai chat"
+  },
+  "hero": {
+    "tagline": "Sumber terbuka · Dapat dihosting sendiri · Berbasis benchmark MultiHop-RAG",
+    "title": "Corrective Multi-Hop RAG dengan pemeringkatan ulang",
+    "description": "Unggah PDF, kirim URL, atau tempel catatan Anda. Lalu ajukan pertanyaan yang sulit dijawab chatbot biasa—pertanyaan yang memerlukan dua atau tiga pencarian. Setiap jawaban dicari melalui dua metode, dinilai, diperbaiki jika konteksnya lemah, diperingkat ulang secara lokal, dan diberi skor kesetiaan pada sumber.",
+    "howItWorks": "Cara kerja",
+    "readDocs": "Baca dokumentasi",
+    "accountNote": "Tidak perlu kata sandi—masuk dengan nama pengguna dan email. Versi riset ini dihosting di"
+  },
+  "demo": {
+    "title": "Simulasi jejak pipeline langsung",
+    "running": "PIPELINE BERJALAN…",
+    "ready": "STREAM SIAP",
+    "queryLabel": "kueri",
+    "groundedAnswer": "Jawaban berbasis sumber & evaluasi RAGAs",
+    "evaluated": "Sudah dievaluasi",
+    "faithfulness": "Kesetiaan pada sumber",
+    "answerRelevancy": "Relevansi jawaban",
+    "sourceChunks": "Potongan sumber"
+  },
+  "sections": {
+    "home": "Beranda",
+    "atGlance": "Ringkasan"
+  },
+  "stats": {
+    "retrievers": {
+      "label": "retriever per kueri",
+      "sub": "embedding padat + BM25 jarang"
+    },
+    "hops": {
+      "label": "langkah penalaran",
+      "sub": "kueri diuraikan otomatis"
+    },
+    "localModels": {
+      "label": "model yang berjalan lokal",
+      "sub": "reranker + penilai retrieval"
+    },
+    "scores": {
+      "label": "skor per jawaban",
+      "sub": "kesetiaan sumber + relevansi jawaban"
+    }
+  },
+  "scenarios": {
+    "supplierRisk": {
+      "label": "Audit Risiko Pemasok",
+      "query": "Risiko pemasok apa yang sama-sama ditandai oleh kedua laporan, dan apa rekomendasi masing-masing?",
+      "stages": {
+        "hop": "Kueri diuraikan menjadi Langkah 1 (identifikasi pemasok) dan Langkah 2 (rekomendasi risiko)",
+        "retrieval": "Mengambil 4 potongan vektor + 4 kandidat kata kunci BM25",
+        "corrective": "Keputusan CRAG: ambigu (skor 0,883) → kueri diperjelas dengan istilah tambahan",
+        "reranking": "Jina-reranker-v3 mengurutkan ulang 8 kandidat dan memilih 4 potongan teratas",
+        "generation": "Menyusun perbandingan lintas laporan dengan sitasi potongan yang jelas",
+        "evaluation": "Kesetiaan sumber: 0,94 · Relevansi jawaban: 0,91"
+      },
+      "answer": "Audit Rantai Pasok Q3 (Dokumen A) dan Penilaian Risiko Vendor (Dokumen B) sama-sama menemukan ketergantungan pada satu pemasok untuk Komponen X. Dokumen A menyarankan mencari pemasok kedua dalam 90 hari, sedangkan Dokumen B menyarankan menambah stok pengaman sebesar 45%.",
+      "chunks": {
+        "first": "Dokumen A: Bagian 4.2 (Kerentanan Pemasok)",
+        "second": "Dokumen B: Paragraf 12 (Ketahanan Persediaan)"
+      }
+    },
+    "financialComparison": {
+      "label": "Perbandingan Keuangan",
+      "query": "Bagaimana perubahan margin operasional setelah pemindahan pabrik pada Q3?",
+      "stages": {
+        "hop": "Langkah 1 (tanggal pemindahan Q3) → Langkah 2 (margin operasional sebelum/sesudah)",
+        "retrieval": "Mengambil 4 kandidat vektor + 4 bagian yang cocok dari BM25",
+        "corrective": "Keputusan CRAG: benar (skor 0,942) → menyaring 2 bagian yang lemah",
+        "reranking": "Jina-reranker-v3 menilai 4 potongan teratas (skor reranking rata-rata 0,92)",
+        "generation": "Menyusun jawaban presisi berdasarkan data keuangan",
+        "evaluation": "Kesetiaan sumber: 0,96 · Relevansi jawaban: 0,94"
+      },
+      "answer": "Setelah pemindahan pabrik pada Q3, margin operasional sempat turun 1,8% pada Agustus akibat biaya persiapan transisi. Pada akhir Q3, margin pulih hingga 3,4% di atas acuan berkat pengeluaran tenaga kerja yang lebih rendah.",
+      "chunks": {
+        "first": "Laporan Keuangan Q3: Halaman 14 (Pemindahan belanja modal)",
+        "second": "Ringkasan Q3: Halaman 22 (Margin Operasional)"
+      }
+    },
+    "legalCompliance": {
+      "label": "Audit Kepatuhan Hukum",
+      "query": "Bandingkan ketentuan regulasi UE dan AS tentang penyimpanan data klien.",
+      "stages": {
+        "hop": "Langkah 1 (aturan retensi GDPR UE) → Langkah 2 (panduan CCPA/FTC AS)",
+        "retrieval": "Mengambil 4 bagian vektor + 4 bagian hukum dari BM25",
+        "corrective": "Keputusan CRAG: ambigu (skor 0,865) → memperluas istilah kueri",
+        "reranking": "Jina-reranker-v3 menghapus duplikat dan mengutamakan 4 klausul hukum",
+        "generation": "Menyusun tabel perbandingan kepatuhan secara berdampingan",
+        "evaluation": "Kesetiaan sumber: 0,92 · Relevansi jawaban: 0,89"
+      },
+      "answer": "Peraturan UE mewajibkan minimisasi data yang ketat dan penghapusan dalam 30 hari setelah permintaan, kecuali jika ada kewajiban penyimpanan hukum. Kebijakan AS mensyaratkan penyimpanan log transaksi keuangan selama 7 tahun untuk audit, sehingga mengesampingkan penghapusan lunak.",
+      "chunks": {
+        "first": "Adendum Privasi Data UE: Klausul 8",
+        "second": "Prosedur Operasi Standar Kepatuhan AS: Bagian 3.1"
+      }
+    }
+  },
+  "features": {
+    "heading": "Fungsi yang benar-benar tersedia",
+    "intro": "Enam hal membedakan aplikasi ini dari demo “chat dengan PDF”. Semuanya sudah berjalan di pipeline produksi, bukan sekadar rencana.",
+    "documents": {
+      "title": "Gunakan dokumen Anda sendiri",
+      "body": "Unggah PDF, kirim URL, atau tempel teks. Worker latar belakang mengekstrak teks, membaginya menjadi potongan tumpang tindih sekitar 500 karakter, membuat embedding, lalu menyimpannya di ChromaDB. Dokumen panjang tidak memblokir antarmuka."
+    },
+    "multiHop": {
+      "title": "Pertanyaan yang perlu beberapa pencarian",
+      "body": "Orkestrator multi-hop menentukan apakah pertanyaan perlu ditelusuri lebih lanjut, lalu menjalankan hingga tiga langkah berurutan. Tiap langkah menyusun kueri dari hasil sebelumnya dan berhenti lebih awal jika tidak ada informasi baru."
+    },
+    "corrective": {
+      "title": "Retrieval yang menilai dirinya sendiri",
+      "body": "Lapisan Corrective RAG menilai konteks sebagai benar, ambigu, atau salah. Potongan lemah pada konteks yang benar disingkirkan, konteks ambigu diperjelas dengan kueri yang diperluas, dan konteks yang kurang memadai memicu pencarian eksternal."
+    },
+    "reranking": {
+      "title": "Kandidat hybrid diurutkan ulang secara lokal",
+      "body": "Hasil dense dan sparse digabungkan dan dideduplikasi, lalu diurutkan ulang oleh jina-reranker-v3 di CPU atau GPU server. Tidak ada panggilan API reranking dan tidak ada biaya reranking per kueri."
+    },
+    "progress": {
+      "title": "Pantau pipeline saat berjalan",
+      "body": "Setiap tahap mengirim status ke browser lewat WebSocket: dense_retrieval, sparse_retrieval, corrective_pipeline, multi_hop_retrieval, reranking_pipeline, answer_generation, evaluation_start."
+    },
+    "audit": {
+      "title": "Jawaban yang dapat diperiksa",
+      "body": "Buka setiap jawaban untuk melihat potongan sumber yang mendasarinya serta skor kesetiaan dan relevansi dari RAGAs. Jawaban yang terdengar meyakinkan tetapi hanya punya sedikit dukungan akan terlihat."
+    }
+  },
+  "pipeline": {
+    "kicker": "Arsitektur Eksekusi Pipeline",
+    "heading": "Alur satu pertanyaan di dalam pipeline",
+    "intro": "Retrieval, koreksi, reranking, generation, dan evaluasi berjalan sebagai tahap terpisah. Aplikasi mengirim status langsung lewat WebSocket selama pemrosesan.",
+    "stage": "TAHAP {{current}} / {{total}}",
+    "previous": "← Tahap Sebelumnya",
+    "next": "Tahap Berikutnya →",
+    "baseCorpusNote": "Belum mengunggah apa pun? Kueri akan memakai koleksi dasar bersama—korpus berita MultiHop-RAG yang berisi sekitar 600 artikel—agar Anda bisa langsung melihat seluruh pipeline bekerja.",
+    "multiHop": {
+      "title": "Uraikan pertanyaan",
+      "body": "LLM menentukan apakah pertanyaan perlu lebih dari satu pencarian dan apa yang harus dicari terlebih dahulu. Hingga tiga langkah dijalankan berurutan; kueri penghubung tiap langkah dibuat dari potongan yang ditemukan sebelumnya."
+    },
+    "hybrid": {
+      "title": "Dua retrieval secara independen",
+      "body": "Kueri setiap langkah dicari sebagai embedding di koleksi ChromaDB dan sebagai kata kunci BM25 pada potongan yang sama, dengan stopword dihapus. Masing-masing mengembalikan 4 kandidat teratas."
+    },
+    "corrective": {
+      "title": "Nilai konteks dan perbaiki jika lemah",
+      "body": "Penilai multilingual-e5-small yang berjalan lokal membandingkan kueri dengan setiap potongan dan memberi label benar, ambigu, atau salah. Konteks ambigu diurai lalu disusun kembali; konteks salah beralih ke retrieval eksternal."
+    },
+    "reranking": {
+      "title": "Gabungkan, deduplikasi, urutkan ulang",
+      "body": "Kandidat dense dan sparse digabungkan menjadi satu daftar tanpa duplikat, lalu dinilai satu per satu terhadap kueri oleh jina-reranker-v3. Empat potongan terkuat menjadi konteks jawaban."
+    },
+    "answer": {
+      "title": "Buat jawaban",
+      "body": "Potongan yang tersisa dan pertanyaan Anda dikirim ke LLM pembuat jawaban, yang diminta menjawab berdasarkan konteks hasil retrieval, bukan hanya ingatan parametrisnya."
+    },
+    "evaluation": {
+      "title": "Nilai jawaban sebelum ditampilkan",
+      "body": "RAGAs memakai LLM sebagai penilai untuk mengukur kesetiaan sumber (apakah jawaban didukung potongan tersebut?) dan relevansi jawaban (apakah benar menjawab pertanyaan?). Kedua skor disertakan bersama jawaban."
+    }
+  },
+  "benchmarks": {
+    "kicker": "Kinerja empiris",
+    "heading": "Perbandingan benchmark: CRAG dan RAG naif",
+    "intro": "Diuji pada dataset MultiHop-RAG. CRAG multi-hop dengan reranking lokal mengungguli pencarian vektor satu langkah standar.",
+    "caption": "Perbandingan RAG naif, hybrid Dense+BM25, dan CRAG Multi-Hop RAG",
+    "metric": "Metrik Evaluasi",
+    "naive": "Satu Langkah Naif",
+    "hybrid": "Pencarian dense + BM25",
+    "crag": "CRAG beberapa langkah",
+    "improvement": "Peningkatan",
+    "multiHopAccuracy": "Akurasi Penalaran Multi-Hop",
+    "hallucinationReduction": "Penurunan Halusinasi",
+    "safer": "2,8 kali lebih aman",
+    "recall": "Recall Retrieval @ k=4",
+    "faithfulness": "Skor Kesetiaan Rata-rata"
+  },
+  "models": {
+    "heading": "Model yang digunakan dan lokasi eksekusinya",
+    "intro": "Dua model diunduh dan dijalankan di server; sisanya dipanggil melalui OpenRouter. Setiap retriever mengembalikan 4 potongan teratas, dan penilai korektif memakai ambang 0,91 / 0,87 untuk benar dan ambigu.",
+    "caption": "Model default untuk tiap tahap pipeline",
+    "role": "Peran",
+    "model": "Model AI",
+    "runs": "Berjalan di",
+    "localServer": "CPU/GPU Server Lokal",
+    "defaultsNote": "Inilah nilai default; masing-masing dapat diubah dengan mengedit satu baris di",
+    "query": "Penguraian dan penghubung kueri",
+    "embeddings": "Embedding",
+    "grading": "Penilaian retrieval (CRAG)",
+    "reranking": "Pemeringkatan ulang",
+    "answer": "Pembuatan jawaban",
+    "judge": "Penilai evaluasi",
+    "openRouter": "API OpenRouter",
+    "local": "Lokal"
+  },
+  "selfHost": {
+    "kicker": "Penyiapan Developer",
+    "heading": "Jalankan seluruh stack sendiri",
+    "intro": "Satu file Compose menjalankan API, worker pengindeksan, penyimpanan vektor, basis data, antrean, dan UI ini. Skrip deploy menjalankan tes backend terlebih dahulu dan tidak akan memulai layanan jika ada tes yang gagal.",
+    "requirements": {
+      "disk": "Docker dan Docker Compose v2, ruang disk sekitar 5 GB",
+      "apiKey": "Kunci API OpenRouter untuk embedding dan generation",
+      "memory": "RAM 4 GB cukup, 8 GB lebih leluasa; GPU dipakai jika tersedia",
+      "models": "Model lokal (~2 GB) diunduh otomatis saat pertama kali dijalankan"
+    },
+    "terminalTitle": "Terminal — penyiapan dengan 3 perintah",
+    "copied": "Tersalin!",
+    "copyCode": "Salin Kode",
+    "addApiKeyComment": "# tambahkan OPENROUTER_API_KEY",
+    "readmeNote": ". Panduan konfigurasi lengkap, port tiap layanan, dan pemecahan masalah tersedia di README repositori.",
+    "githubLink": "Lihat kode sumber di GitHub",
+    "localhostLead": "Aplikasi kemudian dapat diakses di"
+  },
+  "stack": {
+    "api": "REST API dan streaming WebSocket",
+    "worker": "Pengindeksan latar belakang dan peristiwa status",
+    "database": "Penyimpanan vektor dan data aplikasi",
+    "ui": "UI ini, disajikan oleh Nginx"
+  },
+  "scope": {
+    "heading": "Isi dan batasan build ini",
+    "isHeading": "Termasuk",
+    "is": {
+      "0": "Aplikasi web yang menjalankan pipeline riset: retrieval korektif, multi-hop, hybrid, dan reranking lokal.",
+      "1": "Transparan sejak awal: progres tiap tahap, potongan sumber setiap jawaban, dan dua skor evaluasi langsung.",
+      "2": "Dapat dihosting sepenuhnya sendiri; skrip deploy harus lolos tes backend terlebih dahulu."
+    },
+    "isntHeading": "Tidak termasuk",
+    "isnt": {
+      "0": "Bukan produk multi-tenant yang aman. Masuk hanya dengan nama pengguna dan email, tanpa kata sandi—jangan unggah dokumen rahasia.",
+      "1": "Bukan layanan tanpa dependensi eksternal: embedding, generation, dan penilai evaluasi memakai OpenRouter, yang memerlukan kredit saat Anda menghosting sendiri.",
+      "2": "Perangkat eksperimen offline tidak disertakan. Metrik retrieval seperti Hit Rate, MRR, dan MAP diukur secara offline pada benchmark MultiHop-RAG; aplikasi menampilkan metrik generation secara langsung."
+    }
+  },
+  "faq": {
+    "kicker": "Tanya Jawab",
+    "heading": "Pertanyaan yang sering diajukan",
+    "search": "Cari FAQ…",
+    "empty": "Tidak ada pertanyaan yang cocok.",
+    "categories": {
+      "all": "Semua",
+      "crag": "CRAG & pencarian multi-langkah",
+      "setup": "Penyiapan & Deployment",
+      "privacy": "Privasi & Model",
+      "evaluation": "Evaluasi"
+    }
+  },
+  "faqs": {
+    "whatIsCrag": {
+      "question": "Apa itu Corrective RAG (CRAG)?",
+      "answer": "Corrective RAG menambahkan tahap penilaian mandiri ke retrieval-augmented generation biasa. Sebelum jawaban dibuat, konteks hasil retrieval dinilai terhadap kueri: konteks kuat disaring hingga tersisa potongan terbaik, konteks yang meragukan diperjelas dengan menulis ulang kueri, dan konteks yang tidak memadai memicu pencarian eksternal. Tujuannya agar generator tidak menjawab dengan yakin berdasarkan bagian yang tidak relevan."
+    },
+    "multiHop": {
+      "question": "Apa yang membuat pertanyaan memerlukan multi-hop?",
+      "answer": "Pertanyaan multi-hop tidak dapat dijawab dari satu bagian saja—satu fakta diperlukan untuk menemukan fakta berikutnya, misalnya saat membandingkan dua entitas di dokumen berbeda. Aplikasi ini menguraikan pertanyaan seperti itu menjadi hingga tiga langkah retrieval berurutan dan memakai hasil tiap langkah untuk menyusun kueri berikutnya."
+    },
+    "uploads": {
+      "question": "Apa yang bisa saya unggah?",
+      "answer": "File PDF, URL publik (teks artikel yang dapat dibaca akan diekstrak dari halaman), atau teks yang ditempel langsung ke aplikasi. Setiap sumber dibagi menjadi potongan, dibuat embedding, lalu diindeks ke koleksi Anda sendiri. Sidebar mencantumkan semua dokumen yang ditambahkan."
+    },
+    "apiKey": {
+      "question": "Apakah perlu kunci API untuk hosting sendiri?",
+      "answer": "Tidak untuk memakai instance yang dihosting di crag.nevatal.id. Jika Anda menghosting sendiri dengan Docker Compose, diperlukan kunci API OpenRouter. Embedding, generation, dan penilai evaluasi memakai OpenRouter; reranker dan penilai retrieval diunduh dan dijalankan lokal di server Anda."
+    },
+    "documentStorage": {
+      "question": "Di mana dokumen saya disimpan?",
+      "answer": "File unggahan dan teks ekstraksi tersimpan di server aplikasi, vektor potongan di ChromaDB, dan percakapan di PostgreSQL. Build riset ini menggunakan nama pengguna dan email tanpa kata sandi. Anggap operator instance dapat melihat unggahan Anda dan jangan unggah materi rahasia."
+    },
+    "evaluation": {
+      "question": "Bagaimana kesetiaan sumber dan relevansi jawaban dihitung?",
+      "answer": "Keduanya dihitung dengan framework RAGAs menggunakan LLM sebagai penilai. Kesetiaan sumber memeriksa apakah setiap klaim didukung potongan retrieval; relevansi jawaban memeriksa apakah jawaban menanggapi pertanyaan. Skornya dari 0 sampai 1 dan tampil di bawah setiap jawaban."
+    },
+    "selfHost": {
+      "question": "Bisakah saya menjalankannya sendiri?",
+      "answer": "Bisa—seluruh stack ditentukan dalam satu file Docker Compose. Clone repositori, masukkan kunci API OpenRouter ke backend/.env, lalu jalankan ./deploy.sh. Skrip membangun image, menjalankan tes backend, memulai layanan, dan menunggu API dinyatakan sehat."
+    }
+  },
+  "cta": {
+    "heading": "Ajukan pertanyaan yang memerlukan dua pencarian",
+    "body": "Tambahkan dokumen, ajukan pertanyaan, dan lihat retrieval menilai dirinya sendiri sebelum menjawab.",
+    "docs": "Panduan langkah demi langkah"
+  }
+}

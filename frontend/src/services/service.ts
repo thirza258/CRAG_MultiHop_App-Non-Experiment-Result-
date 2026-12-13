@@ -41,10 +41,11 @@ const appendSettings = (formData: FormData, settings?: RequestSettings) => {
   }
 };
 
-const signUp = async (email: string, username: string) => {
+const signUp = async (email: string, username: string, language = "en") => {
     const response = await apiClient.post("/sign-up/", {
         "USERNAME": username,
         "EMAIL": email,
+        "LANGUAGE": language,
     },
     {
         headers: {
@@ -52,6 +53,23 @@ const signUp = async (email: string, username: string) => {
         },
     });
     return response.data;
+};
+
+const savePreferredLanguage = async (username: string, language: string) => {
+  const response = await apiClient.patch(
+    `/language/${encodeURIComponent(username)}/`,
+    { language },
+    jsonConfig,
+  );
+  return response.data;
+};
+
+const getPreferredLanguage = async (username: string) => {
+  const response = await apiClient.get(
+    `/language/${encodeURIComponent(username)}/`,
+    jsonConfig,
+  );
+  return response.data;
 };
 
 const submitFile = async ( 
@@ -238,6 +256,8 @@ export default {
     submitURL,
     cleanSystem,
     signUp,
+    savePreferredLanguage,
+    getPreferredLanguage,
     submitText,
     getConversation,
     getDocumentInfo,

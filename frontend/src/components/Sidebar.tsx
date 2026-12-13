@@ -4,9 +4,13 @@ import service, { DOCUMENTS_CHANGED, HISTORY_CHANGED, documentsChanged, errorMes
 import { FileMetadata, ConversationItem } from "../interface";
 import PipelineConfigPanel from "./settings/PipelineConfigPanel";
 import ApiKeysPanel from "./settings/ApiKeysPanel";
+import { useTranslation } from "react-i18next";
+import { localizedPath, useLocale, formatDate } from "../i18n/locales";
 
 const Sidebar: React.FC = () => {
   const navigate = useNavigate();
+  const locale = useLocale();
+  const { t } = useTranslation("sidebar");
   const [files, setFiles] = useState<FileMetadata[]>([]);
   const [history, setHistory] = useState<ConversationItem[]>([]);
   const usernameFromStorage = localStorage.getItem("username");
@@ -30,7 +34,7 @@ const Sidebar: React.FC = () => {
 
   const handleDeleteFile = async (fileId: number, fileName: string) => {
     if (!usernameFromStorage) return;
-    const confirmDelete = window.confirm(`Are you sure you want to delete "${fileName}"?`);
+    const confirmDelete = window.confirm(t("confirmDelete", { name: fileName, defaultValue: `Are you sure you want to delete "${fileName}"?` }));
     if (!confirmDelete) return;
 
     try {
@@ -45,7 +49,7 @@ const Sidebar: React.FC = () => {
 
   useEffect(() => {
     if (!usernameFromStorage) {
-      navigate("/login");
+      navigate(localizedPath("/login", locale));
       return;
     }
 
@@ -88,14 +92,14 @@ const Sidebar: React.FC = () => {
       window.removeEventListener(HISTORY_CHANGED, fetchData);
       window.clearInterval(timer);
     };
-  }, [usernameFromStorage, navigate]);
+  }, [usernameFromStorage, navigate, locale]);
 
 return (
   <div className="w-1/3 min-w-[300px] max-w-[400px] h-full flex flex-col border-r border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--card-foreground))] shadow-xl">
     {/* Header - fixed */}
     <div className="p-4 border-b border-[hsl(var(--border))] flex-shrink-0">
       <h2 className="text-xl font-bold tracking-tight text-[hsl(var(--foreground))]">
-        Context Details
+        {t("contextDetails", { defaultValue: "Context Details" })}
       </h2>
     </div>
 
@@ -114,17 +118,17 @@ return (
       <section>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
-            Document List
+            {t("documentList", { defaultValue: "Document List" })}
           </h3>
           <span className="text-xs text-[hsl(var(--muted-foreground))]">
-            {files?.length || 0} Items
+            {t("itemCount", { count: files?.length || 0, defaultValue: `${files?.length || 0} Items` })}
           </span>
         </div>
         <div>
           {!files?.length ? (
             <div className="p-4 rounded bg-[hsl(var(--muted))] border border-dashed border-[hsl(var(--border))] text-center">
               <p className="text-sm text-[hsl(var(--muted-foreground))]">
-                Upload a document using the attachment button to get started.
+                {t("uploadPrompt", { defaultValue: "Upload a document using the attachment button to get started." })}
               </p>
             </div>
           ) : (
@@ -135,14 +139,14 @@ return (
                   className="group flex items-center justify-between p-3 rounded bg-[hsl(var(--background))] border border-[hsl(var(--border))] hover:bg-[hsl(var(--muted))] transition-colors"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs capitalize text-[hsl(var(--muted-foreground))]">{file.status}</p>
+                    <p className="text-xs capitalize text-[hsl(var(--muted-foreground))]">{t(`status.${file.status}`, { defaultValue: file.status })}</p>
                     {file.error_message && <p role="alert" className="text-xs text-red-500">{file.error_message}</p>}
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-medium truncate" title={file.name}>
                         {file.name}
                       </span>
                       <span className="text-[10px] px-1.5 py-0.5 rounded bg-[hsl(var(--primary))/10] text-[hsl(var(--primary))] font-mono">
-                        {file.source_type || "Unknown"}
+                        {file.source_type || t("unknown", { defaultValue: "Unknown" })}
                       </span>
                     </div>
                   </div>
@@ -150,7 +154,7 @@ return (
                     onClick={() => handleDeleteFile(file.id, file.name)}
                     disabled={file.status === "pending" || file.status === "indexing"}
                     className="ml-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--destructive))] transition-colors flex-shrink-0"
-                    aria-label="Delete document"
+                    aria-label={t("deleteDocument", { defaultValue: "Delete document" })}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -184,16 +188,16 @@ return (
       <section>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
-            Recent History
+            {t("recentHistory", { defaultValue: "Recent History" })}
           </h3>
           <span className="text-xs text-[hsl(var(--muted-foreground))]">
-            {history?.length || 0} Items
+            {t("itemCount", { count: history?.length || 0, defaultValue: `${history?.length || 0} Items` })}
           </span>
         </div>
         <div>
           {!history?.length ? (
             <p className="text-sm text-[hsl(var(--muted-foreground))] italic">
-              No recent history.
+              {t("noHistory", { defaultValue: "No recent history." })}
             </p>
           ) : (
             <div className="space-y-2">
@@ -207,14 +211,14 @@ return (
                       {item.query}
                     </p>
                     <span className="text-[10px] bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-1 rounded text-[hsl(var(--muted-foreground))] whitespace-nowrap">
-                      Chat
+                      {t("chat", { defaultValue: "Chat" })}
                     </span>
                   </div>
                   <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1 line-clamp-2" title={item.response}>
                     {item.response}
                   </p>
                   <p className="text-[10px] text-[hsl(var(--muted-foreground))] mt-2 opacity-70">
-                    {item.created_at ? new Date(item.created_at).toLocaleString() : "Unknown"}
+                    {item.created_at ? formatDate(new Date(item.created_at), locale, { dateStyle: "medium", timeStyle: "short" }) : t("unknown", { defaultValue: "Unknown" })}
                   </p>
                 </div>
               ))}

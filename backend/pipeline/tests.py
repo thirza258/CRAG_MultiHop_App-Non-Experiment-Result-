@@ -251,6 +251,11 @@ class GenerateAnswerTests(unittest.TestCase):
         self.assertIn("alpha\n\nbeta", prompt)
         self.assertIn("Question: who wrote it?", prompt)
 
+    def test_non_english_locale_sets_the_answer_language(self):
+        self.pipeline._generate_answer("¿quién lo escribió?", ["evidence"], "es")
+
+        self.assertIn("Write the final answer in Spanish.", self._prompt())
+
     def test_reads_text_content_and_page_content_keys(self):
         self.pipeline._generate_answer(
             "q",
@@ -757,6 +762,15 @@ class RunCoreHealthyTests(unittest.TestCase):
 
         self.pipeline._run_core.assert_called_once_with(
             "who wrote it?", "bob", None, None, None
+        )
+
+    def test_run_forwards_a_non_english_language(self):
+        self.pipeline._run_core = mock.Mock(return_value={"answer": "x"})
+
+        self.pipeline.run("bob", "who wrote it?", language="es")
+
+        self.pipeline._run_core.assert_called_once_with(
+            "who wrote it?", "bob", None, None, None, language="es"
         )
 
 

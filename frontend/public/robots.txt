@@ -5,6 +5,10 @@ User-agent: *
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Disallow: /chat
 Disallow: /error
+Disallow: /login
+Disallow: /*/chat
+Disallow: /*/error
+Disallow: /*/login
 Disallow: /api/
 Disallow: /ws/
 

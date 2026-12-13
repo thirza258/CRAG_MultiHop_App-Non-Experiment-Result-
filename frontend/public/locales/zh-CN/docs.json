@@ -1,0 +1,90 @@
+{
+  "documentation": "使用文档",
+  "stepLabel": "步骤",
+  "seoTitle": "分步了解如何使用应用 | CRAG MultiHop RAG",
+  "seoDescription": "应用使用指南：了解平台、登录、添加 PDF、网址或文本，等待索引完成，再使用纠正式多跳检索提问并查看检索片段和评估分数。",
+  "seoStepDescription": "第 {{number}} 步：{{title}}。CRAG MultiHop RAG 流程的操作指南。",
+  "breadcrumbHome": "首页",
+  "pageTitle": "应用使用步骤",
+  "intro": "先了解平台并登录，再添加要阅读的内容，然后提出问题。下方每一步都会说明屏幕上的操作及背后的处理流程。",
+  "stepsNavigation": "文档步骤",
+  "allSteps": "所有步骤",
+  "directLink": "{{title}}的直达链接",
+  "directLinkTitle": "直达链接",
+  "openScreenshot": "打开完整尺寸截图：{{alt}}",
+  "viewFullSize": "查看原图",
+  "steps": {
+    "landing-page": {
+      "title": "平台概览与首页",
+      "shortTitle": "平台概览",
+      "description": "浏览首页，了解纠正式多跳 RAG 架构，体验交互式流程模拟器，开始对话或阅读文档。",
+      "imageAlt": "CRAG MultiHop RAG 首页和实时模拟器"
+    },
+    "account-creation": {
+      "title": "创建账户并登录",
+      "shortTitle": "创建账户",
+      "description": "创建用户名并填写电子邮箱。使用同一账户即可在不同设备上继续使用。",
+      "imageAlt": "登录界面"
+    },
+    "document-ingestion": {
+      "title": "添加文档",
+      "shortTitle": "添加文档",
+      "description": "输入 PDF 网址，或直接粘贴文本。系统会处理内容并将其加入知识库。",
+      "imageAlt": "PDF 上传界面"
+    },
+    "initialization": {
+      "title": "文档处理",
+      "shortTitle": "文档处理",
+      "description": "系统会处理 PDF。加载指示器表示文档正在解析并转换为向量。",
+      "imageAlt": "文档处理进度"
+    },
+    "chat-interaction": {
+      "title": "开始对话",
+      "shortTitle": "开始对话",
+      "description": "向聊天助手提问。默认情况下，系统会使用密集检索增强生成（Dense RAG）查找相关内容。",
+      "imageAlt": "聊天界面"
+    },
+    "deep-analysis": {
+      "title": "运行深入分析",
+      "shortTitle": "深入分析",
+      "description": "查看不同检索流程、文本分块设置的详细对比分析，以及各检索方式的分数。",
+      "imageAlt": "深入分析设置和流程对比"
+    },
+    "ground-truth": {
+      "title": "选择标准答案片段并提供回答",
+      "shortTitle": "标准答案片段",
+      "description": "在标准答案视图中检查检索到的文本片段，核实事实准确性，并与参考答案来源进行比对。",
+      "imageAlt": "标准答案选择和检索上下文"
+    },
+    "hybrid-processing": {
+      "title": "混合检索处理",
+      "shortTitle": "混合检索",
+      "description": "系统会在后台执行密集与稀疏混合检索，并进行重排，以提升结果准确性。",
+      "imageAlt": "混合检索设置"
+    },
+    "scoring-results": {
+      "title": "评分与结果",
+      "shortTitle": "评分与结果",
+      "description": "查看答案相关性和忠实度的实时评分，了解检索片段与问题的匹配程度。",
+      "imageAlt": "答案相关性和忠实度评分"
+    },
+    "sidebar-configuration": {
+      "title": "侧边栏设置",
+      "shortTitle": "侧边栏设置",
+      "description": "在侧边栏配置高级选项：多跳推理、纠正式 CRAG 评估、交叉编码器重排和自定义模型端点。",
+      "imageAlt": "侧边栏中的流程设置"
+    },
+    "ground-truth-selection": {
+      "title": "选择标准答案片段",
+      "shortTitle": "选择标准答案",
+      "description": "在标准答案视图中，选择你认为能够准确回答问题的文本片段。",
+      "imageAlt": "标准答案选择界面"
+    },
+    "evaluation": {
+      "title": "评估",
+      "shortTitle": "评估",
+      "description": "确定标准答案后，页面会显示与该答案对应的评估指标，供你分析。",
+      "imageAlt": "回答下方显示的评估指标"
+    }
+  }
+}

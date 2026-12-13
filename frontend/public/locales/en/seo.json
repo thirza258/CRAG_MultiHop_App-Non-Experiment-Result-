@@ -1,0 +1,61 @@
+{
+  "openGraphLocale": "en_US",
+  "imageAlt": "CRAG MultiHop RAG — corrective multi-hop retrieval with reranking",
+  "pages": {
+    "home": {
+      "title": "Corrective Multi-Hop RAG with Reranking | CRAG MultiHop RAG",
+      "description": "Chat with your PDFs, URLs and notes. Dense + BM25 retrieval, self-grading Corrective RAG, up to 3 query hops, local reranking and faithfulness scores on every answer.",
+      "keywords": "Corrective RAG, multi-hop RAG, document question answering, hybrid retrieval, BM25"
+    },
+    "features": {
+      "title": "Corrective Multi-Hop RAG Features | CRAG MultiHop RAG",
+      "description": "Explore hybrid retrieval, self-grading Corrective RAG, multi-hop question answering, local reranking and answer quality scores.",
+      "keywords": "Corrective RAG features, multi-hop document search, hybrid retrieval, reranking"
+    },
+    "howItWorks": {
+      "title": "How Corrective Multi-Hop RAG Works | CRAG MultiHop RAG",
+      "description": "Follow a question through hybrid retrieval, context grading, up to three retrieval hops, reranking and answer evaluation.",
+      "keywords": "how multi-hop RAG works, corrective retrieval augmented generation, RAG pipeline"
+    },
+    "benchmarks": {
+      "title": "MultiHop-RAG Benchmark and Evaluation | CRAG MultiHop RAG",
+      "description": "Learn about the MultiHop-RAG benchmark and the retrieval and answer quality metrics used to evaluate this research pipeline.",
+      "keywords": "MultiHop-RAG benchmark, RAG evaluation, retrieval metrics, answer faithfulness"
+    },
+    "models": {
+      "title": "Models Used by CRAG MultiHop RAG",
+      "description": "See which language, embedding, reranking and retrieval grading models power CRAG MultiHop RAG.",
+      "keywords": "RAG models, embedding models, local reranker, language models"
+    },
+    "selfHost": {
+      "title": "Self-Host CRAG MultiHop RAG | Setup Guide",
+      "description": "Run the CRAG MultiHop RAG research application on your own server with Docker Compose and configure its model provider.",
+      "keywords": "self-host RAG, deploy CRAG, Docker RAG application"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions | CRAG MultiHop RAG",
+      "description": "Answers to common questions about Corrective RAG, multi-hop retrieval, setup, privacy, models and evaluation.",
+      "keywords": "Corrective RAG FAQ, multi-hop RAG questions, RAG setup"
+    },
+    "about": {
+      "title": "About the Project | CRAG MultiHop RAG",
+      "description": "Research project combining hybrid retrieval and reranking, Corrective RAG self-grading, and multi-hop question decomposition.",
+      "keywords": "about CRAG MultiHop RAG, Corrective RAG research, MultiHop-RAG"
+    },
+    "docs": {
+      "title": "How to Use CRAG MultiHop RAG | Documentation",
+      "description": "A step-by-step guide to adding documents, asking questions and understanding retrieval results in CRAG MultiHop RAG.",
+      "keywords": "CRAG MultiHop RAG documentation, document question answering guide"
+    },
+    "privacy": {
+      "title": "Privacy Policy | CRAG MultiHop RAG",
+      "description": "Read how CRAG MultiHop RAG handles uploaded documents, model requests and application data.",
+      "keywords": "CRAG privacy policy, document data handling"
+    },
+    "terms": {
+      "title": "Terms of Service | CRAG MultiHop RAG",
+      "description": "Terms for using this research build of the CRAG MultiHop RAG application.",
+      "keywords": "CRAG terms of service, RAG application terms"
+    }
+  }
+}

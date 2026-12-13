@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Check, ChevronDown, Lock, Search, X } from "lucide-react";
 import { ModelOption } from "../../types/types";
 import { isValidModelId } from "../../context/PipelineConfigContext";
@@ -41,8 +42,6 @@ type ModelPickerProps = {
   onClearChoice?: () => void;
 };
 
-const SERVER_DEFAULT_LABEL = "Server default";
-
 /** How many rows to render at once — the filter is what narrows the list. */
 const MAX_VISIBLE = 60;
 
@@ -60,6 +59,8 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
   conflictingChoice,
   onClearChoice,
 }) => {
+  const { t } = useTranslation("settings");
+  const serverDefaultLabel = t("serverDefault");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -139,9 +140,9 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
           />
           <span
             className="min-w-0 flex-1 truncate font-mono text-xs text-[hsl(var(--foreground))]"
-            title={value || defaultLabel || SERVER_DEFAULT_LABEL}
+            title={value || defaultLabel || serverDefaultLabel}
           >
-            {value || defaultLabel || SERVER_DEFAULT_LABEL}
+            {value || defaultLabel || serverDefaultLabel}
           </span>
         </div>
         {lockedReason && (
@@ -152,8 +153,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
         {conflictingChoice && (
           <p className="mt-1 flex flex-wrap items-baseline gap-1 text-[11px] leading-snug text-[hsl(var(--muted-foreground))]">
             <span>
-              You have <span className="font-mono">{conflictingChoice}</span> saved,
-              which is being overridden on every query.
+              {t("conflictingChoice", { model: conflictingChoice })}
             </span>
             {onClearChoice && (
               <button
@@ -161,7 +161,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
                 onClick={onClearChoice}
                 className="underline decoration-dotted hover:text-[hsl(var(--primary))]"
               >
-                Drop it
+                {t("dropChoice")}
               </button>
             )}
           </p>
@@ -184,10 +184,10 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
             type="button"
             onClick={() => onChange("")}
             className="flex items-center gap-0.5 text-[10px] text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--primary))]"
-            title="Use the server's configured model"
+            title={t("useServerModelTitle")}
           >
             <X className="h-2.5 w-2.5" aria-hidden="true" />
-            Use default
+            {t("useDefault")}
           </button>
         )}
       </div>
@@ -210,7 +210,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
             }`}
             title={value || undefined}
           >
-            {value || SERVER_DEFAULT_LABEL}
+            {value || serverDefaultLabel}
           </span>
           {!value && defaultLabel && (
             <span className="block truncate font-mono text-[10px] text-[hsl(var(--muted-foreground))]">
@@ -254,7 +254,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
               type="text"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search models, or type an id"
+              placeholder={t("searchModelsPlaceholder")}
               className="w-full bg-transparent text-xs text-[hsl(var(--foreground))] outline-none placeholder:text-[hsl(var(--muted-foreground))]"
             />
           </div>
@@ -276,7 +276,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-[hsl(var(--foreground))]">
-                    {SERVER_DEFAULT_LABEL}
+                    {serverDefaultLabel}
                   </span>
                   {defaultLabel && (
                     <span className="block truncate font-mono text-[10px] text-[hsl(var(--muted-foreground))]">
@@ -302,7 +302,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
                       {trimmedQuery}
                     </span>
                     <span className="block text-[10px] text-[hsl(var(--muted-foreground))]">
-                      Use this id (not in the catalog)
+                      {t("useCustomModel")}
                     </span>
                   </span>
                 </button>
@@ -339,7 +339,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
                         {price && <span>{price}</span>}
                         {option.free && (
                           <span className="rounded bg-[hsl(var(--primary))]/10 px-1 text-[hsl(var(--primary))]">
-                            free
+                            {t("free")}
                           </span>
                         )}
                       </span>
@@ -352,15 +352,15 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
             {!filtered.length && !customIsOfferable && (
               <li className="px-2 py-2 text-[11px] leading-snug text-[hsl(var(--muted-foreground))]">
                 {options.length
-                  ? "No model matches that search."
-                  : "The model catalog is unavailable — type a full model id to use it."}
+                  ? t("noModelMatches")
+                  : t("modelCatalogMissing")}
               </li>
             )}
           </ul>
 
           {totalMatches > filtered.length && (
             <div className="border-t border-[hsl(var(--border))] px-2 py-1 text-[10px] text-[hsl(var(--muted-foreground))]">
-              Showing {filtered.length} of {totalMatches} — keep typing to narrow it down.
+              {t("showingModels", { shown: filtered.length, total: totalMatches })}
             </div>
           )}
         </div>

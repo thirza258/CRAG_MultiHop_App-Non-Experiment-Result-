@@ -1,0 +1,18 @@
+{
+  "contextDetails": "Detalles del contexto",
+  "documentList": "Lista de documentos",
+  "itemCount_one": "{{count}} elemento",
+  "itemCount_many": "{{count}} elementos",
+  "itemCount_other": "{{count}} elementos",
+  "uploadPrompt": "Sube un documento con el botón de adjuntar para empezar.",
+  "status.pending": "En espera",
+  "status.indexing": "Indexando",
+  "status.ready": "Listo",
+  "status.failed": "Error",
+  "unknown": "Desconocido",
+  "deleteDocument": "Eliminar documento",
+  "confirmDelete": "¿Quieres eliminar «{{name}}»?",
+  "recentHistory": "Historial reciente",
+  "noHistory": "No hay actividad reciente.",
+  "chat": "Chat"
+}

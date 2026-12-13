@@ -1,0 +1,90 @@
+{
+  "documentation": "Dokumentasi",
+  "stepLabel": "Langkah",
+  "seoTitle": "Panduan menggunakan aplikasi langkah demi langkah | CRAG MultiHop RAG",
+  "seoDescription": "Pelajari aplikasi ini: jelajahi platform, masuk, tambahkan PDF, URL, atau teks, tunggu pengindeksan, lalu ajukan pertanyaan dan lihat potongan hasil pencarian serta skor evaluasi.",
+  "seoStepDescription": "Langkah {{number}}: {{title}}. Panduan menggunakan pipeline CRAG MultiHop RAG.",
+  "breadcrumbHome": "Beranda",
+  "pageTitle": "Menggunakan aplikasi langkah demi langkah",
+  "intro": "Jelajahi platform, masuk, tambahkan konten untuk dibaca, lalu ajukan pertanyaan. Setiap langkah menjelaskan tampilan di layar dan proses yang berjalan di baliknya.",
+  "stepsNavigation": "Langkah dokumentasi",
+  "allSteps": "Semua langkah",
+  "directLink": "Tautan langsung ke {{title}}",
+  "directLinkTitle": "Tautan langsung",
+  "openScreenshot": "Buka tangkapan layar ukuran penuh: {{alt}}",
+  "viewFullSize": "Lihat ukuran penuh",
+  "steps": {
+    "landing-page": {
+      "title": "Gambaran Platform dan Halaman Beranda",
+      "shortTitle": "Gambaran Platform",
+      "description": "Jelajahi beranda untuk memahami arsitektur Corrective Multi-Hop RAG, mencoba simulator alur interaktif, dan mulai mengobrol atau membaca dokumentasi.",
+      "imageAlt": "Beranda CRAG MultiHop RAG dan simulator langsung"
+    },
+    "account-creation": {
+      "title": "Membuat Akun dan Masuk",
+      "shortTitle": "Membuat Akun",
+      "description": "Buat nama pengguna dan masukkan email. Dengan akun yang sama, Anda dapat melanjutkan sesi di berbagai perangkat.",
+      "imageAlt": "Layar masuk"
+    },
+    "document-ingestion": {
+      "title": "Menambahkan Dokumen",
+      "shortTitle": "Menambahkan Dokumen",
+      "description": "Masukkan URL PDF atau tempel teks secara langsung. Sistem menyiapkan konten untuk basis pengetahuan.",
+      "imageAlt": "Layar unggah PDF"
+    },
+    "initialization": {
+      "title": "Inisialisasi",
+      "shortTitle": "Inisialisasi",
+      "description": "Sistem memproses PDF Anda. Indikator pemuatan menunjukkan tahap pemrosesan dan pembuatan vektor.",
+      "imageAlt": "Indikator pemrosesan dokumen"
+    },
+    "chat-interaction": {
+      "title": "Berinteraksi lewat Obrolan",
+      "shortTitle": "Obrolan",
+      "description": "Ajukan pertanyaan kepada chatbot. Secara bawaan, chatbot menggunakan Dense RAG untuk mencari konteks yang relevan bagi jawaban.",
+      "imageAlt": "Antarmuka obrolan"
+    },
+    "deep-analysis": {
+      "title": "Menjalankan Analisis Mendalam",
+      "shortTitle": "Analisis Mendalam",
+      "description": "Periksa perbandingan terperinci antara pipeline pencarian, konfigurasi pemotongan teks, dan skor setiap metode pencarian.",
+      "imageAlt": "Pengaturan analisis mendalam dan perbandingan pipeline"
+    },
+    "ground-truth": {
+      "title": "Memilih Potongan Acuan dan Memberi Jawaban",
+      "shortTitle": "Potongan Acuan",
+      "description": "Di tampilan Ground Truth, periksa potongan teks hasil pencarian, pastikan faktanya, lalu bandingkan dengan sumber acuan.",
+      "imageAlt": "Pemilihan Ground Truth dan konteks hasil pencarian"
+    },
+    "hybrid-processing": {
+      "title": "Pemrosesan Hibrida",
+      "shortTitle": "Pemrosesan Hibrida",
+      "description": "Untuk meningkatkan akurasi, sistem menjalankan pencarian hibrida Dense dan Sparse serta pemeringkatan ulang di latar belakang.",
+      "imageAlt": "Pengaturan pencarian hibrida"
+    },
+    "scoring-results": {
+      "title": "Skor dan Hasil",
+      "shortTitle": "Skor dan Hasil",
+      "description": "Lihat skor relevansi dan kesetiaan jawaban secara langsung untuk mengetahui seberapa cocok potongan yang ditemukan dengan pertanyaan Anda.",
+      "imageAlt": "Skor relevansi dan kesetiaan jawaban"
+    },
+    "sidebar-configuration": {
+      "title": "Pengaturan Bilah Samping",
+      "shortTitle": "Pengaturan Bilah Samping",
+      "description": "Atur opsi lanjutan di bilah samping: penalaran multi-hop, penilaian Corrective CRAG, pemeringkat ulang cross-encoder, dan endpoint model kustom.",
+      "imageAlt": "Pengaturan pipeline di bilah samping"
+    },
+    "ground-truth-selection": {
+      "title": "Memilih Potongan Ground Truth",
+      "shortTitle": "Memilih Ground Truth",
+      "description": "Di tampilan Ground Truth, pilih potongan teks yang menurut Anda memuat jawaban yang benar.",
+      "imageAlt": "Layar pemilihan Ground Truth"
+    },
+    "evaluation": {
+      "title": "Evaluasi",
+      "shortTitle": "Evaluasi",
+      "description": "Setelah Ground Truth ditetapkan, metrik evaluasi terkait akan ditampilkan untuk dianalisis.",
+      "imageAlt": "Metrik evaluasi di bawah jawaban"
+    }
+  }
+}

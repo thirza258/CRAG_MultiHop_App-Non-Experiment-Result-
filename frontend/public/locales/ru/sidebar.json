@@ -1,0 +1,19 @@
+{
+  "contextDetails": "Сведения о контексте",
+  "documentList": "Список документов",
+  "itemCount_one": "{{count}} элемент",
+  "itemCount_few": "{{count}} элемента",
+  "itemCount_many": "{{count}} элементов",
+  "itemCount_other": "{{count}} элемента",
+  "uploadPrompt": "Чтобы начать, загрузите документ с помощью кнопки вложения.",
+  "status.pending": "Ожидание",
+  "status.indexing": "Индексация",
+  "status.ready": "Готово",
+  "status.failed": "Ошибка",
+  "unknown": "Неизвестно",
+  "deleteDocument": "Удалить документ",
+  "confirmDelete": "Удалить «{{name}}»?",
+  "recentHistory": "Недавние запросы",
+  "noHistory": "Недавних запросов нет.",
+  "chat": "Чат"
+}

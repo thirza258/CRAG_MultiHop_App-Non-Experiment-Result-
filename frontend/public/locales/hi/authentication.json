@@ -1,0 +1,10 @@
+{
+  "missingFields": "कृपया उपयोगकर्ता नाम और ईमेल दोनों दर्ज करें।",
+  "signUpFailed": "साइन अप नहीं हो सका।",
+  "signIn": "साइन इन करें",
+  "researchBuild": "CRAG MultiHop RAG — शोध संस्करण",
+  "username": "उपयोगकर्ता नाम",
+  "email": "ईमेल",
+  "login": "लॉग इन करें",
+  "goBack": "वापस जाएँ"
+}

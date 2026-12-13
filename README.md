@@ -15,6 +15,7 @@ Built as a research project on the **MultiHop-RAG** benchmark; ships with a full
 - [Configuration reference](#configuration-reference)
 - [Indexing the base dataset (optional)](#indexing-the-base-dataset-optional)
 - [Testing](#testing)
+- [Internationalization](#internationalization)
 - [Local development (without Docker)](#local-development-without-docker)
 - [Deploying to a server](#deploying-to-a-server)
 - [Troubleshooting](#troubleshooting)
@@ -385,7 +386,7 @@ The script is idempotent: it skips indexing when the collection is already popul
 
 ## Testing
 
-Frontend connection regression checks run with `cd frontend && npm test`; `npm run build` verifies TypeScript and the production bundle.
+Frontend locale-resolution and connection regression checks run with `cd frontend && npm test`; `npm run build` verifies translation catalogs, TypeScript, the production bundle, localized metadata, hreflang, JSON-LD, and the generated sitemap.
 
 Tests live **next to the code they cover**, and every one of them runs with no network, no API key and no PostgreSQL/Redis/ChromaDB server — all external calls are mocked.
 
@@ -399,6 +400,7 @@ Tests live **next to the code they cover**, and every one of them runs with no n
 | `sparse_rag/tests.py` | Tokenisation and stop words, BM25 ranking, lazy index loading. |
 | `hybrid_rag/tests.py`, `hybrid_rag/test_merge.py` | Reranker fallback; merge/dedup/truncate and the rerank-disabled path. |
 | `router/tests.py` | Every REST endpoint through the Django test client, including file-hash dedup on re-upload. |
+| `router/test_localization.py` | Guest language defaults, saving a supported locale, and rejecting unsupported locales. |
 | `router/test_document_flow.py` | Real file storage, PDF/text parsing, database and in-memory Chroma; 48 stage/retriever combinations, upload retries, corpus isolation, chunking/model pinning, deletion and concurrent request state. Remote model calls are fixtures. |
 | `router/test_tasks.py` | `build_index_task` status transitions, duplicate guards, retry on failure. |
 | `router/test_consumers.py` | The query websocket: the sidebar's `CONFIG` arriving at the pipeline intact. |
@@ -545,6 +547,16 @@ The Docker Compose setup runs as-is on any VPS with Docker installed — `./depl
 | Websocket disconnects / no streaming updates | Make sure you access the app through the frontend port (`5151`) — its Nginx config proxies `/ws/`. If behind your own proxy, it must forward websocket upgrade headers. |
 | Want a completely fresh start | `docker compose down -v && docker compose up -d --build` (deletes DB + vector data; downloaded models in `backend/models/` are kept). |
 | Corrupted model suspicion | Delete the model's folder in `backend/models/` (e.g. `backend/models/jinaai--jina-reranker-v3/`) and re-run the download script. |
+
+---
+
+## Internationalization
+
+The interface supports English, Simplified Chinese, Japanese, Hindi, Indonesian, Spanish, and Russian. Localized URLs use `/<locale>/...`; the language selector preserves the current page and stores anonymous preferences in the browser. Guest profile preferences are saved to the backend when available.
+
+See [INTERNATIONALIZATION.md](INTERNATIONALIZATION.md) for architecture and validation, [TRANSLATION_GUIDELINES.md](TRANSLATION_GUIDELINES.md) for terminology and review status, and [MULTILINGUAL_SEO.md](MULTILINGUAL_SEO.md) for metadata, indexability, and sitemap behavior. Run catalog validation with `cd frontend && npm run i18n:check`.
+
+The initial architecture and remaining hardcoded string inventory are recorded in [I18N_AUDIT.md](I18N_AUDIT.md).
 
 ---
 

@@ -1,0 +1,10 @@
+{
+  "missingFields": "Introduce tu nombre de usuario y tu correo electrónico.",
+  "signUpFailed": "No se pudo crear la cuenta.",
+  "signIn": "Iniciar sesión",
+  "researchBuild": "CRAG MultiHop RAG — versión de investigación",
+  "username": "Nombre de usuario",
+  "email": "Correo electrónico",
+  "login": "Entrar",
+  "goBack": "Volver"
+}

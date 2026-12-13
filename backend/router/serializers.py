@@ -82,3 +82,13 @@ class InsertTextSerializer(serializers.Serializer):
 class SignUpSerializer(serializers.Serializer):
     EMAIL = serializers.EmailField()
     USERNAME = serializers.CharField()
+    LANGUAGE = serializers.ChoiceField(
+        choices=("en", "zh-CN", "ja", "hi", "id", "es", "ru"),
+        required=False,
+    )
+
+
+class LanguagePreferenceSerializer(serializers.Serializer):
+    language = serializers.ChoiceField(
+        choices=("en", "zh-CN", "ja", "hi", "id", "es", "ru")
+    )

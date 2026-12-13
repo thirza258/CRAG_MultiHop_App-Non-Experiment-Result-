@@ -1,0 +1,16 @@
+{
+  "contextDetails": "上下文详情",
+  "documentList": "文档列表",
+  "itemCount_other": "{{count}} 项",
+  "uploadPrompt": "点击附件按钮上传文档即可开始。",
+  "status.pending": "等待中",
+  "status.indexing": "索引中",
+  "status.ready": "就绪",
+  "status.failed": "失败",
+  "unknown": "未知",
+  "deleteDocument": "删除文档",
+  "confirmDelete": "确定要删除“{{name}}”吗？",
+  "recentHistory": "最近记录",
+  "noHistory": "暂无记录。",
+  "chat": "聊天"
+}

@@ -72,6 +72,31 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Use installed system glyph fonts without downloading a remote font set. */
+  html:lang(zh-CN),
+  html:lang(zh-CN) body {
+    font-family: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+
+  html:lang(ja),
+  html:lang(ja) body {
+    font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  html:lang(hi),
+  html:lang(hi) body {
+    font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  :lang(hi),
+  :lang(zh-CN),
+  :lang(ja) {
+    overflow-wrap: anywhere;
+  }
+
   /* Figures line up in the metric tables and the score readouts. */
   table,
   [data-numeric] {

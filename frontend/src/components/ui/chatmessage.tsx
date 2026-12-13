@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import { ChatContextResponse } from "../../interface"; // adjust import path
+import { formatNumber, useLocale } from "../../i18n/locales";
 
 type ChatMessageProps = {
   user: "me" | "bot";
@@ -27,7 +29,12 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
   notices,
 }) => {
   const isMe = user === "me";
+  const { t } = useTranslation("chat");
+  const locale = useLocale();
   const [showContext, setShowContext] = useState(false);
+  const formatScore = (value: number | null) => value === null
+    ? t("notAvailable")
+    : formatNumber(value, locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
     <div className={`flex w-full mb-5 ${isMe ? "justify-end" : "justify-start"}`}>
@@ -60,16 +67,15 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
               className="flex items-center gap-1 text-xs text-[hsl(var(--primary))] hover:underline"
               aria-expanded={showContext}
             >
-              {showContext ? "▼" : "▶"} Retrieved context ({context.length} chunk
-              {context.length !== 1 && "s"})
+              {showContext ? "▼" : "▶"} {t("retrievedContext", { count: context.length })}
             </button>
             {showContext && (
               <div className="mt-2 max-h-60 space-y-3 overflow-y-auto text-xs">
                 {context.map((ctx, idx) => (
                   <div key={idx} className="border-l-2 border-[hsl(var(--border))] pl-3">
                     <div className="font-mono text-[11px] text-[hsl(var(--muted-foreground))]">
-                      {ctx.metadata?.title || ctx.metadata?.url || ctx.metadata?.username || "Source"}
-                      {ctx.metadata?.chunk_index !== undefined && ` · chunk ${ctx.metadata.chunk_index + 1}`}
+                      {ctx.metadata?.title || ctx.metadata?.url || ctx.metadata?.username || t("source")}
+                      {ctx.metadata?.chunk_index !== undefined && ` · ${t("chunk")} ${formatNumber(ctx.metadata.chunk_index + 1, locale)}`}
                     </div>
                     <p className="mt-1 line-clamp-3 text-[hsl(var(--muted-foreground))]">
                       {ctx.text.length > 200
@@ -86,15 +92,15 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
         {evaluation && (
           <dl className="flex gap-6 border-t border-[hsl(var(--border))] pt-2 text-xs text-[hsl(var(--muted-foreground))]">
             <div className="flex gap-1.5">
-              <dt>Answer relevancy</dt>
+              <dt>{t("answerRelevancy")}</dt>
               <dd className="font-medium text-[hsl(var(--foreground))]" data-numeric>
-                {evaluation.answer_relevancy?.toFixed(2) ?? "n/a"}
+                {formatScore(evaluation.answer_relevancy)}
               </dd>
             </div>
             <div className="flex gap-1.5">
-              <dt>Faithfulness</dt>
+              <dt>{t("faithfulness")}</dt>
               <dd className="font-medium text-[hsl(var(--foreground))]" data-numeric>
-                {evaluation.faithfulness?.toFixed(2) ?? "n/a"}
+                {formatScore(evaluation.faithfulness)}
               </dd>
             </div>
           </dl>

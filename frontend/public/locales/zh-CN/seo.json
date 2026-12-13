@@ -1,0 +1,61 @@
+{
+  "openGraphLocale": "zh_CN",
+  "imageAlt": "CRAG MultiHop RAG：纠正式多跳检索与重排",
+  "pages": {
+    "home": {
+      "title": "PDF 文档问答与多跳检索 | CRAG MultiHop RAG",
+      "description": "与 PDF、网址和笔记对话，并查看答案依据。结合密集检索、BM25、纠正式自评、最多三跳检索、本地重排和答案忠实度评分。",
+      "keywords": "与 PDF 对话, 向 PDF 提问, PDF 文档问答, 多跳检索, 混合检索, BM25"
+    },
+    "features": {
+      "title": "纠正式多跳 RAG 功能 | CRAG MultiHop RAG",
+      "description": "了解混合检索、纠正式自评、多跳文档问答、本地重排和答案质量评分。",
+      "keywords": "纠正式 RAG 功能, 多跳文档搜索, 混合检索, 文档重排"
+    },
+    "howItWorks": {
+      "title": "纠正式多跳 RAG 的工作原理 | CRAG MultiHop RAG",
+      "description": "了解问题如何经过混合检索、上下文评估、最多三跳检索、重排和答案评估。",
+      "keywords": "多跳 RAG 原理, 纠正式检索增强生成, RAG 流程"
+    },
+    "benchmarks": {
+      "title": "MultiHop-RAG 基准与评估 | CRAG MultiHop RAG",
+      "description": "了解 MultiHop-RAG 基准，以及用于评估检索和答案质量的指标。",
+      "keywords": "MultiHop-RAG 基准, RAG 评估, 检索指标, 答案忠实度"
+    },
+    "models": {
+      "title": "CRAG MultiHop RAG 使用的模型",
+      "description": "查看 CRAG MultiHop RAG 使用的语言模型、嵌入模型、重排模型和检索评估模型。",
+      "keywords": "RAG 模型, 嵌入模型, 本地重排模型, 大语言模型"
+    },
+    "selfHost": {
+      "title": "自行部署 CRAG MultiHop RAG | 配置指南",
+      "description": "使用 Docker Compose 在自己的服务器上运行 CRAG MultiHop RAG，并配置模型服务商。",
+      "keywords": "自行部署 RAG, CRAG 部署, Docker RAG 应用"
+    },
+    "faq": {
+      "title": "常见问题 | CRAG MultiHop RAG",
+      "description": "了解纠正式 RAG、多跳检索、部署、隐私、模型和评估的常见问题。",
+      "keywords": "纠正式 RAG 常见问题, 多跳 RAG, RAG 部署"
+    },
+    "about": {
+      "title": "项目介绍 | CRAG MultiHop RAG",
+      "description": "本研究项目结合混合检索与重排、纠正式 RAG 自评和多跳问题拆解。",
+      "keywords": "CRAG MultiHop RAG 项目, 纠正式 RAG 研究, MultiHop-RAG"
+    },
+    "docs": {
+      "title": "CRAG MultiHop RAG 使用文档",
+      "description": "分步了解如何添加文档、提出问题，以及查看和理解检索结果。",
+      "keywords": "CRAG MultiHop RAG 文档, 文档问答指南"
+    },
+    "privacy": {
+      "title": "隐私政策 | CRAG MultiHop RAG",
+      "description": "了解 CRAG MultiHop RAG 如何处理上传文档、模型请求和应用数据。",
+      "keywords": "CRAG 隐私政策, 文档数据处理"
+    },
+    "terms": {
+      "title": "服务条款 | CRAG MultiHop RAG",
+      "description": "使用 CRAG MultiHop RAG 研究版本的相关条款。",
+      "keywords": "CRAG 服务条款, RAG 应用条款"
+    }
+  }
+}

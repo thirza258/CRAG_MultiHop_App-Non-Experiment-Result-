@@ -1,0 +1,16 @@
+{
+  "contextDetails": "コンテキストの詳細",
+  "documentList": "ドキュメント一覧",
+  "itemCount_other": "{{count}} 件",
+  "uploadPrompt": "添付ボタンからドキュメントをアップロードしてください。",
+  "status.pending": "待機中",
+  "status.indexing": "インデックス作成中",
+  "status.ready": "準備完了",
+  "status.failed": "失敗",
+  "unknown": "不明",
+  "deleteDocument": "ドキュメントを削除",
+  "confirmDelete": "「{{name}}」を削除しますか？",
+  "recentHistory": "最近の履歴",
+  "noHistory": "履歴はありません。",
+  "chat": "チャット"
+}

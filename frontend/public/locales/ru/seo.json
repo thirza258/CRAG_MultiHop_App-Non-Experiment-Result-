@@ -1,0 +1,61 @@
+{
+  "openGraphLocale": "ru_RU",
+  "imageAlt": "CRAG MultiHop RAG — корректирующий многошаговый поиск с повторным ранжированием",
+  "pages": {
+    "home": {
+      "title": "Вопросы по PDF и поиск по документам | CRAG MultiHop RAG",
+      "description": "Задавайте вопросы по PDF, ссылкам и заметкам и получайте ответы на основе документов. Совмещайте плотный поиск и BM25, самопроверку Corrective RAG, до трёх этапов поиска и оценку точности ответов.",
+      "keywords": "ИИ-поиск по документам, вопросы по PDF, ответы по документам, многошаговый RAG, BM25"
+    },
+    "features": {
+      "title": "Возможности Corrective Multi-Hop RAG | CRAG MultiHop RAG",
+      "description": "Узнайте о гибридном поиске, самопроверке Corrective RAG, многошаговых ответах, локальном ранжировании и оценке качества.",
+      "keywords": "возможности Corrective RAG, многошаговый поиск по документам, гибридный поиск"
+    },
+    "howItWorks": {
+      "title": "Как работает Corrective Multi-Hop RAG | CRAG MultiHop RAG",
+      "description": "Проследите путь запроса через гибридный поиск, оценку контекста, до трёх этапов поиска, ранжирование и проверку ответа.",
+      "keywords": "как работает многошаговый RAG, Corrective RAG, конвейер RAG"
+    },
+    "benchmarks": {
+      "title": "Тест MultiHop-RAG и оценка качества | CRAG MultiHop RAG",
+      "description": "Ознакомьтесь с тестом MultiHop-RAG и метриками оценки поиска и качества ответов в исследовательском проекте.",
+      "keywords": "тест MultiHop-RAG, оценка RAG, метрики поиска, точность ответа"
+    },
+    "models": {
+      "title": "Модели в CRAG MultiHop RAG",
+      "description": "Список языковых и векторных моделей, средств ранжирования и оценки поиска, используемых в CRAG MultiHop RAG.",
+      "keywords": "модели RAG, векторные модели, локальное ранжирование, языковые модели"
+    },
+    "selfHost": {
+      "title": "Самостоятельное размещение CRAG MultiHop RAG | Настройка",
+      "description": "Запустите исследовательское приложение CRAG MultiHop RAG на своём сервере с помощью Docker Compose и настройте поставщика моделей.",
+      "keywords": "самостоятельный хостинг RAG, развёртывание CRAG, приложение RAG Docker"
+    },
+    "faq": {
+      "title": "Частые вопросы | CRAG MultiHop RAG",
+      "description": "Ответы на частые вопросы о Corrective RAG, многошаговом поиске, настройке, конфиденциальности, моделях и оценке.",
+      "keywords": "частые вопросы Corrective RAG, многошаговый RAG, настройка RAG"
+    },
+    "about": {
+      "title": "О проекте | CRAG MultiHop RAG",
+      "description": "Исследовательский проект объединяет гибридный поиск и ранжирование, самопроверку Corrective RAG и разбиение запросов на несколько шагов.",
+      "keywords": "проект CRAG MultiHop RAG, исследования Corrective RAG, MultiHop-RAG"
+    },
+    "docs": {
+      "title": "Как пользоваться CRAG MultiHop RAG | Документация",
+      "description": "Пошаговое руководство: добавление документов, вопросы и просмотр результатов поиска.",
+      "keywords": "документация CRAG MultiHop RAG, руководство по поиску в документах"
+    },
+    "privacy": {
+      "title": "Политика конфиденциальности | CRAG MultiHop RAG",
+      "description": "Узнайте, как CRAG MultiHop RAG обрабатывает загруженные документы, запросы к моделям и данные приложения.",
+      "keywords": "политика конфиденциальности CRAG, обработка документов"
+    },
+    "terms": {
+      "title": "Условия использования | CRAG MultiHop RAG",
+      "description": "Условия использования исследовательской версии приложения CRAG MultiHop RAG.",
+      "keywords": "условия CRAG, условия приложения RAG"
+    }
+  }
+}

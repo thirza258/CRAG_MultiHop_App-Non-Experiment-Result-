@@ -1,0 +1,61 @@
+{
+  "openGraphLocale": "ja_JP",
+  "imageAlt": "CRAG MultiHop RAG — Corrective Multi-Hop検索と再ランキング",
+  "pages": {
+    "home": {
+      "title": "PDF・文書に質問 | Corrective Multi-Hop RAG",
+      "description": "PDF、URL、メモに質問し、回答の根拠を確認できます。Dense検索とBM25、Corrective RAGによる自己評価、最大3段階の検索、ローカル再ランキング、回答の忠実度スコアを提供します。",
+      "keywords": "PDFに質問, 文書に質問, PDF 質問応答, マルチホップRAG, 文書検索, BM25"
+    },
+    "features": {
+      "title": "Corrective Multi-Hop RAGの機能 | CRAG MultiHop RAG",
+      "description": "ハイブリッド検索、Corrective RAGの自己評価、マルチホップ検索、ローカル再ランキング、回答品質スコアをご紹介します。",
+      "keywords": "Corrective RAG 機能, マルチホップ文書検索, ハイブリッド検索, 再ランキング"
+    },
+    "howItWorks": {
+      "title": "Corrective Multi-Hop RAGの仕組み | CRAG MultiHop RAG",
+      "description": "質問がハイブリッド検索、コンテキスト評価、最大3段階の検索、再ランキング、回答評価を経て処理される流れを紹介します。",
+      "keywords": "マルチホップRAG 仕組み, Corrective RAG, RAG パイプライン"
+    },
+    "benchmarks": {
+      "title": "MultiHop-RAGベンチマークと評価 | CRAG MultiHop RAG",
+      "description": "MultiHop-RAGベンチマークと、検索および回答品質の評価に用いる指標について説明します。",
+      "keywords": "MultiHop-RAG ベンチマーク, RAG 評価, 検索指標, 回答の忠実度"
+    },
+    "models": {
+      "title": "CRAG MultiHop RAGで使用するモデル",
+      "description": "言語モデル、埋め込みモデル、再ランキングモデル、検索評価モデルをご紹介します。",
+      "keywords": "RAG モデル, 埋め込みモデル, ローカル再ランキング, 言語モデル"
+    },
+    "selfHost": {
+      "title": "CRAG MultiHop RAGのセルフホスト | セットアップ",
+      "description": "Docker Composeを使ってCRAG MultiHop RAGを自分のサーバーで実行し、モデルプロバイダーを設定する方法を説明します。",
+      "keywords": "RAG セルフホスト, CRAG デプロイ, Docker RAG アプリ"
+    },
+    "faq": {
+      "title": "よくある質問 | CRAG MultiHop RAG",
+      "description": "Corrective RAG、マルチホップ検索、セットアップ、プライバシー、モデル、評価についてよくある質問に回答します。",
+      "keywords": "Corrective RAG よくある質問, マルチホップRAG, RAG セットアップ"
+    },
+    "about": {
+      "title": "プロジェクトについて | CRAG MultiHop RAG",
+      "description": "ハイブリッド検索と再ランキング、Corrective RAGの自己評価、マルチホップの質問分解を組み合わせた研究プロジェクトです。",
+      "keywords": "CRAG MultiHop RAG プロジェクト, Corrective RAG 研究, MultiHop-RAG"
+    },
+    "docs": {
+      "title": "CRAG MultiHop RAGの使い方 | ドキュメント",
+      "description": "ドキュメントの追加、質問、検索結果の確認方法をステップごとに説明します。",
+      "keywords": "CRAG MultiHop RAG ドキュメント, 文書質問応答 ガイド"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー | CRAG MultiHop RAG",
+      "description": "アップロードしたドキュメント、モデルへのリクエスト、アプリデータの取り扱いについて説明します。",
+      "keywords": "CRAG プライバシーポリシー, 文書データの取り扱い"
+    },
+    "terms": {
+      "title": "利用規約 | CRAG MultiHop RAG",
+      "description": "CRAG MultiHop RAGの研究用アプリを利用する際の規約です。",
+      "keywords": "CRAG 利用規約, RAG アプリ規約"
+    }
+  }
+}

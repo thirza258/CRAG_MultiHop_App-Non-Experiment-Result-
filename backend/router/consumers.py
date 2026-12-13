@@ -45,6 +45,9 @@ class QueryStreamConsumer(AsyncWebsocketConsumer):
             logger.info(f"Received WebSocket message: {api_keys_module.redact(data)}")
             username = data.get("USER")
             query    = data.get("QUERY")
+            language = data.get("LOCALE", "en")
+            if language not in {"en", "zh-CN", "ja", "hi", "id", "es", "ru"}:
+                language = "en"
             # Both normalised here rather than deeper in, so a malformed CONFIG or
             # KEYS block from any client degrades to the defaults (and the server's
             # own credentials) instead of failing the query.
@@ -85,9 +88,14 @@ class QueryStreamConsumer(AsyncWebsocketConsumer):
                     socket_connect_timeout=5, socket_timeout=10,
                 )
                 try:
-                    answer = get_registry().get_engine().run(
+                    engine = get_registry().get_engine()
+                    run_options = {}
+                    if language != "en":
+                        run_options["language"] = language
+                    answer = engine.run(
                         username, query, conversation_id=task_id,
                         config=pipeline_config, keys=api_keys,
+                        **run_options,
                     )
                     logger.info(f"RAG pipeline completed for task_id: {task_id}, answer: {answer}")
 

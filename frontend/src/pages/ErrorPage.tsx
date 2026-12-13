@@ -2,24 +2,29 @@ import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import type { ErrorState } from "../types/types";
 import { useSeo } from "../lib/seo";
+import { useTranslation } from "react-i18next";
+import { localizedPath, useLocale } from "../i18n/locales";
 
 
 const ErrorPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const locale = useLocale();
+  const { t } = useTranslation("common");
+  const state = location.state as ErrorState;
+  const status = state?.status || 404;
+  const pageTitle = t("pageNotFound");
+  const pageDescription = t("pageNotFoundMessage");
 
   useSeo({
-    title: "Page not found | CRAG MultiHop RAG",
-    description: "This page does not exist.",
+    title: `${pageTitle} | CRAG MultiHop RAG`,
+    description: pageDescription,
     path: location.pathname,
     noindex: true,
   });
 
-  const state = location.state as ErrorState;
-  
-  const status = state?.status || 404;
-  const error = state?.error || "Page Not Found";
-  const message = state?.message || "We couldn't find the page you were looking for.";
+  const error = state?.error || (status === 404 ? pageTitle : t("requestFailed"));
+  const message = state?.message || (status === 404 ? pageDescription : t("requestFailed"));
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-[hsl(var(--background))] text-[hsl(var(--foreground))]">
@@ -37,9 +42,9 @@ const ErrorPage: React.FC = () => {
         </p>
         <button
           className="mt-6 rounded bg-[hsl(var(--primary))] px-5 py-2 text-sm font-medium text-[hsl(var(--primary-foreground))] hover:opacity-90"
-          onClick={() => navigate("/")}
+          onClick={() => navigate(localizedPath("/", locale))}
         >
-          Back to Home
+          {t("backHome")}
         </button>
       </div>
     </div>

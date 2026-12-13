@@ -1,0 +1,61 @@
+{
+  "openGraphLocale": "hi_IN",
+  "imageAlt": "CRAG MultiHop RAG — Corrective Multi-Hop retrieval और reranking",
+  "pages": {
+    "home": {
+      "title": "PDF से सवाल पूछें | Corrective Multi-Hop RAG",
+      "description": "PDF, URL और नोट्स के बारे में सवाल पूछें और दस्तावेज़ से उत्तर पाएँ। Dense और BM25 retrieval, Corrective RAG self-grading, अधिकतम 3 search hops, local reranking और faithfulness score।",
+      "keywords": "PDF से सवाल पूछें, दस्तावेज़ से जवाब, PDF चैट, मल्टी-हॉप RAG, BM25 खोज"
+    },
+    "features": {
+      "title": "Corrective Multi-Hop RAG की सुविधाएँ | CRAG MultiHop RAG",
+      "description": "Hybrid retrieval, Corrective RAG self-grading, multi-hop सवाल-जवाब, local reranking और उत्तर गुणवत्ता स्कोर के बारे में जानें।",
+      "keywords": "Corrective RAG सुविधाएँ, मल्टी-हॉप दस्तावेज़ खोज, hybrid retrieval"
+    },
+    "howItWorks": {
+      "title": "Corrective Multi-Hop RAG कैसे काम करता है | CRAG MultiHop RAG",
+      "description": "जानें कि सवाल hybrid retrieval, context grading, अधिकतम तीन search hops, reranking और answer evaluation से कैसे गुजरता है।",
+      "keywords": "मल्टी-हॉप RAG कैसे काम करता है, Corrective RAG, RAG प्रक्रिया"
+    },
+    "benchmarks": {
+      "title": "MultiHop-RAG बेंचमार्क और मूल्यांकन | CRAG MultiHop RAG",
+      "description": "MultiHop-RAG बेंचमार्क और retrieval तथा उत्तर की गुणवत्ता मापने वाले मूल्यांकन मेट्रिक्स के बारे में जानें।",
+      "keywords": "MultiHop-RAG बेंचमार्क, RAG मूल्यांकन, retrieval मेट्रिक्स, faithfulness"
+    },
+    "models": {
+      "title": "CRAG MultiHop RAG में उपयोग किए गए मॉडल",
+      "description": "CRAG MultiHop RAG के language, embedding, reranking और retrieval grading मॉडल देखें।",
+      "keywords": "RAG मॉडल, embedding मॉडल, local reranker, language model"
+    },
+    "selfHost": {
+      "title": "CRAG MultiHop RAG को स्वयं होस्ट करें | सेटअप",
+      "description": "Docker Compose से अपने सर्वर पर CRAG MultiHop RAG चलाएँ और model provider कॉन्फ़िगर करें।",
+      "keywords": "RAG self-host, CRAG deployment, Docker RAG application"
+    },
+    "faq": {
+      "title": "अक्सर पूछे जाने वाले प्रश्न | CRAG MultiHop RAG",
+      "description": "Corrective RAG, multi-hop retrieval, setup, privacy, models और evaluation के बारे में आम सवालों के जवाब।",
+      "keywords": "Corrective RAG FAQ, multi-hop RAG सवाल, RAG setup"
+    },
+    "about": {
+      "title": "प्रोजेक्ट के बारे में | CRAG MultiHop RAG",
+      "description": "यह शोध परियोजना hybrid retrieval और reranking को Corrective RAG self-grading तथा multi-hop सवाल विभाजन के साथ जोड़ती है।",
+      "keywords": "CRAG MultiHop RAG प्रोजेक्ट, Corrective RAG शोध, MultiHop-RAG"
+    },
+    "docs": {
+      "title": "CRAG MultiHop RAG दस्तावेज़",
+      "description": "दस्तावेज़ जोड़ने, सवाल पूछने और retrieval परिणाम समझने की चरण-दर-चरण मार्गदर्शिका।",
+      "keywords": "CRAG MultiHop RAG दस्तावेज़, दस्तावेज़ सवाल-जवाब मार्गदर्शिका"
+    },
+    "privacy": {
+      "title": "गोपनीयता नीति | CRAG MultiHop RAG",
+      "description": "जानें कि CRAG MultiHop RAG अपलोड किए गए दस्तावेज़ों, model requests और ऐप डेटा को कैसे संभालता है।",
+      "keywords": "CRAG गोपनीयता नीति, दस्तावेज़ डेटा प्रबंधन"
+    },
+    "terms": {
+      "title": "सेवा की शर्तें | CRAG MultiHop RAG",
+      "description": "CRAG MultiHop RAG के शोध संस्करण का उपयोग करने की शर्तें।",
+      "keywords": "CRAG सेवा की शर्तें, RAG ऐप शर्तें"
+    }
+  }
+}

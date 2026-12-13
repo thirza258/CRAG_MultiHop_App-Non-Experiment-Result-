@@ -1,0 +1,282 @@
+{
+  "actions": {
+    "openChat": "Abrir el chat",
+    "startChat": "Empezar a chatear"
+  },
+  "hero": {
+    "tagline": "Código abierto · Autogestionable · Basado en el benchmark MultiHop-RAG",
+    "title": "RAG correctivo de varios pasos con reordenación",
+    "description": "Sube un PDF, envía una URL o pega tus notas y pregunta lo que suele costarle a un chatbot: cuestiones que requieren dos o tres búsquedas. Cada respuesta se recupera por dos vías, se evalúa, se corrige si el contexto es débil, se reordena localmente y se puntúa por fidelidad.",
+    "howItWorks": "Cómo funciona",
+    "readDocs": "Leer la documentación",
+    "accountNote": "No necesitas contraseña: inicia sesión con un nombre de usuario y correo electrónico. Esta versión de investigación está alojada en"
+  },
+  "demo": {
+    "title": "Simulador en directo del recorrido del proceso",
+    "running": "PROCESO EN EJECUCIÓN…",
+    "ready": "FLUJO LISTO",
+    "queryLabel": "consulta",
+    "groundedAnswer": "Respuesta fundamentada y evaluación RAGAs",
+    "evaluated": "Evaluado",
+    "faithfulness": "Fidelidad",
+    "answerRelevancy": "Relevancia de la respuesta",
+    "sourceChunks": "Fragmentos fuente"
+  },
+  "sections": {
+    "home": "Inicio",
+    "atGlance": "Resumen"
+  },
+  "stats": {
+    "retrievers": {
+      "label": "recuperadores por consulta",
+      "sub": "embeddings densos + BM25 disperso"
+    },
+    "hops": {
+      "label": "pasos de razonamiento",
+      "sub": "descomposición automática"
+    },
+    "localModels": {
+      "label": "modelos ejecutados localmente",
+      "sub": "reranker + evaluador de recuperación"
+    },
+    "scores": {
+      "label": "puntuaciones por respuesta",
+      "sub": "fidelidad + relevancia de la respuesta"
+    }
+  },
+  "scenarios": {
+    "supplierRisk": {
+      "label": "Auditoría del riesgo de proveedores",
+      "query": "¿Qué riesgo del mismo proveedor señalaron ambos informes y qué recomendó cada uno?",
+      "stages": {
+        "hop": "Consulta descompuesta en paso 1 (identificación de proveedores) y paso 2 (recomendaciones de riesgo)",
+        "retrieval": "Recuperados 4 fragmentos vectoriales y 4 candidatos de palabras clave BM25",
+        "corrective": "Decisión CRAG: ambigua (puntuación 0,883) → consulta refinada con términos ampliados",
+        "reranking": "Jina-reranker-v3 reordenó 8 candidatos y seleccionó los 4 mejores fragmentos",
+        "generation": "Comparación de ambos informes con citas explícitas de los fragmentos",
+        "evaluation": "Fidelidad: 0,94 · Relevancia de la respuesta: 0,91"
+      },
+      "answer": "La auditoría de la cadena de suministro del tercer trimestre (documento A) y la evaluación del riesgo de proveedores (documento B) detectaron que el componente X dependía de un único proveedor. El documento A recomendó buscar una segunda fuente en 90 días; el B, aumentar el inventario de seguridad un 45%.",
+      "chunks": {
+        "first": "Documento A: sección 4.2 (Vulnerabilidades de proveedores)",
+        "second": "Documento B: párrafo 12 (Resiliencia del inventario)"
+      }
+    },
+    "financialComparison": {
+      "label": "Comparación financiera",
+      "query": "¿Cómo cambió el margen operativo tras el traslado de la planta de fabricación en el tercer trimestre?",
+      "stages": {
+        "hop": "Paso 1 (fechas del traslado en el tercer trimestre) → paso 2 (márgenes antes y después)",
+        "retrieval": "Recuperados 4 candidatos vectoriales y 4 pasajes coincidentes de BM25",
+        "corrective": "Decisión CRAG: correcta (puntuación 0,942) → descartados 2 pasajes débiles",
+        "reranking": "Jina-reranker-v3 puntuó los 4 mejores fragmentos (media de reordenación: 0,92)",
+        "generation": "Respuesta precisa basada en los datos financieros recuperados",
+        "evaluation": "Fidelidad: 0,96 · Relevancia de la respuesta: 0,94"
+      },
+      "answer": "Tras el traslado de la planta en el tercer trimestre, el margen operativo cayó inicialmente un 1,8% en agosto por los costes de transición. Al final del trimestre se recuperó hasta quedar un 3,4% por encima del nivel de referencia, gracias al menor gasto laboral.",
+      "chunks": {
+        "first": "Informe financiero del tercer trimestre: página 14 (Traslado de inversión)",
+        "second": "Resumen del tercer trimestre: página 22 (Márgenes operativos)"
+      }
+    },
+    "legalCompliance": {
+      "label": "Auditoría de cumplimiento normativo",
+      "query": "Compara los requisitos regulatorios de la UE y EE. UU. para conservar datos de clientes.",
+      "stages": {
+        "hop": "Paso 1 (retención según el RGPD de la UE) → paso 2 (directrices CCPA/FTC de EE. UU.)",
+        "retrieval": "Recuperados 4 pasajes vectoriales y 4 apartados legales de BM25",
+        "corrective": "Decisión CRAG: ambigua (puntuación 0,865) → términos de búsqueda ampliados",
+        "reranking": "Jina-reranker-v3 eliminó duplicados y priorizó 4 cláusulas legales",
+        "generation": "Síntesis en una tabla comparativa estructurada",
+        "evaluation": "Fidelidad: 0,92 · Relevancia de la respuesta: 0,89"
+      },
+      "answer": "La normativa de la UE exige minimizar los datos y eliminarlos en un plazo de 30 días tras la solicitud, salvo que exista una obligación de conservación legal. Las políticas de EE. UU. exigen conservar durante 7 años los registros de transacciones financieras para auditorías, por encima del borrado lógico.",
+      "chunks": {
+        "first": "Anexo de privacidad de datos de la UE: cláusula 8",
+        "second": "Procedimiento operativo estándar de cumplimiento de EE. UU.: sección 3.1"
+      }
+    }
+  },
+  "features": {
+    "heading": "Lo que hace realmente la aplicación",
+    "intro": "Seis funciones distinguen esta aplicación de una simple demo de «chatea con tu PDF». Todas están disponibles en el proceso de producción, no son promesas futuras.",
+    "documents": {
+      "title": "Usa tus propios documentos",
+      "body": "Sube un PDF, envía una URL o pega texto. Un proceso en segundo plano extrae el contenido, lo divide en fragmentos solapados de unos 500 caracteres, genera embeddings y los guarda en ChromaDB, sin bloquear la interfaz con documentos largos."
+    },
+    "multiHop": {
+      "title": "Preguntas que requieren más de una búsqueda",
+      "body": "El coordinador de varios pasos determina si hace falta otra búsqueda y ejecuta hasta tres pasos secuenciales. Cada consulta se construye con los resultados anteriores y el proceso se detiene si un paso no aporta información nueva."
+    },
+    "corrective": {
+      "title": "Recuperación que se evalúa a sí misma",
+      "body": "Una capa de RAG correctivo puntúa el contexto como correcto, ambiguo o incorrecto. Elimina los fragmentos débiles del contexto correcto, amplía la consulta para refinar el ambiguo y recurre a una búsqueda externa si el contexto es insuficiente."
+    },
+    "reranking": {
+      "title": "Candidatos híbridos con reordenación local",
+      "body": "Los resultados densos y dispersos se combinan y deduplican, y jina-reranker-v3 los reordena en la CPU o GPU del servidor. No se llama a una API de reordenación ni se incurre en ese coste por consulta."
+    },
+    "progress": {
+      "title": "Observa el proceso en marcha",
+      "body": "Mientras esperas, cada etapa transmite su estado al navegador por WebSocket: dense_retrieval, sparse_retrieval, corrective_pipeline, multi_hop_retrieval, reranking_pipeline, answer_generation, evaluation_start."
+    },
+    "audit": {
+      "title": "Respuestas que puedes comprobar",
+      "body": "Cada respuesta se puede expandir para mostrar los fragmentos exactos que la sustentan y las puntuaciones de fidelidad y relevancia de RAGAs. Así se ve cuándo una respuesta convincente cuenta con poco respaldo."
+    }
+  },
+  "pipeline": {
+    "kicker": "Arquitectura de ejecución",
+    "heading": "El recorrido de una pregunta por el proceso",
+    "intro": "La recuperación, corrección, reordenación, generación y evaluación son etapas independientes. La aplicación transmite el estado en directo por WebSocket.",
+    "stage": "ETAPA {{current}} / {{total}}",
+    "previous": "← Etapa anterior",
+    "next": "Etapa siguiente →",
+    "baseCorpusNote": "¿Aún no has subido nada? Las consultas usan la colección base compartida, un corpus de noticias MultiHop-RAG con unos 600 artículos, para que puedas ver el proceso completo de inmediato.",
+    "multiHop": {
+      "title": "Descomponer la pregunta",
+      "body": "Un LLM decide si la pregunta necesita más de una búsqueda y qué recuperar primero. Se ejecutan hasta tres pasos; la consulta puente de cada uno se construye con los fragmentos devueltos por el anterior."
+    },
+    "hybrid": {
+      "title": "Dos búsquedas independientes",
+      "body": "La consulta de cada paso se ejecuta como búsqueda de embeddings en tu colección ChromaDB y como búsqueda por palabras clave BM25 sobre los mismos fragmentos, sin palabras vacías. Cada método devuelve sus 4 mejores candidatos."
+    },
+    "corrective": {
+      "title": "Evaluar el contexto y corregirlo si es débil",
+      "body": "El evaluador local multilingual-e5-small compara la consulta con cada fragmento y clasifica el resultado como correcto, ambiguo o incorrecto. El contexto ambiguo se descompone y recompone; el incorrecto activa una búsqueda externa."
+    },
+    "reranking": {
+      "title": "Combinar, deduplicar y reordenar",
+      "body": "Los candidatos densos y dispersos se reúnen en un conjunto sin duplicados y jina-reranker-v3 los puntúa frente a la consulta. Los 4 fragmentos más relevantes forman el contexto de la respuesta."
+    },
+    "answer": {
+      "title": "Generar la respuesta",
+      "body": "Los fragmentos restantes y tu pregunta se envían al LLM generador, que recibe instrucciones para responder a partir del contexto recuperado y no de su memoria paramétrica."
+    },
+    "evaluation": {
+      "title": "Evaluar la respuesta antes de mostrarla",
+      "body": "RAGAs usa un LLM como evaluador de fidelidad (¿la respuesta se basa en esos fragmentos?) y relevancia (¿responde realmente a la pregunta?). Ambas puntuaciones acompañan a la respuesta."
+    }
+  },
+  "benchmarks": {
+    "kicker": "Resultados empíricos",
+    "heading": "Comparación de benchmarks: CRAG y RAG ingenuo",
+    "intro": "Evaluado con el conjunto de datos MultiHop-RAG. CRAG de varios pasos con reordenación local supera ampliamente la búsqueda vectorial estándar de un solo paso.",
+    "caption": "Comparación entre RAG ingenuo, búsqueda híbrida Dense+BM25 y CRAG Multi-Hop RAG",
+    "metric": "Métrica de evaluación",
+    "naive": "Un solo paso ingenuo",
+    "hybrid": "Búsqueda densa + BM25",
+    "crag": "CRAG de varios pasos",
+    "improvement": "Mejora",
+    "multiHopAccuracy": "Precisión del razonamiento de varios pasos",
+    "hallucinationReduction": "Reducción de alucinaciones",
+    "safer": "2,8 veces más seguro",
+    "recall": "Exhaustividad de recuperación @ k=4",
+    "faithfulness": "Puntuación media de fidelidad"
+  },
+  "models": {
+    "heading": "Modelos y dónde se ejecuta cada uno",
+    "intro": "Dos modelos se descargan y se ejecutan en el propio servidor; los demás se invocan mediante OpenRouter. Cada recuperador devuelve sus 4 mejores fragmentos y el evaluador correctivo usa 0,91 / 0,87 como umbrales de correcto y ambiguo.",
+    "caption": "Modelos predeterminados en cada etapa",
+    "role": "Función",
+    "model": "Modelo",
+    "runs": "Ejecución",
+    "localServer": "CPU/GPU del servidor local",
+    "defaultsNote": "Estos son los valores predeterminados; cada uno se cambia editando una línea en",
+    "query": "Descomposición y enlace de consultas",
+    "embeddings": "Representaciones vectoriales",
+    "grading": "Evaluación de recuperación (CRAG)",
+    "reranking": "Reordenación",
+    "answer": "Generación de respuestas",
+    "judge": "Evaluador",
+    "openRouter": "API de OpenRouter",
+    "local": "En local"
+  },
+  "selfHost": {
+    "kicker": "Configuración para desarrolladores",
+    "heading": "Ejecuta toda la pila por tu cuenta",
+    "intro": "Un archivo Compose inicia la API, el proceso de indexación, el almacén vectorial, la base de datos, la cola y esta interfaz. El script de despliegue ejecuta primero las pruebas del backend y no inicia los servicios si alguna falla.",
+    "requirements": {
+      "disk": "Docker y Docker Compose v2; unos 5 GB de espacio en disco",
+      "apiKey": "Clave API de OpenRouter para embeddings y generación",
+      "memory": "Funciona con 4 GB de RAM; 8 GB ofrecen más margen. Usa GPU si está disponible.",
+      "models": "Los modelos locales (~2 GB) se descargan automáticamente al iniciar por primera vez"
+    },
+    "terminalTitle": "Terminal — configuración en 3 comandos",
+    "copied": "¡Copiado!",
+    "copyCode": "Copiar código",
+    "addApiKeyComment": "# añade OPENROUTER_API_KEY",
+    "readmeNote": ". La configuración completa, los puertos de cada servicio y la solución de problemas están en el README del repositorio.",
+    "githubLink": "Ver el código fuente en GitHub",
+    "localhostLead": "Después, la aplicación estará disponible en"
+  },
+  "stack": {
+    "api": "API REST y transmisión por WebSocket",
+    "worker": "Indexación en segundo plano y eventos de estado",
+    "database": "Almacén vectorial y datos de la aplicación",
+    "ui": "Esta interfaz, servida por Nginx"
+  },
+  "scope": {
+    "heading": "Qué incluye y qué no incluye esta versión",
+    "isHeading": "Incluye",
+    "is": {
+      "0": "Una aplicación web funcional para un proceso de investigación: recuperación correctiva, de varios pasos e híbrida con reordenación local.",
+      "1": "Transparencia desde el principio: progreso por etapa, fragmentos que respaldan cada respuesta y dos puntuaciones de evaluación en directo.",
+      "2": "Se puede alojar por completo por tu cuenta; las pruebas del backend condicionan el despliegue."
+    },
+    "isntHeading": "No incluye",
+    "isnt": {
+      "0": "No es un producto multiinquilino seguro. Para iniciar sesión solo necesitas usuario y correo, sin contraseña; no subas documentos confidenciales.",
+      "1": "No está libre de dependencias externas: embeddings, generación y evaluación usan OpenRouter, que requiere crédito si lo alojas por tu cuenta.",
+      "2": "No incluye el entorno de experimentación sin conexión. Métricas como Hit Rate, MRR y MAP se miden sin conexión con el benchmark MultiHop-RAG; la aplicación muestra las métricas de generación en directo."
+    }
+  },
+  "faq": {
+    "kicker": "Preguntas y respuestas",
+    "heading": "Preguntas frecuentes",
+    "search": "Buscar preguntas…",
+    "empty": "No se encontraron preguntas.",
+    "categories": {
+      "all": "Todas",
+      "crag": "CRAG y varios pasos",
+      "setup": "Configuración y despliegue",
+      "privacy": "Privacidad y modelos",
+      "evaluation": "Evaluación"
+    }
+  },
+  "faqs": {
+    "whatIsCrag": {
+      "question": "¿Qué es Corrective RAG (CRAG)?",
+      "answer": "Corrective RAG añade una etapa de autoevaluación a la generación aumentada por recuperación habitual. Antes de redactar una respuesta, evalúa el contexto recuperado frente a la consulta: filtra el contexto sólido hasta conservar sus mejores fragmentos, refina el dudoso reescribiendo la consulta y activa una búsqueda externa cuando el contexto es insuficiente. Así se evita responder con seguridad a partir de pasajes irrelevantes."
+    },
+    "multiHop": {
+      "question": "¿Qué hace que una pregunta requiera varios pasos?",
+      "answer": "Una pregunta de varios pasos no se responde con un único pasaje: hace falta un dato para encontrar el siguiente, por ejemplo al comparar dos entidades descritas en documentos distintos. La aplicación divide estas preguntas en hasta tres búsquedas secuenciales y usa lo encontrado en cada una para formular la siguiente consulta."
+    },
+    "uploads": {
+      "question": "¿Qué puedo subir?",
+      "answer": "Archivos PDF, una URL pública (se extrae el texto legible del artículo) o texto pegado directamente en la aplicación. Cada fuente se divide en fragmentos, se convierte en embeddings y se indexa en una colección propia. La barra lateral muestra todos los documentos que has añadido."
+    },
+    "apiKey": {
+      "question": "¿Necesito una clave API para alojarlo por mi cuenta?",
+      "answer": "No para usar la instancia alojada en crag.nevatal.id. Si lo alojas con Docker Compose, necesitas una clave API de OpenRouter: allí se ejecutan los embeddings, la generación y el evaluador; el reranker y el evaluador de recuperación se descargan y se ejecutan en tu servidor."
+    },
+    "documentStorage": {
+      "question": "¿Dónde se guardan mis documentos?",
+      "answer": "Los archivos subidos y el texto extraído se guardan en el servidor de la aplicación, los vectores de los fragmentos en ChromaDB y las conversaciones en PostgreSQL. Esta versión de investigación solo pide usuario y correo, sin contraseña. Considera que quien opera la instancia puede ver lo que subes y no cargues información confidencial."
+    },
+    "evaluation": {
+      "question": "¿Cómo se calculan la fidelidad y la relevancia de la respuesta?",
+      "answer": "Ambas se calculan con el framework RAGAs usando un LLM como evaluador. La fidelidad comprueba si los fragmentos recuperados respaldan cada afirmación; la relevancia comprueba si la respuesta atiende la pregunta. Las puntuaciones van de 0 a 1 y aparecen debajo de cada respuesta."
+    },
+    "selfHost": {
+      "question": "¿Puedo ejecutarlo por mi cuenta?",
+      "answer": "Sí. Toda la pila está definida en un solo archivo Docker Compose. Clona el repositorio, añade una clave API de OpenRouter a backend/.env y ejecuta ./deploy.sh. El script crea las imágenes, ejecuta las pruebas del backend, inicia los servicios y espera a que la API esté disponible."
+    }
+  },
+  "cta": {
+    "heading": "Haz una pregunta que requiera dos búsquedas",
+    "body": "Añade un documento, pregunta lo que necesites y observa cómo la recuperación se evalúa antes de responder.",
+    "docs": "Guía paso a paso"
+  }
+}

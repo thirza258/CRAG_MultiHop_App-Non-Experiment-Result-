@@ -1,8 +1,8 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronDown, Eye, EyeOff, KeyRound, Trash2 } from "lucide-react";
 import { ApiKeyName } from "../../types/types";
 import {
-  ApiKeyProblem,
   MAX_KEY_LENGTH,
   useApiKeys,
 } from "../../context/ApiKeysContext";
@@ -20,8 +20,6 @@ type KeyFieldSpec = {
   name: ApiKeyName;
   label: string;
   placeholder: string;
-  /** What stops working without it, stated concretely. */
-  purpose: string;
   docsUrl: string;
   docsLabel: string;
 };
@@ -31,8 +29,6 @@ const KEY_FIELDS: KeyFieldSpec[] = [
     name: "openrouter",
     label: "OpenRouter",
     placeholder: "sk-or-v1-…",
-    purpose:
-      "Runs every model call — answering, hop decisions and embeddings. With your own key you pick any model OpenRouter offers and pay for it yourself.",
     docsUrl: "https://openrouter.ai/keys",
     docsLabel: "openrouter.ai/keys",
   },
@@ -40,20 +36,13 @@ const KEY_FIELDS: KeyFieldSpec[] = [
     name: "news",
     label: "NewsAPI",
     placeholder: "32-character key",
-    purpose:
-      "Used by corrective retrieval to pull a recent news article when the indexed documents look too weak to answer from. Without it that one lookup is skipped; Wikipedia still runs.",
     docsUrl: "https://newsapi.org/register",
     docsLabel: "newsapi.org/register",
   },
 ];
 
-const PROBLEM_TEXT: Record<ApiKeyProblem, string> = {
-  "invalid-characters":
-    "That does not look like a key — it contains spaces or line breaks. Paste it again without them.",
-  "too-long": `That is longer than ${MAX_KEY_LENGTH} characters, so it is probably not a key.`,
-};
-
 const ApiKeysPanel: React.FC = () => {
+  const { t } = useTranslation("settings");
   const { keys, setKey, clearKeys, hasAnyKey, problems } = useApiKeys();
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState<Partial<Record<ApiKeyName, boolean>>>({});
@@ -87,10 +76,10 @@ const ApiKeysPanel: React.FC = () => {
             className="h-3.5 w-3.5 text-[hsl(var(--primary))]"
             aria-hidden="true"
           />
-          API keys
+          {t("apiKeys")}
           {hasAnyKey && (
             <span className="rounded bg-[hsl(var(--primary))]/10 px-1.5 py-0.5 text-[10px] font-medium text-[hsl(var(--primary))]">
-              yours
+              {t("yourKeys")}
             </span>
           )}
           <ChevronDown
@@ -104,11 +93,11 @@ const ApiKeysPanel: React.FC = () => {
           <button
             type="button"
             onClick={onClear}
-            title="Remove the keys stored in this browser"
+            title={t("clearKeysTitle")}
             className="flex items-center gap-1 text-[11px] text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--destructive))]"
           >
             <Trash2 className="h-3 w-3" aria-hidden="true" />
-            Clear
+            {t("clear")}
           </button>
         )}
       </div>
@@ -152,8 +141,8 @@ const ApiKeysPanel: React.FC = () => {
                         [field.name]: !prev[field.name],
                       }))
                     }
-                    aria-label={isRevealed ? "Hide key" : "Show key"}
-                    title={isRevealed ? "Hide key" : "Show key"}
+                    aria-label={isRevealed ? t("hideKey") : t("showKey")}
+                    title={isRevealed ? t("hideKey") : t("showKey")}
                     className="shrink-0 text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--foreground))]"
                   >
                     {isRevealed ? (
@@ -166,11 +155,13 @@ const ApiKeysPanel: React.FC = () => {
 
                 {problem ? (
                   <p className="mt-1 text-[11px] leading-snug text-[hsl(var(--destructive))]">
-                    {PROBLEM_TEXT[problem]}
+                    {problem === "invalid-characters"
+                      ? t("invalidApiKey")
+                      : t("apiKeyTooLong", { count: MAX_KEY_LENGTH })}
                   </p>
                 ) : (
                   <p className="mt-1 text-[11px] leading-snug text-[hsl(var(--muted-foreground))]">
-                    {field.purpose}{" "}
+                    {t(field.name === "openrouter" ? "openrouterKeyPurpose" : "newsKeyPurpose")}{" "}
                     <a
                       href={field.docsUrl}
                       target="_blank"
@@ -186,10 +177,7 @@ const ApiKeysPanel: React.FC = () => {
           })}
 
           <p className="rounded border border-dashed border-[hsl(var(--border))] px-2 py-1.5 text-[11px] leading-snug text-[hsl(var(--muted-foreground))]">
-            Keys are stored in this browser only and sent with each request for
-            that request. They are never saved on the server, and the server
-            redacts them from its logs. Leave a field empty to use the
-            deployment's own key.
+            {t("apiKeyPrivacy")}
           </p>
         </div>
       )}

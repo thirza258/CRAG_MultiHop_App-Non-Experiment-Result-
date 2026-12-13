@@ -1,0 +1,90 @@
+{
+  "documentation": "Documentation",
+  "stepLabel": "Step",
+  "seoTitle": "How to use the app, step by step | CRAG MultiHop RAG",
+  "seoDescription": "A walkthrough of the app: explore the platform, sign in, add a PDF, URL or pasted text, wait for indexing, chat with the corrective multi-hop pipeline, and read retrieved chunks and evaluation scores.",
+  "seoStepDescription": "Step {{number}}: {{title}}. Walkthrough and usage guide for the CRAG MultiHop RAG pipeline.",
+  "breadcrumbHome": "Home",
+  "pageTitle": "Using the app, step by step",
+  "intro": "Explore the platform, sign in, give the app something to read, then ask your question. Each step below shows what happens on screen and what the pipeline is doing behind it.",
+  "stepsNavigation": "Documentation steps",
+  "allSteps": "All steps",
+  "directLink": "Direct link to {{title}}",
+  "directLinkTitle": "Direct link",
+  "openScreenshot": "Open full-size screenshot: {{alt}}",
+  "viewFullSize": "View full size",
+  "steps": {
+    "landing-page": {
+      "title": "Platform Overview & Landing Page",
+      "shortTitle": "Platform Overview",
+      "description": "Explore the homepage to learn about the Corrective Multi-Hop RAG architecture, test the interactive trace simulator, and start chatting or reading documentation.",
+      "imageAlt": "CRAG MultiHop RAG landing page and live simulator"
+    },
+    "account-creation": {
+      "title": "Account Creation & Login",
+      "shortTitle": "Account Creation",
+      "description": "Create a username and email. This unified login allows you to resume sessions seamlessly across devices.",
+      "imageAlt": "Login screen"
+    },
+    "document-ingestion": {
+      "title": "Document Ingestion",
+      "shortTitle": "Document Ingestion",
+      "description": "Insert your PDF URL or paste text directly. The system prepares your data for the knowledge base.",
+      "imageAlt": "PDF upload screen"
+    },
+    "initialization": {
+      "title": "Initialization",
+      "shortTitle": "Initialization",
+      "description": "The system initializes your PDF. A loading indicator signifies the processing and vectorization phase.",
+      "imageAlt": "Document processing indicator"
+    },
+    "chat-interaction": {
+      "title": "Chat Interaction",
+      "shortTitle": "Chat Interaction",
+      "description": "Engage with the chatbot. By default, it utilizes Dense RAG to retrieve relevant context for your answers.",
+      "imageAlt": "Chat interface"
+    },
+    "deep-analysis": {
+      "title": "Trigger Deep Analysis",
+      "shortTitle": "Deep Analysis",
+      "description": "Inspect detailed comparative analysis across retrieval pipelines, chunking configurations, and per-retrieval scores.",
+      "imageAlt": "Deep analysis settings and pipeline comparison"
+    },
+    "ground-truth": {
+      "title": "Select Ground Truth Chunks and Provide Response",
+      "shortTitle": "Ground Truth Chunks",
+      "description": "In the Ground Truth view, inspect retrieved text chunks to verify factual accuracy and match against reference ground truth sources.",
+      "imageAlt": "Ground truth selection and retrieved context"
+    },
+    "hybrid-processing": {
+      "title": "Hybrid Processing",
+      "shortTitle": "Hybrid Processing",
+      "description": "The system performs a background task executing Dense Sparse Hybrid search + Reranking to refine accuracy.",
+      "imageAlt": "Hybrid retrieval settings"
+    },
+    "scoring-results": {
+      "title": "Scoring & Results",
+      "shortTitle": "Scoring & Results",
+      "description": "Receive real-time answer relevancy and faithfulness scores indicating how well the retrieved chunks match your specific query.",
+      "imageAlt": "Answer relevancy and faithfulness scores"
+    },
+    "sidebar-configuration": {
+      "title": "Sidebar Configuration",
+      "shortTitle": "Sidebar Configuration",
+      "description": "Use the sidebar to configure advanced settings: toggle multi-hop reasoning, corrective CRAG grading, cross-encoder rerankers, and custom model endpoints.",
+      "imageAlt": "Pipeline settings in the sidebar"
+    },
+    "ground-truth-selection": {
+      "title": "Ground Truth Selection",
+      "shortTitle": "Ground Truth Selection",
+      "description": "In the Ground Truth view, select the specific text chunk you believe represents the accurate answer.",
+      "imageAlt": "Ground truth selection screen"
+    },
+    "evaluation": {
+      "title": "Evaluation",
+      "shortTitle": "Evaluation",
+      "description": "Once Ground Truth is established, the evaluation metrics specific to that truth will appear for analysis.",
+      "imageAlt": "Evaluation metrics below an answer"
+    }
+  }
+}

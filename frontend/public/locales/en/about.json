@@ -1,0 +1,47 @@
+{
+  "eyebrow": "About",
+  "title": "A research pipeline you can talk to",
+  "introBeforeBrand": "This project implements and evaluates an integrated retrieval-augmented generation pipeline built from three layers. The web app makes each layer's behaviour visible while it answers a question. The research uses the",
+  "introAfterBrand": "benchmark, and the deployed instance runs the same pipeline used in the experiments.",
+  "layers": {
+    "heading": "The three layers",
+    "core": {
+      "title": "Core retriever",
+      "body": "Dense retrieval over embeddings, sparse BM25 retrieval over the same chunks, and a hybrid stage that merges both candidate sets, removes duplicates and reranks what remains with a cross-encoder."
+    },
+    "corrective": {
+      "title": "Corrective RAG (CRAG)",
+      "body": "Retrieved context is self-graded as correct, ambiguous or incorrect. Correct context is filtered to its strongest chunks, ambiguous context is refined by decomposing and recomposing the query, and insufficient context triggers fallback retrieval outside the index."
+    },
+    "multiHop": {
+      "title": "Multi-hop orchestrator",
+      "body": "Questions answered across several documents are split into sequential retrieval hops — up to three. Each hop's bridge query is formed from what earlier hops retrieved."
+    }
+  },
+  "evaluation": {
+    "heading": "How it is evaluated",
+    "body": "The pipeline is scored on the MultiHop-RAG benchmark for both retrieval and generation. The web app computes and displays two scores per answer — faithfulness and answer relevancy — because they can be measured without a ground-truth reference."
+  },
+  "metrics": {
+    "retrieval": "Retrieval (measured offline)",
+    "generation": "Generation",
+    "hitRate": "Hit rate",
+    "faithfulness": "RAGAs faithfulness",
+    "answerRelevancy": "RAGAs answer relevancy",
+    "answerCorrectness": "RAGAs answer correctness"
+  },
+  "scope": {
+    "heading": "Scope of this deployment",
+    "account": "Sign-in asks for a username and email address but sets no password. Per-user document collections separate your data from other people's, but do not protect it. Do not upload confidential material.",
+    "providers": "OpenRouter provides embeddings, answer generation and evaluation judging. The reranker and retrieval grader are downloaded once and run on the server. Answers depend on third-party model availability.",
+    "experiments": "The offline experiment harness — retrieval metrics, benchmark runs and ground-truth comparisons — is not part of this web app. This app exposes the pipeline and live generation scoring."
+  },
+  "references": {
+    "heading": "References",
+    "corrective": "the self-grading and correction layer",
+    "benchmark": "the benchmark and bundled news corpus",
+    "metrics": "the generation metrics"
+  },
+  "walkthrough": "See the walkthrough",
+  "source": "Read the source"
+}

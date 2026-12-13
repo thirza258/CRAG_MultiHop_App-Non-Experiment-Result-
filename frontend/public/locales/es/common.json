@@ -1,0 +1,8 @@
+{
+  "language": "Idioma",
+  "loading": "Cargando…",
+  "pageNotFound": "Página no encontrada",
+  "pageNotFoundMessage": "No encontramos la página que buscas.",
+  "backHome": "Volver al inicio",
+  "requestFailed": "La solicitud falló. Inténtalo de nuevo."
+}

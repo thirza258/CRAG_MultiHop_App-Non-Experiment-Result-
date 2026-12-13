@@ -75,13 +75,7 @@ export const steps: DocStep[] = [
     id: 5,
     slug: "chat-interaction",
     title: "Chat Interaction",
-    description: (
-      <>
-        Engage with the chatbot. By default, it utilizes{" "}
-        <span className="text-primary font-bold">Dense RAG</span> to retrieve
-        relevant context for your answers.
-      </>
-    ),
+    description: "Engage with the chatbot. By default, it utilizes Dense RAG to retrieve relevant context for your answers.",
     icon: <MessageSquare className="w-6 h-6 text-primary" />,
     imagePath: chatInterfaceImage,
     imageAlt: "Chat Interface",
@@ -113,15 +107,7 @@ export const steps: DocStep[] = [
     id: 8,
     slug: "hybrid-processing",
     title: "Hybrid Processing",
-    description: (
-      <>
-        The system performs a background task executing{" "}
-        <span className="text-secondary font-bold">
-          Dense Sparse Hybrid search + Reranking
-        </span>{" "}
-        to refine accuracy.
-      </>
-    ),
+    description: "The system performs a background task executing Dense Sparse Hybrid search + Reranking to refine accuracy.",
     icon: <Activity className="w-6 h-6 text-primary" />,
     imagePath: hybridSettingsImage,
     imageAlt: "Retrieval settings with hybrid search enabled",

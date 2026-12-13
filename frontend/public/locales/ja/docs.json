@@ -1,0 +1,90 @@
+{
+  "documentation": "ドキュメント",
+  "stepLabel": "ステップ",
+  "seoTitle": "アプリの使い方をステップごとに解説 | CRAG MultiHop RAG",
+  "seoDescription": "アプリの使い方を紹介します。プラットフォームを確認し、ログインしてPDF・URL・テキストを追加し、インデックス作成後に質問します。検索された文章と評価スコアも確認できます。",
+  "seoStepDescription": "ステップ{{number}}：{{title}}。CRAG MultiHop RAGの操作ガイドです。",
+  "breadcrumbHome": "ホーム",
+  "pageTitle": "アプリの使い方",
+  "intro": "プラットフォームを確認してログインし、読み込ませる資料を追加してから質問してください。各ステップでは、画面上の操作と裏側で行われる処理を説明します。",
+  "stepsNavigation": "ドキュメントの各ステップ",
+  "allSteps": "すべてのステップ",
+  "directLink": "{{title}}への直接リンク",
+  "directLinkTitle": "直接リンク",
+  "openScreenshot": "スクリーンショットを原寸大で開く：{{alt}}",
+  "viewFullSize": "原寸大で表示",
+  "steps": {
+    "landing-page": {
+      "title": "プラットフォームの概要とホームページ",
+      "shortTitle": "プラットフォーム概要",
+      "description": "ホームページでCorrective Multi-Hop RAGの構成を確認し、インタラクティブな処理シミュレーターを試して、チャットやドキュメント閲覧を始めましょう。",
+      "imageAlt": "CRAG MultiHop RAGのホームページとライブシミュレーター"
+    },
+    "account-creation": {
+      "title": "アカウントの作成とログイン",
+      "shortTitle": "アカウント作成",
+      "description": "ユーザー名とメールアドレスを登録します。同じアカウントを使って、複数の端末から続けて利用できます。",
+      "imageAlt": "ログイン画面"
+    },
+    "document-ingestion": {
+      "title": "ドキュメントの追加",
+      "shortTitle": "ドキュメント追加",
+      "description": "PDFのURLを入力するか、テキストを直接貼り付けてください。内容はナレッジベースに追加するために処理されます。",
+      "imageAlt": "PDFのアップロード画面"
+    },
+    "initialization": {
+      "title": "ドキュメントの処理",
+      "shortTitle": "初期処理",
+      "description": "PDFを読み込みます。読み込み中の表示は、解析とベクトル化が進行していることを示します。",
+      "imageAlt": "ドキュメントの処理状況"
+    },
+    "chat-interaction": {
+      "title": "チャットで質問",
+      "shortTitle": "チャット",
+      "description": "チャットボットに質問します。初期設定ではDense RAGを使って、回答に関係する情報を検索します。",
+      "imageAlt": "チャット画面"
+    },
+    "deep-analysis": {
+      "title": "詳細分析を実行",
+      "shortTitle": "詳細分析",
+      "description": "検索パイプラインやチャンク分割設定の比較分析と、各検索方式のスコアを確認します。",
+      "imageAlt": "詳細分析の設定とパイプライン比較"
+    },
+    "ground-truth": {
+      "title": "正解チャンクを選び回答を入力",
+      "shortTitle": "正解チャンク",
+      "description": "正解データの画面で検索されたテキストを確認し、事実関係を確かめて参照元と照合します。",
+      "imageAlt": "正解データと検索コンテキストの選択画面"
+    },
+    "hybrid-processing": {
+      "title": "ハイブリッド検索",
+      "shortTitle": "ハイブリッド処理",
+      "description": "精度を高めるため、DenseとSparseのハイブリッド検索および再ランキングをバックグラウンドで実行します。",
+      "imageAlt": "ハイブリッド検索の設定"
+    },
+    "scoring-results": {
+      "title": "スコアと結果",
+      "shortTitle": "スコアと結果",
+      "description": "回答関連性と忠実度のスコアをリアルタイムで確認し、検索された文章が質問にどれほど合っているかを把握できます。",
+      "imageAlt": "回答関連性と忠実度のスコア"
+    },
+    "sidebar-configuration": {
+      "title": "サイドバーの設定",
+      "shortTitle": "サイドバー設定",
+      "description": "サイドバーで詳細設定を変更できます。マルチホップ推論、Corrective CRAGの評価、クロスエンコーダーによる再ランキング、カスタムモデルの接続先を設定します。",
+      "imageAlt": "サイドバーのパイプライン設定"
+    },
+    "ground-truth-selection": {
+      "title": "正解チャンクの選択",
+      "shortTitle": "正解チャンク選択",
+      "description": "正解データの画面で、正しい回答を示していると思われるテキスト部分を選択します。",
+      "imageAlt": "正解データの選択画面"
+    },
+    "evaluation": {
+      "title": "評価",
+      "shortTitle": "評価",
+      "description": "正解データを確定すると、それに基づく評価指標が表示され、結果を分析できます。",
+      "imageAlt": "回答の下に表示される評価指標"
+    }
+  }
+}

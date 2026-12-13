@@ -1,59 +1,28 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, Github } from "lucide-react";
 import { useSeo, REPO_URL } from "../lib/seo";
 import Footer from "../components/Footer";
-
-const layers = [
-  {
-    n: "01",
-    title: "Core retriever",
-    body: "Dense retrieval over embeddings, sparse BM25 retrieval over the same chunks, and a hybrid stage that merges both candidate sets, removes duplicates and reranks what remains with a cross-encoder.",
-  },
-  {
-    n: "02",
-    title: "Corrective RAG (CRAG)",
-    body: "Retrieved context is self-graded as correct, ambiguous or incorrect. Correct context is filtered down to its strongest chunks, ambiguous context is refined by decomposing and recomposing the query, and context judged insufficient escalates to fallback retrieval outside the index.",
-  },
-  {
-    n: "03",
-    title: "Multi-hop orchestrator",
-    body: "Questions whose answer is spread across several documents are decomposed into sequential retrieval hops — up to three — where each hop's bridge query is formed from what earlier hops retrieved.",
-  },
-];
-
-const metrics = [
-  {
-    group: "Retrieval (measured offline)",
-    items: ["Hit Rate", "Recall@k", "Precision@k", "MRR", "MAP"],
-  },
-  {
-    group: "Generation",
-    items: [
-      "BERTScore",
-      "RAGAs Faithfulness",
-      "RAGAs Answer Relevancy",
-      "RAGAs Answer Correctness",
-    ],
-  },
-];
-
-const references = [
-  {
-    text: "Yan et al. — Corrective Retrieval-Augmented Generation",
-    note: "the self-grading and correction layer",
-  },
-  {
-    text: "Tang et al. — MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
-    note: "the benchmark and the bundled news corpus",
-  },
-  {
-    text: "RAGAs evaluation framework, and BERTScore",
-    note: "the generation metrics",
-  },
-];
+import { localizedPath, useLocale } from "../i18n/locales";
 
 const About: React.FC = () => {
+  const locale = useLocale();
+  const { t } = useTranslation("about");
+  const layers = [
+    { n: "01", title: t("layers.core.title"), body: t("layers.core.body") },
+    { n: "02", title: t("layers.corrective.title"), body: t("layers.corrective.body") },
+    { n: "03", title: t("layers.multiHop.title"), body: t("layers.multiHop.body") },
+  ];
+  const metrics = [
+    { group: t("metrics.retrieval"), items: [t("metrics.hitRate"), "Recall@k", "Precision@k", "MRR", "MAP"] },
+    { group: t("metrics.generation"), items: ["BERTScore", t("metrics.faithfulness"), t("metrics.answerRelevancy"), t("metrics.answerCorrectness")] },
+  ];
+  const references = [
+    { text: "Yan et al. — Corrective Retrieval-Augmented Generation", note: t("references.corrective") },
+    { text: "Tang et al. — MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries", note: t("references.benchmark") },
+    { text: "RAGAs evaluation framework, and BERTScore", note: t("references.metrics") },
+  ];
   useSeo({
     title: "About the project | CRAG MultiHop RAG",
     description:
@@ -65,25 +34,20 @@ const About: React.FC = () => {
     <div className="pt-16 bg-background text-foreground">
       <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-          About
+          {t("eyebrow")}
         </p>
         <h1 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight leading-tight">
-          A research pipeline you can talk to
+          {t("title")}
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          This project implements and evaluates an integrated
-          retrieval-augmented generation pipeline that stacks three layers on
-          top of each other, then wraps the result in a web app so the behaviour
-          of each layer is visible while a question is being answered. It was
-          built as a research project on the{" "}
+          {t("introBeforeBrand")} {" "}
           <strong className="font-semibold text-foreground">MultiHop-RAG</strong>{" "}
-          benchmark, and the deployed instance runs the same pipeline as the
-          experiments.
+          {t("introAfterBrand")}
         </p>
 
         <section aria-labelledby="layers-heading" className="mt-16">
           <h2 id="layers-heading" className="text-2xl font-bold tracking-tight">
-            The three layers
+            {t("layers.heading")}
           </h2>
           <div className="mt-8 space-y-4">
             {layers.map((l) => (
@@ -107,13 +71,10 @@ const About: React.FC = () => {
 
         <section aria-labelledby="metrics-heading" className="mt-16">
           <h2 id="metrics-heading" className="text-2xl font-bold tracking-tight">
-            How it is evaluated
+            {t("evaluation.heading")}
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            The pipeline is scored on the MultiHop-RAG benchmark across both
-            retrieval and generation. Of these, the web app computes and displays
-            two per answer — faithfulness and answer relevancy — because they can
-            be measured without a ground-truth reference.
+            {t("evaluation.body")}
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {metrics.map((m) => (
@@ -138,33 +99,24 @@ const About: React.FC = () => {
 
         <section aria-labelledby="honesty-heading" className="mt-16">
           <h2 id="honesty-heading" className="text-2xl font-bold tracking-tight">
-            Scope of this deployment
+            {t("scope.heading")}
           </h2>
           <ul className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
             <li>
-              Sign-in takes a username and an email address and sets no password,
-              so per-user document collections separate your data from other
-              people&apos;s but do not protect it. Please don&apos;t upload
-              confidential material.
+              {t("scope.account")}
             </li>
             <li>
-              Embeddings, answer generation and the evaluation judge are called
-              through OpenRouter; the reranker and the retrieval grader are
-              downloaded once and run on the server. Answers therefore depend on
-              third-party model availability.
+              {t("scope.providers")}
             </li>
             <li>
-              The offline experiment harness — the retrieval metrics, the
-              benchmark runs, the ground-truth comparisons — is not part of this
-              web app. What you see here is the pipeline itself, plus live
-              generation scoring.
+              {t("scope.experiments")}
             </li>
           </ul>
         </section>
 
         <section aria-labelledby="refs-heading" className="mt-16">
           <h2 id="refs-heading" className="text-2xl font-bold tracking-tight">
-            References
+            {t("references.heading")}
           </h2>
           <ul className="mt-6 space-y-3">
             {references.map((r) => (
@@ -180,10 +132,10 @@ const About: React.FC = () => {
 
         <div className="mt-16 flex flex-wrap gap-3">
           <Link
-            to="/docs"
+            to={localizedPath("/docs", locale)}
             className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
-            See the walkthrough
+            {t("walkthrough")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a
@@ -193,7 +145,7 @@ const About: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-5 py-3 font-semibold transition-colors hover:border-primary/50 hover:text-primary"
           >
             <Github className="h-4 w-4" aria-hidden="true" />
-            Read the source
+            {t("source")}
           </a>
         </div>
       </div>

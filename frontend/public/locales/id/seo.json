@@ -1,0 +1,61 @@
+{
+  "openGraphLocale": "id_ID",
+  "imageAlt": "CRAG MultiHop RAG — pencarian multi-hop korektif dengan pemeringkatan ulang",
+  "pages": {
+    "home": {
+      "title": "Tanya Jawab Dokumen PDF | CRAG MultiHop RAG",
+      "description": "Ajukan pertanyaan tentang PDF, URL, dan catatan lalu lihat jawaban berdasarkan dokumen. Gunakan pencarian Dense dan BM25, penilaian mandiri Corrective RAG, hingga 3 tahap pencarian, dan skor jawaban.",
+      "keywords": "tanya dokumen PDF, tanya jawab isi dokumen, chat PDF, RAG multi-hop, pencarian BM25"
+    },
+    "features": {
+      "title": "Fitur Corrective Multi-Hop RAG | CRAG MultiHop RAG",
+      "description": "Kenali pencarian hibrida, penilaian mandiri Corrective RAG, tanya jawab multi-hop, pemeringkatan lokal, dan skor kualitas jawaban.",
+      "keywords": "fitur Corrective RAG, pencarian dokumen multi-hop, pencarian hibrida"
+    },
+    "howItWorks": {
+      "title": "Cara Kerja Corrective Multi-Hop RAG | CRAG MultiHop RAG",
+      "description": "Ikuti proses pertanyaan melalui pencarian hibrida, penilaian konteks, hingga tiga tahap pencarian, pemeringkatan ulang, dan evaluasi jawaban.",
+      "keywords": "cara kerja RAG multi-hop, Corrective RAG, pipeline RAG"
+    },
+    "benchmarks": {
+      "title": "Evaluasi dan Tolok Ukur MultiHop-RAG | CRAG MultiHop RAG",
+      "description": "Pelajari tolok ukur MultiHop-RAG dan metrik untuk menilai kualitas pencarian serta jawaban dalam proyek riset ini.",
+      "keywords": "tolok ukur MultiHop-RAG, evaluasi RAG, metrik pencarian, kesetiaan jawaban"
+    },
+    "models": {
+      "title": "Model yang Digunakan CRAG MultiHop RAG",
+      "description": "Lihat model bahasa, embedding, pemeringkatan ulang, dan penilai pencarian yang digunakan CRAG MultiHop RAG.",
+      "keywords": "model RAG, model embedding, reranker lokal, model bahasa"
+    },
+    "selfHost": {
+      "title": "Hosting Mandiri CRAG MultiHop RAG | Panduan Penyiapan",
+      "description": "Jalankan aplikasi riset CRAG MultiHop RAG di server sendiri dengan Docker Compose dan atur penyedia model.",
+      "keywords": "hosting mandiri RAG, penerapan CRAG, aplikasi RAG Docker"
+    },
+    "faq": {
+      "title": "Pertanyaan Umum | CRAG MultiHop RAG",
+      "description": "Jawaban atas pertanyaan tentang Corrective RAG, pencarian multi-hop, penyiapan, privasi, model, dan evaluasi.",
+      "keywords": "FAQ Corrective RAG, pertanyaan RAG multi-hop, penyiapan RAG"
+    },
+    "about": {
+      "title": "Tentang Proyek | CRAG MultiHop RAG",
+      "description": "Proyek riset yang menggabungkan pencarian hibrida dan pemeringkatan ulang, penilaian mandiri Corrective RAG, serta penguraian pertanyaan multi-hop.",
+      "keywords": "proyek CRAG MultiHop RAG, riset Corrective RAG, MultiHop-RAG"
+    },
+    "docs": {
+      "title": "Panduan CRAG MultiHop RAG | Dokumentasi",
+      "description": "Panduan langkah demi langkah untuk menambahkan dokumen, mengajukan pertanyaan, dan memahami hasil pencarian.",
+      "keywords": "dokumentasi CRAG MultiHop RAG, panduan tanya jawab dokumen"
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi | CRAG MultiHop RAG",
+      "description": "Pelajari cara CRAG MultiHop RAG menangani dokumen yang diunggah, permintaan model, dan data aplikasi.",
+      "keywords": "kebijakan privasi CRAG, pengelolaan data dokumen"
+    },
+    "terms": {
+      "title": "Ketentuan Layanan | CRAG MultiHop RAG",
+      "description": "Ketentuan penggunaan aplikasi riset CRAG MultiHop RAG.",
+      "keywords": "ketentuan layanan CRAG, ketentuan aplikasi RAG"
+    }
+  }
+}

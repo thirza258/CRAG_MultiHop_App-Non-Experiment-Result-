@@ -1,0 +1,10 @@
+{
+  "missingFields": "Please enter both username and email.",
+  "signUpFailed": "Sign up failed.",
+  "signIn": "Sign in",
+  "researchBuild": "CRAG MultiHop RAG — research build",
+  "username": "Username",
+  "email": "Email",
+  "login": "Log in",
+  "goBack": "Go Back"
+}

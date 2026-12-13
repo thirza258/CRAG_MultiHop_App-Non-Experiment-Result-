@@ -1,0 +1,90 @@
+{
+  "documentation": "Documentación",
+  "stepLabel": "Paso",
+  "seoTitle": "Cómo usar la aplicación paso a paso | CRAG MultiHop RAG",
+  "seoDescription": "Guía de la aplicación: explora la plataforma, inicia sesión, añade un PDF, una URL o texto, espera a que se indexe y pregunta a la canalización correctiva de varios pasos. Consulta también los fragmentos y las puntuaciones.",
+  "seoStepDescription": "Paso {{number}}: {{title}}. Guía de uso de la canalización CRAG MultiHop RAG.",
+  "breadcrumbHome": "Inicio",
+  "pageTitle": "Cómo usar la aplicación paso a paso",
+  "intro": "Explora la plataforma, inicia sesión, añade contenido para que la aplicación lo lea y formula tu pregunta. Cada paso explica lo que aparece en pantalla y el proceso que se ejecuta en segundo plano.",
+  "stepsNavigation": "Pasos de la documentación",
+  "allSteps": "Todos los pasos",
+  "directLink": "Enlace directo a {{title}}",
+  "directLinkTitle": "Enlace directo",
+  "openScreenshot": "Abrir captura a tamaño completo: {{alt}}",
+  "viewFullSize": "Ver a tamaño completo",
+  "steps": {
+    "landing-page": {
+      "title": "Descripción de la plataforma y página de inicio",
+      "shortTitle": "Descripción de la plataforma",
+      "description": "Explora la página de inicio para conocer la arquitectura Corrective Multi-Hop RAG, probar el simulador interactivo y empezar a chatear o consultar la documentación.",
+      "imageAlt": "Página de inicio de CRAG MultiHop RAG y simulador en directo"
+    },
+    "account-creation": {
+      "title": "Creación de cuenta e inicio de sesión",
+      "shortTitle": "Crear una cuenta",
+      "description": "Crea un nombre de usuario e introduce tu correo electrónico. Con la misma cuenta puedes retomar la sesión desde distintos dispositivos.",
+      "imageAlt": "Pantalla de inicio de sesión"
+    },
+    "document-ingestion": {
+      "title": "Añadir documentos",
+      "shortTitle": "Añadir documentos",
+      "description": "Introduce la URL de un PDF o pega texto directamente. El sistema prepara el contenido para la base de conocimiento.",
+      "imageAlt": "Pantalla para subir un PDF"
+    },
+    "initialization": {
+      "title": "Preparación",
+      "shortTitle": "Preparación",
+      "description": "El sistema procesa el PDF. El indicador de carga muestra que se está analizando y convirtiendo en vectores.",
+      "imageAlt": "Indicador de procesamiento del documento"
+    },
+    "chat-interaction": {
+      "title": "Conversar con la aplicación",
+      "shortTitle": "Conversación",
+      "description": "Haz preguntas al chatbot. De forma predeterminada, utiliza Dense RAG para buscar contexto pertinente para las respuestas.",
+      "imageAlt": "Interfaz de chat"
+    },
+    "deep-analysis": {
+      "title": "Iniciar un análisis detallado",
+      "shortTitle": "Análisis detallado",
+      "description": "Consulta comparaciones detalladas entre los procesos de búsqueda, las opciones de fragmentación y las puntuaciones de cada método.",
+      "imageAlt": "Configuración del análisis detallado y comparación de procesos"
+    },
+    "ground-truth": {
+      "title": "Seleccionar fragmentos de referencia y responder",
+      "shortTitle": "Fragmentos de referencia",
+      "description": "En la vista Ground Truth, revisa los fragmentos recuperados, comprueba los datos y compáralos con las fuentes de referencia.",
+      "imageAlt": "Selección de Ground Truth y contexto recuperado"
+    },
+    "hybrid-processing": {
+      "title": "Procesamiento híbrido",
+      "shortTitle": "Procesamiento híbrido",
+      "description": "El sistema ejecuta en segundo plano una búsqueda híbrida Dense y Sparse, seguida de un reordenamiento para mejorar la precisión.",
+      "imageAlt": "Configuración de búsqueda híbrida"
+    },
+    "scoring-results": {
+      "title": "Puntuaciones y resultados",
+      "shortTitle": "Puntuaciones y resultados",
+      "description": "Consulta en tiempo real las puntuaciones de relevancia y fidelidad para saber en qué medida los fragmentos encontrados responden a tu pregunta.",
+      "imageAlt": "Puntuaciones de relevancia y fidelidad de la respuesta"
+    },
+    "sidebar-configuration": {
+      "title": "Configuración de la barra lateral",
+      "shortTitle": "Configuración de la barra",
+      "description": "Configura opciones avanzadas en la barra lateral: razonamiento de varios pasos, evaluación Corrective CRAG, reordenadores cross-encoder y endpoints de modelos personalizados.",
+      "imageAlt": "Configuración del proceso en la barra lateral"
+    },
+    "ground-truth-selection": {
+      "title": "Seleccionar el fragmento de referencia",
+      "shortTitle": "Seleccionar referencia",
+      "description": "En la vista Ground Truth, selecciona el fragmento de texto que consideres que contiene la respuesta correcta.",
+      "imageAlt": "Pantalla de selección de Ground Truth"
+    },
+    "evaluation": {
+      "title": "Evaluación",
+      "shortTitle": "Evaluación",
+      "description": "Cuando se establece el Ground Truth, aparecen las métricas de evaluación correspondientes para analizarlas.",
+      "imageAlt": "Métricas de evaluación debajo de una respuesta"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "openGraphLocale": "es_ES",
+  "imageAlt": "CRAG MultiHop RAG: búsqueda correctiva de varios pasos con reordenamiento",
+  "pages": {
+    "home": {
+      "title": "Pregúntale a tus PDF | CRAG MultiHop RAG",
+      "description": "Haz preguntas sobre tus PDF, URL y notas y consulta respuestas basadas en los documentos. Combina búsqueda Dense y BM25, autoevaluación Corrective RAG, hasta 3 pasos de búsqueda y puntuaciones de fidelidad.",
+      "keywords": "preguntar a un PDF, chat con PDF, preguntas sobre documentos, RAG de varios pasos, búsqueda BM25"
+    },
+    "features": {
+      "title": "Funciones de Corrective Multi-Hop RAG | CRAG MultiHop RAG",
+      "description": "Descubre la búsqueda híbrida, la autoevaluación Corrective RAG, las preguntas de varios pasos, el reordenamiento local y las puntuaciones de calidad.",
+      "keywords": "funciones Corrective RAG, búsqueda de documentos de varios pasos, búsqueda híbrida"
+    },
+    "howItWorks": {
+      "title": "Cómo funciona Corrective Multi-Hop RAG | CRAG MultiHop RAG",
+      "description": "Sigue el recorrido de una pregunta por la búsqueda híbrida, la evaluación del contexto, hasta tres pasos de búsqueda, el reordenamiento y la evaluación de la respuesta.",
+      "keywords": "cómo funciona RAG de varios pasos, Corrective RAG, proceso RAG"
+    },
+    "benchmarks": {
+      "title": "Evaluación y benchmark MultiHop-RAG | CRAG MultiHop RAG",
+      "description": "Conoce el benchmark MultiHop-RAG y las métricas que se usan para evaluar la recuperación y la calidad de las respuestas.",
+      "keywords": "benchmark MultiHop-RAG, evaluación RAG, métricas de búsqueda, fidelidad de respuestas"
+    },
+    "models": {
+      "title": "Modelos de CRAG MultiHop RAG",
+      "description": "Consulta los modelos de lenguaje, embeddings, reordenamiento y evaluación de la búsqueda que utiliza CRAG MultiHop RAG.",
+      "keywords": "modelos RAG, modelos de embeddings, reordenador local, modelos de lenguaje"
+    },
+    "selfHost": {
+      "title": "Aloja CRAG MultiHop RAG en tu servidor | Configuración",
+      "description": "Ejecuta la aplicación de investigación CRAG MultiHop RAG en tu propio servidor con Docker Compose y configura el proveedor de modelos.",
+      "keywords": "alojamiento propio RAG, desplegar CRAG, aplicación RAG Docker"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes | CRAG MultiHop RAG",
+      "description": "Respuestas a preguntas habituales sobre Corrective RAG, búsqueda de varios pasos, configuración, privacidad, modelos y evaluación.",
+      "keywords": "FAQ Corrective RAG, dudas sobre RAG de varios pasos, configuración RAG"
+    },
+    "about": {
+      "title": "Acerca del proyecto | CRAG MultiHop RAG",
+      "description": "Proyecto de investigación que combina búsqueda híbrida y reordenamiento, autoevaluación Corrective RAG y descomposición de preguntas en varios pasos.",
+      "keywords": "proyecto CRAG MultiHop RAG, investigación Corrective RAG, MultiHop-RAG"
+    },
+    "docs": {
+      "title": "Cómo usar CRAG MultiHop RAG | Documentación",
+      "description": "Guía paso a paso para añadir documentos, hacer preguntas y entender los resultados de búsqueda.",
+      "keywords": "documentación CRAG MultiHop RAG, guía de preguntas sobre documentos"
+    },
+    "privacy": {
+      "title": "Política de privacidad | CRAG MultiHop RAG",
+      "description": "Descubre cómo CRAG MultiHop RAG gestiona los documentos subidos, las solicitudes a modelos y los datos de la aplicación.",
+      "keywords": "política de privacidad CRAG, gestión de datos de documentos"
+    },
+    "terms": {
+      "title": "Términos del servicio | CRAG MultiHop RAG",
+      "description": "Condiciones de uso de esta versión de investigación de CRAG MultiHop RAG.",
+      "keywords": "términos de servicio CRAG, condiciones de aplicación RAG"
+    }
+  }
+}

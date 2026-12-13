@@ -1,0 +1,47 @@
+{
+  "eyebrow": "Sobre el proyecto",
+  "title": "Un proceso de investigación con el que puedes interactuar",
+  "introBeforeBrand": "Este proyecto implementa y evalúa un proceso integrado de generación aumentada por recuperación compuesto por tres capas. La aplicación web muestra cómo funciona cada capa mientras responde a una pregunta. La investigación utiliza el benchmark",
+  "introAfterBrand": "y la instancia desplegada ejecuta el mismo proceso que se usó en los experimentos.",
+  "layers": {
+    "heading": "Las tres capas",
+    "core": {
+      "title": "Recuperador principal",
+      "body": "Se combinan la recuperación densa mediante embeddings y la recuperación dispersa BM25 sobre los mismos fragmentos. La fase híbrida combina ambos conjuntos de candidatos, elimina duplicados y vuelve a ordenar los resultados restantes con un cross-encoder."
+    },
+    "corrective": {
+      "title": "Generación aumentada por recuperación correctiva (CRAG)",
+      "body": "El contexto recuperado se evalúa como correcto, ambiguo o incorrecto. Del contexto correcto se conservan los fragmentos más relevantes; el ambiguo se refina descomponiendo y reformulando la consulta; si el contexto es insuficiente, se activa una búsqueda alternativa fuera del índice."
+    },
+    "multiHop": {
+      "title": "Coordinador de varios pasos",
+      "body": "Las preguntas cuya respuesta se reparte entre varios documentos se dividen en pasos de recuperación secuenciales, hasta un máximo de tres. La consulta que enlaza cada paso se construye a partir de lo recuperado en los pasos anteriores."
+    }
+  },
+  "evaluation": {
+    "heading": "Cómo se evalúa",
+    "body": "El benchmark MultiHop-RAG evalúa el proceso tanto en recuperación como en generación. La aplicación web calcula y muestra dos puntuaciones por respuesta —fidelidad y relevancia de la respuesta— porque pueden medirse sin una respuesta de referencia."
+  },
+  "metrics": {
+    "retrieval": "Recuperación (medición sin conexión)",
+    "generation": "Generación",
+    "hitRate": "Tasa de aciertos",
+    "faithfulness": "Fidelidad de RAGAs",
+    "answerRelevancy": "Relevancia de la respuesta de RAGAs",
+    "answerCorrectness": "Corrección de la respuesta de RAGAs"
+  },
+  "scope": {
+    "heading": "Alcance de este despliegue",
+    "account": "El acceso solicita un nombre de usuario y un correo electrónico, pero no establece una contraseña. Las colecciones de documentos de cada usuario se mantienen separadas, pero eso no las protege. No subas información confidencial.",
+    "providers": "OpenRouter proporciona los modelos para generar embeddings, respuestas y evaluaciones. El reranker y el evaluador de recuperación se descargan una vez y se ejecutan en el servidor. Por eso, las respuestas dependen de la disponibilidad de modelos de terceros.",
+    "experiments": "El entorno de experimentación sin conexión —métricas de recuperación, ejecuciones del benchmark y comparaciones con respuestas de referencia— no forma parte de esta aplicación web. Aquí se ofrece el proceso y la puntuación de generación en tiempo real."
+  },
+  "references": {
+    "heading": "Referencias",
+    "corrective": "la capa de autoevaluación y corrección",
+    "benchmark": "el benchmark y el corpus de noticias incluido",
+    "metrics": "las métricas de generación"
+  },
+  "walkthrough": "Ver la guía de uso",
+  "source": "Ver el código fuente"
+}

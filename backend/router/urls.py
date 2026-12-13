@@ -9,12 +9,14 @@ from .views import (
     ConversationHistoryView,
     ConversationView,
     DeleteDocumentView,
-    DocumentView
+    DocumentView,
+    LanguagePreferenceView,
 )
 from django.urls import re_path
 from .consumers import QueryStreamConsumer
 
 urlpatterns = [
+    path("language/<str:username>/", LanguagePreferenceView.as_view(), name="language-preference"),
     path("insert-data/", InsertDataView.as_view(), name="insert-data"),
     path("insert-text/", InsertTextView.as_view(), name="insert-text"),
     path("insert-url/", InsertURLView.as_view(), name="insert-url"),

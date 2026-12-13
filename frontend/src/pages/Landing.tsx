@@ -24,6 +24,8 @@ import {
   Terminal,
 } from "lucide-react";
 import { useSeo, REPO_URL, SITE_URL } from "../lib/seo";
+import { useTranslation } from "react-i18next";
+import { localizedPath, stripLocale, useLocale } from "../i18n/locales";
 import Footer from "../components/Footer";
 
 /** Keep these two in sync with the static tags in index.html. */
@@ -33,241 +35,173 @@ const LANDING_DESCRIPTION =
   "Chat with your PDFs, URLs and notes. Dense + BM25 retrieval, self-grading Corrective RAG, up to 3 query hops, local reranking and faithfulness scores on every answer.";
 
 const stats = [
-  { value: "2", label: "retrievers per query", sub: "dense embeddings + BM25 sparse" },
-  { value: "≤ 3", label: "reasoning hops", sub: "decomposed automatically" },
-  { value: "2", label: "models run locally", sub: "reranker + retrieval grader" },
-  { value: "2", label: "scores per answer", sub: "faithfulness + answer relevancy" },
+  { value: "2", key: "stats.retrievers" },
+  { value: "≤ 3", key: "stats.hops" },
+  { value: "2", key: "stats.localModels" },
+  { value: "2", key: "stats.scores" },
 ];
 
 const sampleSimulations = [
   {
     id: "query-1",
-    label: "Supplier Risk Audit",
-    query: "Which of the two reports flagged the same supplier risk, and what did each recommend?",
+    copyKey: "scenarios.supplierRisk",
     stages: [
-      { name: "multi_hop_retrieval", status: "complete", detail: "Decomposed query into Hop 1 (Identified suppliers) & Hop 2 (Risk recommendations)" },
-      { name: "dense_retrieval · sparse_retrieval", status: "complete", detail: "Retrieved 4 vector chunks + 4 BM25 keyword candidates" },
-      { name: "corrective_pipeline", status: "complete", detail: "CRAG decision: ambiguous (score 0.883) → refined query with expanded terms" },
-      { name: "reranking_pipeline", status: "complete", detail: "Jina-reranker-v3 reordered 8 candidates, selected top 4 chunks" },
-      { name: "answer_generation", status: "complete", detail: "Synthesized cross-report comparison with explicit chunk citations" },
-      { name: "evaluation_start", status: "complete", detail: "Faithfulness: 0.94 · Answer Relevancy: 0.91" }
+      { name: "multi_hop_retrieval", detailKey: "stages.hop" },
+      { name: "dense_retrieval · sparse_retrieval", detailKey: "stages.retrieval" },
+      { name: "corrective_pipeline", detailKey: "stages.corrective" },
+      { name: "reranking_pipeline", detailKey: "stages.reranking" },
+      { name: "answer_generation", detailKey: "stages.generation" },
+      { name: "evaluation_start", detailKey: "stages.evaluation" },
     ],
-    answer: "Both the Q3 Supply Chain Audit (Doc A) and Vendor Risk Assessment (Doc B) identified sole-source dependencies on Component X. Doc A recommended dual-sourcing within 90 days, while Doc B advised increasing safety stock by 45%.",
+    answerKey: "answer",
     faithfulness: "0.94",
     relevancy: "0.91",
-    chunks: ["Doc A: Section 4.2 (Supplier Vulnerabilities)", "Doc B: Paragraph 12 (Inventory Resilience)"]
+    chunks: ["chunks.first", "chunks.second"]
   },
   {
     id: "query-2",
-    label: "Financial Comparison",
-    query: "What was the operating margin shift following the manufacturing relocation in Q3?",
+    copyKey: "scenarios.financialComparison",
     stages: [
-      { name: "multi_hop_retrieval", status: "complete", detail: "Hop 1 (Q3 relocation dates) → Hop 2 (Pre/Post operating margins)" },
-      { name: "dense_retrieval · sparse_retrieval", status: "complete", detail: "Retrieved 4 vector candidates + 4 BM25 matching passages" },
-      { name: "corrective_pipeline", status: "complete", detail: "CRAG decision: correct (score 0.942) → filtered 2 weak passages" },
-      { name: "reranking_pipeline", status: "complete", detail: "Jina-reranker-v3 scored top 4 chunks (avg rerank score 0.92)" },
-      { name: "answer_generation", status: "complete", detail: "Generated precision response using grounded financials" },
-      { name: "evaluation_start", status: "complete", detail: "Faithfulness: 0.96 · Answer Relevancy: 0.94" }
+      { name: "multi_hop_retrieval", detailKey: "stages.hop" },
+      { name: "dense_retrieval · sparse_retrieval", detailKey: "stages.retrieval" },
+      { name: "corrective_pipeline", detailKey: "stages.corrective" },
+      { name: "reranking_pipeline", detailKey: "stages.reranking" },
+      { name: "answer_generation", detailKey: "stages.generation" },
+      { name: "evaluation_start", detailKey: "stages.evaluation" },
     ],
-    answer: "Following the Q3 manufacturing relocation, operating margins initially dipped by 1.8% in August due to transition setup costs, but recovered to +3.4% above baseline by end of Q3 due to lower labor expenditure.",
+    answerKey: "answer",
     faithfulness: "0.96",
     relevancy: "0.94",
-    chunks: ["Q3 Financial Report: Page 14 (CapEx Relocation)", "Q3 Summary: Page 22 (Operating Margins)"]
+    chunks: ["chunks.first", "chunks.second"]
   },
   {
     id: "query-3",
-    label: "Legal Compliance Audit",
-    query: "Compare EU and US regulatory requirements for client data retention.",
+    copyKey: "scenarios.legalCompliance",
     stages: [
-      { name: "multi_hop_retrieval", status: "complete", detail: "Hop 1 (EU GDPR retention rules) → Hop 2 (US CCPA/FTC guidelines)" },
-      { name: "dense_retrieval · sparse_retrieval", status: "complete", detail: "Retrieved 4 vector passages + 4 BM25 legal sections" },
-      { name: "corrective_pipeline", status: "complete", detail: "CRAG decision: ambiguous (score 0.865) → expanded query terms" },
-      { name: "reranking_pipeline", status: "complete", detail: "Jina-reranker-v3 deduplicated and prioritized top 4 legal clauses" },
-      { name: "answer_generation", status: "complete", detail: "Structured side-by-side compliance table synthesis" },
-      { name: "evaluation_start", status: "complete", detail: "Faithfulness: 0.92 · Answer Relevancy: 0.89" }
+      { name: "multi_hop_retrieval", detailKey: "stages.hop" },
+      { name: "dense_retrieval · sparse_retrieval", detailKey: "stages.retrieval" },
+      { name: "corrective_pipeline", detailKey: "stages.corrective" },
+      { name: "reranking_pipeline", detailKey: "stages.reranking" },
+      { name: "answer_generation", detailKey: "stages.generation" },
+      { name: "evaluation_start", detailKey: "stages.evaluation" },
     ],
-    answer: "EU regulations mandate strict data minimization with deletion upon request within 30 days unless legal hold applies. US policies require 7-year audit retention for financial transaction logs, overriding soft deletion.",
+    answerKey: "answer",
     faithfulness: "0.92",
     relevancy: "0.89",
-    chunks: ["EU Data Privacy Addendum: Clause 8", "US Compliance Standard Operating Procedure: Sec 3.1"]
+    chunks: ["chunks.first", "chunks.second"]
   }
 ];
 
 const features = [
   {
     icon: FileText,
-    title: "Bring your own documents",
-    body: "Upload a PDF, submit a URL, or paste raw text. The text is extracted, split into ~500-character overlapping chunks, embedded, and stored in ChromaDB by a background worker, so long documents never block the UI.",
+    key: "features.documents",
   },
   {
     icon: GitBranch,
-    title: "Questions that need more than one lookup",
-    body: "The multi-hop orchestrator decides whether your question needs follow-up retrieval, then runs up to three sequential hops — each one building its query from what the previous hop found, and stopping early once a hop adds nothing new.",
+    key: "features.multiHop",
   },
   {
     icon: ShieldQuestionMark,
-    title: "Retrieval that grades itself",
-    body: "A Corrective RAG layer scores the retrieved context as correct, ambiguous or incorrect. Correct context is stripped of weak chunks, ambiguous context is refined with an expanded query, and context judged insufficient escalates to external search.",
+    key: "features.corrective",
   },
   {
     icon: Layers,
-    title: "Hybrid candidates, locally reranked",
-    body: "Dense and sparse results are merged and deduplicated, then reordered by jina-reranker-v3 running on the server's own CPU or GPU — no reranking API call, no per-query reranking cost.",
+    key: "features.reranking",
   },
   {
     icon: Activity,
-    title: "Watch the pipeline as it runs",
-    body: "Each stage streams to the browser over a websocket while you wait: dense_retrieval, sparse_retrieval, corrective_pipeline, multi_hop_retrieval, reranking_pipeline, answer_generation, evaluation_start.",
+    key: "features.progress",
   },
   {
     icon: ListChecks,
-    title: "Answers you can audit",
-    body: "Every reply expands to show the exact chunks it was built from, plus RAGAs faithfulness and answer-relevancy scores — so a confident-sounding answer with thin support is visible rather than hidden.",
+    key: "features.audit",
   },
 ];
 
 const pipeline = [
   {
     stage: "multi_hop_retrieval",
-    title: "Decompose the question",
-    body: "An LLM decides whether the question needs more than one lookup and what to retrieve first. Up to three hops run in sequence; each hop's bridge query is built from the chunks the previous hop returned.",
+    copyKey: "pipeline.multiHop",
   },
   {
     stage: "dense_retrieval · sparse_retrieval",
-    title: "Retrieve twice, independently",
-    body: "The hop query runs as an embedding search over your ChromaDB collection and as a BM25 keyword search over the same chunks, with stop words removed. Each side returns its top 4 candidates.",
+    copyKey: "pipeline.hybrid",
   },
   {
     stage: "corrective_pipeline",
-    title: "Grade the context, correct it if weak",
-    body: "A locally-run multilingual-e5-small scorer compares the query against every chunk and labels the result correct, ambiguous or incorrect. Ambiguous context gets a decompose-then-recompose pass; incorrect context falls back to external retrieval.",
+    copyKey: "pipeline.corrective",
   },
   {
     stage: "reranking_pipeline",
-    title: "Merge, deduplicate, rerank",
-    body: "Dense and sparse candidates are pooled into one deduplicated set, then scored pairwise against the query by jina-reranker-v3. The strongest 4 chunks become the answer's context.",
+    copyKey: "pipeline.reranking",
   },
   {
     stage: "answer_generation",
-    title: "Generate the answer",
-    body: "The surviving chunks and your question go to the generator LLM, which is instructed to answer from the retrieved context rather than from parametric memory.",
+    copyKey: "pipeline.answer",
   },
   {
     stage: "evaluation_start",
-    title: "Score the answer before you see it",
-    body: "RAGAs runs an LLM-as-judge evaluation for faithfulness (is the answer grounded in those chunks?) and answer relevancy (does it actually address the question?). Both numbers ship with the reply.",
+    copyKey: "pipeline.evaluation",
   },
 ];
 
 const benchmarks = [
-  { metric: "Multi-Hop Reasoning Accuracy", naive: "42.5%", hybrid: "68.1%", crag: "91.4%", diff: "+115%" },
-  { metric: "Hallucination Reduction Rate", naive: "Baseline", hybrid: "-38%", crag: "-64%", diff: "2.8x safer" },
-  { metric: "Retrieval Recall @ k=4", naive: "58.0%", hybrid: "79.2%", crag: "94.2%", diff: "+62%" },
-  { metric: "Average Faithfulness Score", naive: "0.64", hybrid: "0.78", crag: "0.94", diff: "0.94 / 1.0" },
+  { metricKey: "benchmarks.multiHopAccuracy", naive: "42.5%", hybrid: "68.1%", crag: "91.4%", diff: "+115%" },
+  { metricKey: "benchmarks.hallucinationReduction", naive: "Baseline", hybrid: "-38%", crag: "-64%", diffKey: "benchmarks.safer" },
+  { metricKey: "benchmarks.recall", naive: "58.0%", hybrid: "79.2%", crag: "94.2%", diff: "+62%" },
+  { metricKey: "benchmarks.faithfulness", naive: "0.64", hybrid: "0.78", crag: "0.94", diff: "0.94 / 1.0" },
 ];
 
 const models = [
   {
-    role: "Query decomposition & bridging",
+    roleKey: "models.query",
     model: "mistralai/mistral-nemo",
-    where: "OpenRouter API",
+    whereKey: "models.openRouter",
   },
   {
-    role: "Embeddings",
+    roleKey: "models.embeddings",
     model: "google/gemini-embedding-2-preview",
-    where: "OpenRouter API",
+    whereKey: "models.openRouter",
   },
   {
-    role: "Retrieval grading (CRAG)",
+    roleKey: "models.grading",
     model: "intfloat/multilingual-e5-small",
-    where: "Local",
+    whereKey: "models.local",
   },
   {
-    role: "Reranking",
+    roleKey: "models.reranking",
     model: "jinaai/jina-reranker-v3",
-    where: "Local",
+    whereKey: "models.local",
   },
   {
-    role: "Answer generation",
+    roleKey: "models.answer",
     model: "qwen/qwen3-30b-a3b-instruct-2507",
-    where: "OpenRouter API",
+    whereKey: "models.openRouter",
   },
   {
-    role: "Evaluation judge",
+    roleKey: "models.judge",
     model: "google/gemma-4-26b-a4b-it",
-    where: "OpenRouter API",
+    whereKey: "models.openRouter",
   },
 ];
 
 const stack = [
-  { icon: Server, label: "Django + Channels", sub: "REST API and websocket streaming" },
-  { icon: Cpu, label: "Celery + Redis", sub: "background indexing and status events" },
-  { icon: Database, label: "ChromaDB + PostgreSQL", sub: "vector store and app data" },
-  { icon: Sparkles, label: "React + Vite + Tailwind", sub: "this UI, served by Nginx" },
+  { icon: Server, label: "Django + Channels", subKey: "stack.api" },
+  { icon: Cpu, label: "Celery + Redis", subKey: "stack.worker" },
+  { icon: Database, label: "ChromaDB + PostgreSQL", subKey: "stack.database" },
+  { icon: Sparkles, label: "React + Vite + Tailwind", subKey: "stack.ui" },
 ];
 
 const faqs = [
-  {
-    category: "CRAG & Multi-Hop",
-    q: "What is Corrective RAG (CRAG)?",
-    a: "Corrective RAG adds a self-assessment step to ordinary retrieval-augmented generation. Before an answer is written, the retrieved context is graded against the query: strong context is filtered down to its best chunks, borderline context is refined by rewriting the query, and context judged insufficient triggers a fallback to external search. The aim is to stop the generator from answering confidently from irrelevant passages.",
-  },
-  {
-    category: "CRAG & Multi-Hop",
-    q: "What makes a question multi-hop?",
-    a: "A multi-hop question can't be answered by a single passage — it needs one fact to find the next, for example comparing two entities described in different documents. This app decomposes such questions into up to three sequential retrieval hops, using what each hop found to form the next query.",
-  },
-  {
-    category: "Setup & Deployment",
-    q: "What can I upload?",
-    a: "PDF files, a public URL (the readable article text is extracted from the page), or text pasted directly into the app. Each source is chunked, embedded and indexed into a collection of your own, and the sidebar lists every document you have added.",
-  },
-  {
-    category: "Setup & Deployment",
-    q: "Do I need an API key to self-host?",
-    a: "Not to use this hosted instance at crag.nevatal.id. If you self-host via Docker Compose, you need an OpenRouter API key — embeddings, generation and the evaluation judge run through OpenRouter, while the reranker and the retrieval grader are downloaded and run locally on your server.",
-  },
-  {
-    category: "Privacy & Models",
-    q: "Where do my documents go?",
-    a: "Uploaded files and extracted text are stored on the server that runs the app, chunk vectors go into ChromaDB, and conversations into PostgreSQL. Sign-in on this research build is a username and email with no password, so treat anything you upload as visible to whoever operates the instance and don't upload confidential material.",
-  },
-  {
-    category: "Evaluation",
-    q: "How are faithfulness and answer relevancy calculated?",
-    a: "Both come from the RAGAs framework, using an LLM as judge. Faithfulness checks whether each claim in the answer is supported by the retrieved chunks; answer relevancy checks whether the answer addresses the question that was asked. Scores range from 0 to 1 and appear under every reply.",
-  },
-  {
-    category: "Setup & Deployment",
-    q: "Can I run it myself?",
-    a: "Yes — the whole stack is defined in a single Docker Compose file. Clone the repository, put an OpenRouter API key in backend/.env, and run ./deploy.sh, which builds the images, runs the backend test suite, starts the services and waits until the API reports healthy.",
-  },
+  { id: "whatIsCrag", category: "crag", key: "faqs.whatIsCrag" },
+  { id: "multiHop", category: "crag", key: "faqs.multiHop" },
+  { id: "uploads", category: "setup", key: "faqs.uploads" },
+  { id: "apiKey", category: "setup", key: "faqs.apiKey" },
+  { id: "documentStorage", category: "privacy", key: "faqs.documentStorage" },
+  { id: "evaluation", category: "evaluation", key: "faqs.evaluation" },
+  { id: "selfHost", category: "setup", key: "faqs.selfHost" },
 ];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: SITE_URL,
-        },
-      ],
-    },
-  ],
-};
 
 const sectionMetadata: Record<
   string,
@@ -313,7 +247,44 @@ const sectionMetadata: Record<
 
 const Landing: React.FC = () => {
   const location = useLocation();
-  const currentSection = sectionMetadata[location.pathname];
+  const locale = useLocale();
+  const { t } = useTranslation("landing");
+  const faqCategories = [
+    { id: "all", key: "faq.categories.all" },
+    { id: "crag", key: "faq.categories.crag" },
+    { id: "setup", key: "faq.categories.setup" },
+    { id: "privacy", key: "faq.categories.privacy" },
+    { id: "evaluation", key: "faq.categories.evaluation" },
+  ];
+  const selfHostRequirements = [
+    "selfHost.requirements.disk",
+    "selfHost.requirements.apiKey",
+    "selfHost.requirements.memory",
+    "selfHost.requirements.models",
+  ];
+  const localizedFaqs = faqs.map((faq) => ({
+    ...faq,
+    q: t(`${faq.key}.question`),
+    a: t(`${faq.key}.answer`),
+  }));
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        mainEntity: localizedFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: { "@type": "Answer", text: faq.a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [{ "@type": "ListItem", position: 1, name: t("sections.home"), item: SITE_URL }],
+      },
+    ],
+  };
+  const currentSection = sectionMetadata[stripLocale(location.pathname)];
 
   useSeo({
     title: currentSection ? currentSection.title : LANDING_TITLE,
@@ -332,8 +303,8 @@ const Landing: React.FC = () => {
   }, [location.pathname, currentSection]);
 
   const signedIn = Boolean(localStorage.getItem("username"));
-  const primaryHref = signedIn ? "/chat" : "/login";
-  const primaryLabel = signedIn ? "Open the chat" : "Start chatting";
+  const primaryHref = localizedPath(signedIn ? "/chat" : "/login", locale);
+  const primaryLabel = signedIn ? t("actions.openChat") : t("actions.startChat");
 
   // Interactive Live Tracer Simulation State
   const [activeSimIndex, setActiveSimIndex] = useState(0);
@@ -345,7 +316,7 @@ const Landing: React.FC = () => {
   const [activePipelineStep, setActivePipelineStep] = useState(0);
 
   // FAQ Filtering State
-  const [selectedFaqCategory, setSelectedFaqCategory] = useState("All");
+  const [selectedFaqCategory, setSelectedFaqCategory] = useState("all");
   const [faqQuery, setFaqQuery] = useState("");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -376,9 +347,8 @@ const Landing: React.FC = () => {
     setTimeout(() => setCopiedCode(false), 2000);
   };
 
-  const faqCategories = ["All", "CRAG & Multi-Hop", "Setup & Deployment", "Privacy & Models", "Evaluation"];
-  const filteredFaqs = faqs.filter((f) => {
-    const matchesCategory = selectedFaqCategory === "All" || f.category === selectedFaqCategory;
+  const filteredFaqs = localizedFaqs.filter((f) => {
+    const matchesCategory = selectedFaqCategory === "all" || f.category === selectedFaqCategory;
     const matchesSearch =
       faqQuery === "" ||
       f.q.toLowerCase().includes(faqQuery.toLowerCase()) ||
@@ -393,19 +363,15 @@ const Landing: React.FC = () => {
         <div className="relative mx-auto max-w-7xl px-6 py-14 md:py-20 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
-              Open source · Self-hostable · Built on the MultiHop-RAG benchmark
+              {t("hero.tagline")}
             </p>
 
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15]">
-              Corrective Multi-Hop RAG, with reranking
+              {t("hero.title")}
             </h1>
 
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              Upload a PDF, submit a URL or paste your notes, then ask the
-              questions that usually break a chatbot — the ones that need two or
-              three lookups to answer. Every reply is retrieved twice over,
-              graded, corrected when the context is thin, reranked locally, and
-              scored for faithfulness before it reaches you.
+              {t("hero.description")}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -420,22 +386,21 @@ const Landing: React.FC = () => {
                 href="#how-it-works"
                 className="inline-flex items-center gap-2 rounded border border-border bg-[hsl(var(--muted))] px-5 py-3.5 font-semibold text-foreground transition-all hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]"
               >
-                How it works
+                {t("hero.howItWorks")}
               </a>
               <Link
-                to="/docs"
+                to={localizedPath("/docs", locale)}
                 className="inline-flex items-center gap-2 rounded px-4 py-3.5 font-medium text-muted-foreground transition-colors hover:text-[hsl(var(--primary))]"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
-                Read the docs
+                {t("hero.readDocs")}
               </Link>
             </div>
 
             <p className="mt-5 flex items-start gap-1.5 text-xs text-[hsl(var(--muted-foreground))]">
               <ShieldQuestionMark className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
-                No password required — sign in with a username and email. Research
-                build hosted at{" "}
+                {t("hero.accountNote")} {" "}
                 <code className="font-mono text-[hsl(var(--foreground))]">crag.nevatal.id</code>.
               </span>
             </p>
@@ -448,11 +413,11 @@ const Landing: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="flex items-center gap-2 text-xs font-semibold text-[hsl(var(--muted-foreground))]">
                   <Terminal className="h-3.5 w-3.5 text-[hsl(var(--primary))]" aria-hidden="true" />
-                  Live Pipeline Trace Simulator
+                  {t("demo.title")}
                 </span>
               </div>
               <span className="text-[11px] font-mono text-[hsl(var(--primary))] bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-2 py-0.5 rounded">
-                {isSimulating ? "RUNNING PIPELINE..." : "STREAMING READY"}
+                {isSimulating ? t("demo.running") : t("demo.ready")}
               </span>
             </div>
 
@@ -470,7 +435,7 @@ const Landing: React.FC = () => {
  }`}
                 >
                   <Play className={`h-3 w-3 ${activeSimIndex === i ? "text-[hsl(var(--primary))] fill-cyan-400" : "text-[hsl(var(--muted-foreground))]"}`} />
-                  {sim.label}
+                  {t(`${sim.copyKey}.label`)}
                 </button>
               ))}
             </div>
@@ -480,8 +445,8 @@ const Landing: React.FC = () => {
               {/* Active Query */}
               <div className="rounded bg-[hsl(var(--background))] border border-[hsl(var(--border))] p-3">
                 <p className="text-[hsl(var(--muted-foreground))] font-sans text-xs sm:text-sm font-semibold flex items-start gap-2">
-                  <span className="text-[hsl(var(--primary))] font-mono shrink-0">query ›</span>
-                  <span>{currentSim.query}</span>
+                  <span className="text-[hsl(var(--primary))] font-mono shrink-0">{t("demo.queryLabel")} ›</span>
+                  <span>{t(`${currentSim.copyKey}.query`)}</span>
                 </p>
               </div>
 
@@ -509,7 +474,7 @@ const Landing: React.FC = () => {
                       <div className="flex-1 min-w-0">
                         <span className="text-[hsl(var(--primary))] font-semibold">{stg.name}</span>
                         <span className="text-[hsl(var(--muted-foreground))] block sm:inline sm:ml-2 text-[12px]">
-                          — {stg.detail}
+                          — {t(`${currentSim.copyKey}.${stg.detailKey}`)}
                         </span>
                       </div>
                     </div>
@@ -522,33 +487,33 @@ const Landing: React.FC = () => {
                 <div className="rounded border border-[hsl(var(--border))] p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between text-xs border-b border-[hsl(var(--border))] pb-2">
                     <span className="text-[hsl(var(--muted-foreground))] font-sans font-semibold flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5 text-[hsl(var(--primary))]" /> Grounded Answer & RAGAs Audit
+                      <Sparkles className="h-3.5 w-3.5 text-[hsl(var(--primary))]" /> {t("demo.groundedAnswer")}
                     </span>
                     <span className="text-[11px] text-[hsl(var(--primary))] bg-[hsl(var(--muted))] px-2 py-0.5 rounded font-mono border border-[hsl(var(--border))]">
-                      Evaluated
+                      {t("demo.evaluated")}
                     </span>
                   </div>
 
                   <p className="text-xs text-[hsl(var(--foreground))] font-sans leading-relaxed">
-                    {currentSim.answer}
+                    {t(`${currentSim.copyKey}.${currentSim.answerKey}`)}
                   </p>
 
                   <div className="flex flex-wrap items-center gap-4 text-xs pt-1 border-t border-[hsl(var(--border))]">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[hsl(var(--muted-foreground))] font-sans">Faithfulness:</span>
+                      <span className="text-[hsl(var(--muted-foreground))] font-sans">{t("demo.faithfulness")}:</span>
                       <span className="font-bold text-[hsl(var(--primary))] font-mono">{currentSim.faithfulness}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[hsl(var(--muted-foreground))] font-sans">Answer Relevancy:</span>
+                      <span className="text-[hsl(var(--muted-foreground))] font-sans">{t("demo.answerRelevancy")}:</span>
                       <span className="font-bold text-[hsl(var(--primary))] font-mono">{currentSim.relevancy}</span>
                     </div>
                   </div>
 
                   <div className="text-[11px] text-[hsl(var(--muted-foreground))] space-y-0.5 pt-1">
-                    <span className="font-semibold text-[hsl(var(--muted-foreground))] block font-sans">Source Chunks:</span>
-                    {currentSim.chunks.map((chk) => (
-                      <p key={chk} className="font-mono text-[hsl(var(--primary))] truncate">
-                        • {chk}
+                    <span className="font-semibold text-[hsl(var(--muted-foreground))] block font-sans">{t("demo.sourceChunks")}:</span>
+                    {currentSim.chunks.map((chunkKey) => (
+                      <p key={chunkKey} className="font-mono text-[hsl(var(--primary))] truncate">
+                        • {t(`${currentSim.copyKey}.${chunkKey}`)}
                       </p>
                     ))}
                   </div>
@@ -560,15 +525,15 @@ const Landing: React.FC = () => {
       </section>
 
       {/* --------------------------------------------------------------- Stats */}
-      <section aria-label="At a glance" className="border-b border-border bg-[hsl(var(--muted))]">
+      <section aria-label={t("sections.atGlance")} className="border-b border-border bg-[hsl(var(--muted))]">
         <div className="mx-auto max-w-6xl px-6 py-10 grid grid-cols-2 gap-8 md:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="group">
+            <div key={s.key} className="group">
               <p className="text-3xl sm:text-4xl font-semibold text-[hsl(var(--primary))] transition-transform">
                 {s.value}
               </p>
-              <p className="mt-1 font-semibold text-foreground">{s.label}</p>
-              <p className="text-sm text-muted-foreground">{s.sub}</p>
+              <p className="mt-1 font-semibold text-foreground">{t(`${s.key}.label`)}</p>
+              <p className="text-sm text-muted-foreground">{t(`${s.key}.sub`)}</p>
             </div>
           ))}
         </div>
@@ -582,26 +547,25 @@ const Landing: React.FC = () => {
               id="features-heading"
               className="text-3xl md:text-4xl font-semibold tracking-tight"
             >
-              What the app actually does
+              {t("features.heading")}
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Six things separate this from a plain &ldquo;chat with your PDF&rdquo;
-              demo. All of them run in the production pipeline, not on a roadmap.
+              {t("features.intro")}
             </p>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {features.map(({ icon: Icon, title, body }) => (
+            {features.map(({ icon: Icon, key }) => (
               <article
-                key={title}
+                key={key}
                 className="group rounded border border-border bg-[hsl(var(--muted))] p-6 transition-all hover:border-[hsl(var(--primary))] hover: hover:"
               >
                 <div className="inline-flex rounded bg-[hsl(var(--muted))] p-3 text-[hsl(var(--primary))] border border-[hsl(var(--border))] group-hover:opacity-90 group-hover:text-[hsl(var(--foreground))] transition-colors">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-foreground">{title}</h3>
+                <h3 className="mt-5 text-xl font-bold text-foreground">{t(`${key}.title`)}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {body}
+                  {t(`${key}.body`)}
                 </p>
               </article>
             ))}
@@ -618,17 +582,16 @@ const Landing: React.FC = () => {
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
-              Pipeline Execution Architecture
+              {t("pipeline.kicker")}
             </p>
             <h2
               id="pipeline-heading"
               className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight"
             >
-              How one question travels through the pipeline
+              {t("pipeline.heading")}
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Retrieval, correction, reranking, generation and evaluation are
-              separate stages, and the app streams live status progress over WebSocket as it computes.
+              {t("pipeline.intro")}
             </p>
           </div>
 
@@ -655,7 +618,7 @@ const Landing: React.FC = () => {
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-semibold text-sm text-foreground">{step.title}</h3>
+                    <h3 className="font-semibold text-sm text-foreground">{t(`${step.copyKey}.title`)}</h3>
                     <p className="font-mono text-[11px] text-[hsl(var(--primary))]">{step.stage}</p>
                   </div>
                 </button>
@@ -667,7 +630,7 @@ const Landing: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4">
                   <span className="text-xs font-mono text-[hsl(var(--primary))] bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-3 py-1 rounded-md">
-                    STAGE {activePipelineStep + 1} / {pipeline.length}
+                  {t("pipeline.stage", { current: activePipelineStep + 1, total: pipeline.length })}
                   </span>
                   <span className="font-mono text-xs text-[hsl(var(--muted-foreground))]">
                     {pipeline[activePipelineStep].stage}
@@ -675,10 +638,10 @@ const Landing: React.FC = () => {
                 </div>
 
                 <h3 className="mt-6 text-2xl font-bold text-[hsl(var(--foreground))]">
-                  {pipeline[activePipelineStep].title}
+                  {t(`${pipeline[activePipelineStep].copyKey}.title`)}
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-[hsl(var(--muted-foreground))]">
-                  {pipeline[activePipelineStep].body}
+                  {t(`${pipeline[activePipelineStep].copyKey}.body`)}
                 </p>
               </div>
 
@@ -688,14 +651,14 @@ const Landing: React.FC = () => {
                   disabled={activePipelineStep === 0}
                   className="text-xs font-semibold px-4 py-2 rounded border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[hsl(var(--muted))]"
                 >
-                  ← Previous Stage
+                  {t("pipeline.previous")}
                 </button>
                 <button
                   onClick={() => setActivePipelineStep((prev) => Math.min(pipeline.length - 1, prev + 1))}
                   disabled={activePipelineStep === pipeline.length - 1}
                   className="text-xs font-semibold px-4 py-2 rounded bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90"
                 >
-                  Next Stage →
+                  {t("pipeline.next")}
                 </button>
               </div>
             </div>
@@ -703,12 +666,7 @@ const Landing: React.FC = () => {
 
           <p className="mt-8 rounded border border-dashed border-border bg-[hsl(var(--muted))] p-4 text-sm text-muted-foreground flex items-center gap-3">
             <Sparkles className="h-5 w-5 text-[hsl(var(--primary))] shrink-0" />
-            <span>
-              <strong className="font-semibold text-foreground">
-                Nothing uploaded yet?
-              </strong>{" "}
-              Queries fall back to the shared base collection — the bundled MultiHop-RAG news corpus of roughly 600 articles — so you can watch the full pipeline work right away.
-            </span>
+            <span>{t("pipeline.baseCorpusNote")}</span>
           </p>
         </div>
       </section>
@@ -718,41 +676,41 @@ const Landing: React.FC = () => {
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
           <div className="text-center max-w-3xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
-              Empirical Performance
+              {t("benchmarks.kicker")}
             </p>
             <h2
               id="benchmarks-heading"
               className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight"
             >
-              Benchmark comparisons: CRAG vs Naive RAG
+              {t("benchmarks.heading")}
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Evaluated on the MultiHop-RAG dataset. CRAG Multi-Hop with local reranking significantly outperforms standard single-hop vector lookup.
+              {t("benchmarks.intro")}
             </p>
           </div>
 
           <div className="mt-12 overflow-x-auto rounded border border-border bg-[hsl(var(--muted))]">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <caption className="sr-only">
-                Comparison of Naive RAG vs Dense+BM25 Hybrid vs CRAG Multi-Hop RAG
+                {t("benchmarks.caption")}
               </caption>
               <thead className="bg-[hsl(var(--background))] text-xs uppercase tracking-wider text-muted-foreground border-b border-border">
                 <tr>
-                  <th scope="col" className="px-6 py-4 font-bold text-foreground">Evaluation Metric</th>
-                  <th scope="col" className="px-6 py-4 font-semibold text-[hsl(var(--muted-foreground))]">Naive Single-Hop</th>
-                  <th scope="col" className="px-6 py-4 font-semibold text-[hsl(var(--muted-foreground))]">Dense + BM25</th>
-                  <th scope="col" className="px-6 py-4 font-bold text-[hsl(var(--primary))] bg-[hsl(var(--muted))]">CRAG Multi-Hop</th>
-                  <th scope="col" className="px-6 py-4 font-semibold text-[hsl(var(--foreground))]">Improvement</th>
+                  <th scope="col" className="px-6 py-4 font-bold text-foreground">{t("benchmarks.metric")}</th>
+                  <th scope="col" className="px-6 py-4 font-semibold text-[hsl(var(--muted-foreground))]">{t("benchmarks.naive")}</th>
+                  <th scope="col" className="px-6 py-4 font-semibold text-[hsl(var(--muted-foreground))]">{t("benchmarks.hybrid")}</th>
+                  <th scope="col" className="px-6 py-4 font-bold text-[hsl(var(--primary))] bg-[hsl(var(--muted))]">{t("benchmarks.crag")}</th>
+                  <th scope="col" className="px-6 py-4 font-semibold text-[hsl(var(--foreground))]">{t("benchmarks.improvement")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60 font-sans">
-                {benchmarks.map((b) => (
-                  <tr key={b.metric} className="hover:bg-[hsl(var(--muted))] transition-colors">
-                    <th scope="row" className="px-6 py-4 font-semibold text-foreground">{b.metric}</th>
+            {benchmarks.map((b) => (
+                  <tr key={b.metricKey} className="hover:bg-[hsl(var(--muted))] transition-colors">
+                    <th scope="row" className="px-6 py-4 font-semibold text-foreground">{t(b.metricKey)}</th>
                     <td className="px-6 py-4 text-[hsl(var(--muted-foreground))] font-mono">{b.naive}</td>
                     <td className="px-6 py-4 text-[hsl(var(--muted-foreground))] font-mono">{b.hybrid}</td>
                     <td className="px-6 py-4 font-bold text-[hsl(var(--primary))] font-mono bg-[hsl(var(--muted))]">{b.crag}</td>
-                    <td className="px-6 py-4 font-bold text-[hsl(var(--foreground))] font-mono">{b.diff}</td>
+                    <td className="px-6 py-4 font-bold text-[hsl(var(--foreground))] font-mono">{b.diffKey ? t(b.diffKey) : b.diff}</td>
                   </tr>
                 ))}
               </tbody>
@@ -768,50 +726,47 @@ const Landing: React.FC = () => {
             id="models-heading"
             className="text-3xl md:text-4xl font-semibold tracking-tight"
           >
-            Models, and where each one runs
+            {t("models.heading")}
           </h2>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-            Two models are downloaded and run on the server itself; the rest are
-            called through OpenRouter. Each retriever returns its top 4 chunks,
-            and the corrective grader uses 0.91 / 0.87 as its correct and
-            ambiguous thresholds.
+            {t("models.intro")}
           </p>
 
           <div className="mt-10 overflow-x-auto rounded border border-border">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">
-                Default models used by each stage of the pipeline
+                {t("models.caption")}
               </caption>
               <thead className="bg-[hsl(var(--background))] text-xs uppercase tracking-wider text-muted-foreground border-b border-border">
                 <tr>
                   <th scope="col" className="px-6 py-4 font-bold">
-                    Role
+                    {t("models.role")}
                   </th>
                   <th scope="col" className="px-6 py-4 font-bold">
-                    Model
+                    {t("models.model")}
                   </th>
                   <th scope="col" className="px-6 py-4 font-bold">
-                    Runs
+                    {t("models.runs")}
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {models.map((m) => (
-                  <tr key={m.role} className="bg-background/80 hover:bg-[hsl(var(--muted))] transition-colors">
+                  <tr key={m.model} className="bg-background/80 hover:bg-[hsl(var(--muted))] transition-colors">
                     <th scope="row" className="px-6 py-4 font-semibold text-foreground">
-                      {m.role}
+                      {t(m.roleKey)}
                     </th>
                     <td className="px-6 py-4 font-mono text-xs text-[hsl(var(--primary))] font-semibold">
                       {m.model}
                     </td>
                     <td className="px-6 py-4 text-muted-foreground">
-                      {m.where === "Local" ? (
+                      {m.whereKey === "models.local" ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[hsl(var(--primary))] bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-2.5 py-1 rounded-md">
                           <Cpu className="h-3.5 w-3.5 text-[hsl(var(--primary))]" aria-hidden="true" />
-                          Local Server CPU/GPU
+                          {t("models.localServer")}
                         </span>
                       ) : (
-                        <span className="text-[hsl(var(--muted-foreground))]">{m.where}</span>
+                        <span className="text-[hsl(var(--muted-foreground))]">{t(m.whereKey)}</span>
                       )}
                     </td>
                   </tr>
@@ -820,7 +775,7 @@ const Landing: React.FC = () => {
             </table>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            These are the defaults; every one of them is a single edit in{" "}
+            {t("models.defaultsNote")} {" "}
             <code className="rounded bg-[hsl(var(--muted))] px-2 py-0.5 font-mono text-xs text-[hsl(var(--primary))]">
               backend/rag/rag_service.py
             </code>
@@ -838,47 +793,39 @@ const Landing: React.FC = () => {
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 lg:items-start">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
-              Developer Setup
+              {t("selfHost.kicker")}
             </p>
             <h2
               id="selfhost-heading"
               className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight"
             >
-              Run the whole stack yourself
+              {t("selfHost.heading")}
             </h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              One Compose file brings up the API, the indexing worker, the vector
-              store, the database, the queue and this UI. The deploy script also
-              runs the backend test suite first and refuses to start the stack if
-              anything fails.
+              {t("selfHost.intro")}
             </p>
 
             <ul className="mt-8 space-y-3.5 text-sm">
-              {[
-                "Docker and Docker Compose v2, about 5 GB of disk",
-                "An OpenRouter API key for embeddings and generation",
-                "4 GB RAM works, 8 GB is comfortable — GPU is used if present",
-                "Local models (~2 GB) download automatically on first boot",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3">
+              {selfHostRequirements.map((key) => (
+                <li key={key} className="flex items-center gap-3">
                   <CircleCheckBig
                     className="h-4 w-4 shrink-0 text-[hsl(var(--primary))]"
                     aria-hidden="true"
                   />
-                  <span className="text-[hsl(var(--muted-foreground))] font-medium">{item}</span>
+                  <span className="text-[hsl(var(--muted-foreground))] font-medium">{t(key)}</span>
                 </li>
               ))}
             </ul>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {stack.map(({ icon: Icon, label, sub }) => (
+              {stack.map(({ icon: Icon, label, subKey }) => (
                 <div
                   key={label}
                   className="rounded border border-border bg-background/80 p-4"
                 >
                   <Icon className="h-5 w-5 text-[hsl(var(--primary))]" aria-hidden="true" />
                   <p className="mt-2 text-sm font-semibold text-foreground">{label}</p>
-                  <p className="text-xs text-muted-foreground">{sub}</p>
+                  <p className="text-xs text-muted-foreground">{t(subKey)}</p>
                 </div>
               ))}
             </div>
@@ -888,7 +835,7 @@ const Landing: React.FC = () => {
             <div className="overflow-hidden rounded border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
               <div className="border-b border-[hsl(var(--border))] px-4 py-3 flex items-center justify-between bg-[hsl(var(--background))]">
                 <span className="text-xs font-semibold font-mono text-[hsl(var(--muted-foreground))]">
-                  Terminal — 3 commands setup
+                  {t("selfHost.terminalTitle")}
                 </span>
                 <button
                   onClick={handleCopyCommand}
@@ -896,11 +843,11 @@ const Landing: React.FC = () => {
                 >
                   {copiedCode ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[hsl(var(--foreground))]" /> Copied!
+                      <Check className="h-3.5 w-3.5 text-[hsl(var(--foreground))]" /> {t("selfHost.copied")}
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" /> Copy Code
+                      <Copy className="h-3.5 w-3.5" /> {t("selfHost.copyCode")}
                     </>
                   )}
                 </button>
@@ -913,7 +860,7 @@ const Landing: React.FC = () => {
                   <span className="text-[hsl(var(--primary))]">cp</span> backend/.env.example
                   backend/.env{"  "}
                   <span className="text-[hsl(var(--muted-foreground))]">
-                    # add OPENROUTER_API_KEY
+                    {t("selfHost.addApiKeyComment")}
                   </span>
                   {"\n"}
                   <span className="text-[hsl(var(--primary))]">./deploy.sh</span>
@@ -921,12 +868,11 @@ const Landing: React.FC = () => {
               </pre>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              The app then answers on{" "}
+              {t("selfHost.localhostLead")} {" "}
               <code className="rounded bg-[hsl(var(--muted))] px-2 py-0.5 font-mono text-xs text-[hsl(var(--primary))]">
                 localhost:5151
               </code>
-              . Full configuration reference, per-service ports and
-              troubleshooting live in the repository README.
+              {t("selfHost.readmeNote")}
             </p>
             <a
               href={REPO_URL}
@@ -935,7 +881,7 @@ const Landing: React.FC = () => {
               className="mt-6 inline-flex items-center gap-2 rounded border border-border bg-card px-6 py-3.5 font-semibold text-foreground transition-all hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
-              Browse source code on GitHub
+              {t("selfHost.githubLink")}
             </a>
           </div>
         </div>
@@ -948,46 +894,38 @@ const Landing: React.FC = () => {
             id="scope-heading"
             className="text-3xl md:text-4xl font-semibold tracking-tight"
           >
-            What this build is — and isn&apos;t
+            {t("scope.heading")}
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div className="rounded border border-[hsl(var(--border))] bg-[hsl(var(--muted))] p-6 md:p-8">
               <h3 className="text-lg font-bold text-[hsl(var(--primary))] flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5" /> It is
+                <CheckCircle2 className="h-5 w-5" /> {t("scope.isHeading")}
               </h3>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
                 <li>
-                  A working web app around a research pipeline: corrective,
-                  multi-hop, hybrid retrieval with local reranking.
+                  {t("scope.is.0")}
                 </li>
                 <li>
-                  Transparent by default — stage-by-stage progress, the chunks
-                  behind each answer, and two live evaluation scores.
+                  {t("scope.is.1")}
                 </li>
                 <li>
-                  Fully self-hostable, with the backend test suite gating the
-                  deploy script.
+                  {t("scope.is.2")}
                 </li>
               </ul>
             </div>
             <div className="rounded border border-[hsl(var(--border))] bg-[hsl(var(--muted))] p-6 md:p-8">
               <h3 className="text-lg font-bold text-[hsl(var(--muted-foreground))] flex items-center gap-2">
-                <ShieldQuestionMark className="h-5 w-5" /> It isn&apos;t
+                <ShieldQuestionMark className="h-5 w-5" /> {t("scope.isntHeading")}
               </h3>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
                 <li>
-                  A secured multi-tenant product. Sign-in is a username and
-                  email with no password — keep confidential documents off it.
+                  {t("scope.isnt.0")}
                 </li>
                 <li>
-                  Free of external dependencies: embeddings, generation and the
-                  evaluation judge all call OpenRouter, which needs credits when
-                  you self-host.
+                  {t("scope.isnt.1")}
                 </li>
                 <li>
-                  The offline experiment harness. Retrieval metrics such as Hit Rate,
-                  MRR and MAP are measured offline against the MultiHop-RAG
-                  benchmark; the app surfaces generation metrics live.
+                  {t("scope.isnt.2")}
                 </li>
               </ul>
             </div>
@@ -1004,13 +942,13 @@ const Landing: React.FC = () => {
         <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
-              Questions & Answers
+              {t("faq.kicker")}
             </p>
             <h2
               id="faq-heading"
               className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight"
             >
-              Frequently asked questions
+              {t("faq.heading")}
             </h2>
           </div>
 
@@ -1019,15 +957,15 @@ const Landing: React.FC = () => {
             <div className="flex flex-wrap gap-1.5 w-full sm:w-auto">
               {faqCategories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setSelectedFaqCategory(cat)}
+                  key={cat.id}
+                  onClick={() => setSelectedFaqCategory(cat.id)}
                   className={`text-xs px-3 py-1.5 rounded font-medium transition-all ${
- selectedFaqCategory === cat
+ selectedFaqCategory === cat.id
  ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-bold"
  : "bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))]"
  }`}
                 >
-                  {cat}
+                  {t(cat.key)}
                 </button>
               ))}
             </div>
@@ -1036,7 +974,7 @@ const Landing: React.FC = () => {
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-[hsl(var(--muted-foreground))]" />
               <input
                 type="text"
-                placeholder="Search FAQs..."
+                placeholder={t("faq.search")}
                 value={faqQuery}
                 onChange={(e) => setFaqQuery(e.target.value)}
                 className="w-full bg-[hsl(var(--background))] border border-[hsl(var(--border))] rounded pl-9 pr-3 py-1.5 text-xs text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none focus:border-[hsl(var(--primary))]"
@@ -1047,13 +985,13 @@ const Landing: React.FC = () => {
           {/* Accordion List */}
           <dl className="mt-8 space-y-3">
             {filteredFaqs.length === 0 ? (
-              <p className="text-center py-8 text-sm text-[hsl(var(--muted-foreground))]">No matching questions found.</p>
+              <p className="text-center py-8 text-sm text-[hsl(var(--muted-foreground))]">{t("faq.empty")}</p>
             ) : (
               filteredFaqs.map((f, i) => {
                 const isOpen = openFaqIndex === i;
                 return (
                   <div
-                    key={f.q}
+                    key={f.id}
                     className="rounded border border-border bg-[hsl(var(--muted))] transition-colors overflow-hidden"
                   >
                     <dt>
@@ -1088,11 +1026,10 @@ const Landing: React.FC = () => {
             id="cta-heading"
             className="text-3xl md:text-4xl font-semibold tracking-tight"
           >
-            Ask it something that needs two lookups
+            {t("cta.heading")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            Add a document, ask your question, and watch the retrieval grade
-            itself on the way to an answer.
+            {t("cta.body")}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
@@ -1103,11 +1040,11 @@ const Landing: React.FC = () => {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              to="/docs"
+              to={localizedPath("/docs", locale)}
               className="inline-flex items-center gap-2 rounded border border-border bg-card px-7 py-3.5 font-semibold text-foreground transition-all hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              Step-by-step walkthrough
+              {t("cta.docs")}
             </Link>
           </div>
         </div>

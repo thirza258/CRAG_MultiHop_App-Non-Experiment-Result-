@@ -1,0 +1,17 @@
+{
+  "contextDetails": "Context details",
+  "documentList": "Document list",
+  "itemCount_one": "{{count}} item",
+  "itemCount_other": "{{count}} items",
+  "uploadPrompt": "Upload a document using the attachment button to get started.",
+  "status.pending": "Waiting",
+  "status.indexing": "Indexing",
+  "status.ready": "Ready",
+  "status.failed": "Failed",
+  "unknown": "Unknown",
+  "deleteDocument": "Delete document",
+  "confirmDelete": "Are you sure you want to delete \"{{name}}\"?",
+  "recentHistory": "Recent history",
+  "noHistory": "No recent history.",
+  "chat": "Chat"
+}

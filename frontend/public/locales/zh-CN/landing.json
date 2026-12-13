@@ -1,0 +1,282 @@
+{
+  "actions": {
+    "openChat": "打开聊天",
+    "startChat": "开始聊天"
+  },
+  "hero": {
+    "tagline": "开源 · 可自托管 · 基于 MultiHop-RAG 基准",
+    "title": "带重排的纠正式多跳 RAG",
+    "description": "上传 PDF、提交网址或粘贴笔记，然后提出那些常规聊天机器人难以回答的问题——通常需要两三次检索才能解答。每个回答都会经过双路检索、评分、弱上下文纠正、本地重排和忠实度评估。",
+    "howItWorks": "了解工作原理",
+    "readDocs": "阅读文档",
+    "accountNote": "无需密码——使用用户名和电子邮箱登录。研究版部署于"
+  },
+  "demo": {
+    "title": "实时流程追踪模拟器",
+    "running": "流程运行中…",
+    "ready": "实时流已就绪",
+    "queryLabel": "查询",
+    "groundedAnswer": "基于来源的回答与 RAGAs 评估",
+    "evaluated": "已评估",
+    "faithfulness": "忠实度",
+    "answerRelevancy": "回答相关性",
+    "sourceChunks": "来源片段"
+  },
+  "sections": {
+    "home": "首页",
+    "atGlance": "功能概览"
+  },
+  "stats": {
+    "retrievers": {
+      "label": "每次查询使用的检索器",
+      "sub": "稠密向量 + BM25 稀疏检索"
+    },
+    "hops": {
+      "label": "推理跳数",
+      "sub": "自动拆分问题"
+    },
+    "localModels": {
+      "label": "本地运行的模型",
+      "sub": "重排器 + 检索评估器"
+    },
+    "scores": {
+      "label": "每个回答的评分",
+      "sub": "忠实度 + 回答相关性"
+    }
+  },
+  "scenarios": {
+    "supplierRisk": {
+      "label": "供应商风险审查",
+      "query": "两份报告都指出了哪项供应商风险？各自提出了什么建议？",
+      "stages": {
+        "hop": "将查询拆分为第 1 跳（识别供应商）和第 2 跳（风险建议）",
+        "retrieval": "检索到 4 个向量片段和 4 个 BM25 关键词候选项",
+        "corrective": "CRAG 判定：含糊（得分 0.883）→ 扩展查询词后重新检索",
+        "reranking": "Jina-reranker-v3 对 8 个候选项重排，选出前 4 个片段",
+        "generation": "综合两份报告并生成带明确片段引用的对比",
+        "evaluation": "忠实度：0.94 · 回答相关性：0.91"
+      },
+      "answer": "第三季度供应链审计（文档 A）和供应商风险评估（文档 B）都发现了对组件 X 单一来源的依赖。文档 A 建议在 90 天内增加第二供应来源；文档 B 建议将安全库存提高 45%。",
+      "chunks": {
+        "first": "文档 A：第 4.2 节（供应商脆弱性）",
+        "second": "文档 B：第 12 段（库存韧性）"
+      }
+    },
+    "financialComparison": {
+      "label": "财务对比",
+      "query": "第三季度制造业务搬迁后，营业利润率发生了怎样的变化？",
+      "stages": {
+        "hop": "第 1 跳（第三季度搬迁日期）→ 第 2 跳（搬迁前后营业利润率）",
+        "retrieval": "检索到 4 个向量候选项和 4 个 BM25 匹配片段",
+        "corrective": "CRAG 判定：正确（得分 0.942）→ 筛除 2 个较弱片段",
+        "reranking": "Jina-reranker-v3 为前 4 个片段评分（平均重排分数 0.92）",
+        "generation": "根据来源财务数据生成精确回答",
+        "evaluation": "忠实度：0.96 · 回答相关性：0.94"
+      },
+      "answer": "第三季度制造业务搬迁后，营业利润率在 8 月因过渡准备成本先下降 1.8%；到第三季度末，由于人工支出降低，利润率回升至基准水平以上 3.4%。",
+      "chunks": {
+        "first": "第三季度财务报告：第 14 页（资本支出搬迁）",
+        "second": "第三季度摘要：第 22 页（营业利润率）"
+      }
+    },
+    "legalCompliance": {
+      "label": "法规合规审查",
+      "query": "比较欧盟和美国对客户数据保留的监管要求。",
+      "stages": {
+        "hop": "第 1 跳（欧盟 GDPR 保留规则）→ 第 2 跳（美国 CCPA/FTC 指引）",
+        "retrieval": "检索到 4 个向量片段和 4 个 BM25 法律条文候选项",
+        "corrective": "CRAG 判定：含糊（得分 0.865）→ 扩展查询词",
+        "reranking": "Jina-reranker-v3 去重并优先排列前 4 条法律条款",
+        "generation": "生成结构化的并列合规对照表",
+        "evaluation": "忠实度：0.92 · 回答相关性：0.89"
+      },
+      "answer": "欧盟法规要求严格遵循数据最小化原则，并在收到请求后 30 天内删除数据，除非数据受到法律保全要求约束。美国政策要求金融交易日志保留 7 年用于审计，并优先于软删除要求。",
+      "chunks": {
+        "first": "欧盟数据隐私补充条款：第 8 条",
+        "second": "美国合规标准操作规程：第 3.1 节"
+      }
+    }
+  },
+  "features": {
+    "heading": "应用实际提供的功能",
+    "intro": "与普通的“和 PDF 聊天”演示不同，这里有六项能力，而且都已在实际流程中运行。",
+    "documents": {
+      "title": "使用自己的文档",
+      "body": "上传 PDF、提交网址或粘贴文本。后台任务会提取文本、切分为约 500 字符且相互重叠的片段、生成嵌入并存入 ChromaDB，因此长文档不会阻塞界面。"
+    },
+    "multiHop": {
+      "title": "需要多次检索的问题",
+      "body": "多跳协调器会判断是否需要继续检索，最多依次执行三跳。每一跳都会根据前一跳的结果构造查询；如果没有新信息，就会提前停止。"
+    },
+    "corrective": {
+      "title": "会自行评估的检索",
+      "body": "纠正式 RAG 层会将检索上下文评为正确、含糊或错误。系统会剔除正确上下文中的弱片段、扩展查询以细化含糊上下文，并对不足的上下文启动外部搜索。"
+    },
+    "reranking": {
+      "title": "候选结果混合后在本地重排",
+      "body": "稠密与稀疏检索结果会合并去重，再由运行在服务器 CPU 或 GPU 上的 jina-reranker-v3 重排；无需重排 API，也不产生逐次重排费用。"
+    },
+    "progress": {
+      "title": "观察流程实时运行",
+      "body": "等待期间，各阶段会通过 WebSocket 向浏览器持续发送进度：dense_retrieval、sparse_retrieval、corrective_pipeline、multi_hop_retrieval、reranking_pipeline、answer_generation、evaluation_start。"
+    },
+    "audit": {
+      "title": "可核查的回答",
+      "body": "展开回答即可查看实际依据的片段，以及 RAGAs 忠实度和回答相关性分数。即使回答听起来很确定，依据不足也不会被隐藏。"
+    }
+  },
+  "pipeline": {
+    "kicker": "流程执行架构",
+    "heading": "一个问题如何经过整个流程",
+    "intro": "检索、纠正、重排、生成和评估各自独立；计算时，应用会通过 WebSocket 实时推送状态。",
+    "stage": "阶段 {{current}} / {{total}}",
+    "previous": "← 上一阶段",
+    "next": "下一阶段 →",
+    "baseCorpusNote": "还没有上传内容？查询会使用共享基础语料库——随附的约 600 篇新闻组成的 MultiHop-RAG 语料——因此你可以立即查看完整流程。",
+    "multiHop": {
+      "title": "拆分问题",
+      "body": "LLM 会判断问题是否需要多次检索，以及先检索什么。系统依次执行最多三跳；每一跳的衔接查询都根据上一跳返回的片段生成。"
+    },
+    "hybrid": {
+      "title": "独立执行两路检索",
+      "body": "每跳查询会在你的 ChromaDB 集合上执行向量嵌入检索，并对相同片段执行 BM25 关键词检索，同时去除停用词。每路返回排名前 4 的候选项。"
+    },
+    "corrective": {
+      "title": "评估上下文，必要时纠正",
+      "body": "本地运行的 multilingual-e5-small 评分器会将查询与每个片段比较，并判定为正确、含糊或错误。含糊上下文会经过“拆分再组合”处理；错误上下文会转向外部检索。"
+    },
+    "reranking": {
+      "title": "合并、去重并重排",
+      "body": "稠密和稀疏检索候选项合并并去重，再由 jina-reranker-v3 对每项与查询进行配对评分。得分最高的 4 个片段会作为回答上下文。"
+    },
+    "answer": {
+      "title": "生成回答",
+      "body": "保留下来的片段与问题会发送给生成模型，并要求模型依据检索到的上下文回答，而不是依赖参数记忆。"
+    },
+    "evaluation": {
+      "title": "先评估，再展示回答",
+      "body": "RAGAs 使用 LLM 作为评审，评估忠实度（回答是否有这些片段作为依据）和回答相关性（是否真正回答了问题）。两个分数都会随回答一起提供。"
+    }
+  },
+  "benchmarks": {
+    "kicker": "实测表现",
+    "heading": "基准对比：CRAG 与朴素 RAG",
+    "intro": "在 MultiHop-RAG 数据集上评估。带本地重排的 CRAG 多跳流程明显优于标准单跳向量检索。",
+    "caption": "朴素 RAG、稠密加 BM25 混合检索与 CRAG 多跳 RAG 的对比",
+    "metric": "评估指标",
+    "naive": "朴素单跳",
+    "hybrid": "稠密 + BM25",
+    "crag": "CRAG 多跳",
+    "improvement": "提升",
+    "multiHopAccuracy": "多跳推理准确率",
+    "hallucinationReduction": "幻觉减少率",
+    "safer": "安全性提高 2.8 倍",
+    "recall": "检索召回率 @ k=4",
+    "faithfulness": "平均忠实度分数"
+  },
+  "models": {
+    "heading": "使用哪些模型，分别在哪里运行",
+    "intro": "其中两个模型会下载到服务器本地运行，其余模型通过 OpenRouter 调用。每个检索器返回前 4 个片段；纠正评分器使用 0.91 / 0.87 作为正确与含糊的阈值。",
+    "caption": "流程各阶段使用的默认模型",
+    "role": "用途",
+    "model": "模型",
+    "runs": "运行位置",
+    "localServer": "本地服务器 CPU/GPU",
+    "defaultsNote": "这些是默认配置；每个模型都可以通过修改此文件中的一行来更换：",
+    "query": "查询拆分与衔接",
+    "embeddings": "嵌入模型",
+    "grading": "检索评估（CRAG）",
+    "reranking": "重排",
+    "answer": "回答生成",
+    "judge": "评估评审模型",
+    "openRouter": "OpenRouter 接口",
+    "local": "本地"
+  },
+  "selfHost": {
+    "kicker": "开发者部署",
+    "heading": "自行运行完整服务",
+    "intro": "一个 Compose 文件即可启动 API、索引工作进程、向量存储、数据库、队列和此界面。部署脚本会先运行后端测试；如果测试失败，就不会启动服务。",
+    "requirements": {
+      "disk": "Docker 和 Docker Compose v2，约需 5 GB 磁盘空间",
+      "apiKey": "用于嵌入和生成的 OpenRouter API 密钥",
+      "memory": "4 GB 内存可运行，8 GB 更宽裕；有 GPU 时会使用 GPU",
+      "models": "本地模型（约 2 GB）会在首次启动时自动下载"
+    },
+    "terminalTitle": "终端 — 三条命令完成部署",
+    "copied": "已复制！",
+    "copyCode": "复制代码",
+    "addApiKeyComment": "# 添加 OPENROUTER_API_KEY",
+    "readmeNote": "。完整配置说明、各服务端口和故障排查方法请参阅仓库 README。",
+    "githubLink": "在 GitHub 查看源代码",
+    "localhostLead": "随后可在此地址访问应用："
+  },
+  "stack": {
+    "api": "REST API 与 WebSocket 实时传输",
+    "worker": "后台索引与状态事件",
+    "database": "向量存储与应用数据",
+    "ui": "由 Nginx 提供的此界面"
+  },
+  "scope": {
+    "heading": "此版本包含什么、不包含什么",
+    "isHeading": "包含",
+    "is": {
+      "0": "围绕研究流程构建的可用网页应用：纠正、多跳、混合检索和本地重排。",
+      "1": "默认透明：逐阶段显示进度、每个回答依据的片段，以及两项实时评估分数。",
+      "2": "可完全自托管，且部署脚本必须通过后端测试。"
+    },
+    "isntHeading": "不包含",
+    "isnt": {
+      "0": "这不是安全的多租户产品。登录只使用用户名和电子邮箱，没有密码；请勿上传机密文档。",
+      "1": "这并非没有外部依赖：嵌入、生成和评估模型都通过 OpenRouter 调用，自托管时需要账户额度。",
+      "2": "此版本不含离线实验工具。命中率、MRR 和 MAP 等检索指标是在 MultiHop-RAG 基准上离线测量的；应用实时展示生成指标。"
+    }
+  },
+  "faq": {
+    "kicker": "问题与解答",
+    "heading": "常见问题",
+    "search": "搜索常见问题…",
+    "empty": "没有找到匹配的问题。",
+    "categories": {
+      "all": "全部",
+      "crag": "CRAG 与多跳检索",
+      "setup": "设置与部署",
+      "privacy": "隐私与模型",
+      "evaluation": "评估"
+    }
+  },
+  "faqs": {
+    "whatIsCrag": {
+      "question": "什么是纠正式 RAG（CRAG）？",
+      "answer": "纠正式 RAG 在常规检索增强生成中加入了自评步骤。生成回答前，系统会根据查询评估检索上下文：优质上下文会筛选出最有用的片段；边界模糊的上下文会通过改写查询来细化；如果上下文不足，则会转向外部搜索。这样可以避免生成器依据无关段落却给出过于肯定的回答。"
+    },
+    "multiHop": {
+      "question": "什么样的问题需要多跳检索？",
+      "answer": "单个段落无法回答多跳问题；回答需要先找到一个事实，再据此找到下一个事实，例如比较分别出现在不同文档中的两个对象。本应用会将此类问题拆成最多三次连续检索，并用每一跳的结果构造下一次查询。"
+    },
+    "uploads": {
+      "question": "可以上传哪些内容？",
+      "answer": "可以上传 PDF、提交公开网址（应用会提取网页中可阅读的文章文本），也可以直接粘贴文本。每项内容都会切分、生成嵌入并编入你自己的集合，侧边栏会列出你添加的所有文档。"
+    },
+    "apiKey": {
+      "question": "自托管时需要 API 密钥吗？",
+      "answer": "使用当前托管实例 crag.nevatal.id 不需要。如果通过 Docker Compose 自托管，则需要 OpenRouter API 密钥：嵌入、生成和评估模型通过 OpenRouter 运行，重排器与检索评分器则下载到你的服务器本地运行。"
+    },
+    "documentStorage": {
+      "question": "我的文档存放在哪里？",
+      "answer": "上传文件和提取的文本存储在运行应用的服务器上，片段向量存入 ChromaDB，对话存入 PostgreSQL。此研究版登录只需要用户名和电子邮箱，没有密码，因此请假定实例运营者能够看到你上传的内容，不要上传机密材料。"
+    },
+    "evaluation": {
+      "question": "忠实度和回答相关性如何计算？",
+      "answer": "这两项评分都使用 RAGAs 框架，并由 LLM 作为评审。忠实度检查回答中的每项主张是否得到检索片段支持；回答相关性检查回答是否回应了问题。分数范围为 0 到 1，并显示在每条回答下方。"
+    },
+    "selfHost": {
+      "question": "我可以自行运行吗？",
+      "answer": "可以。整个服务栈由一个 Docker Compose 文件定义。克隆仓库，在 backend/.env 中填入 OpenRouter API 密钥，然后运行 ./deploy.sh。脚本会构建镜像、运行后端测试、启动服务，并等待 API 健康检查通过。"
+    }
+  },
+  "cta": {
+    "heading": "试着问一个需要两次检索的问题",
+    "body": "添加文档并提出问题，看看检索如何在生成回答前评估自身。",
+    "docs": "分步使用指南"
+  }
+}

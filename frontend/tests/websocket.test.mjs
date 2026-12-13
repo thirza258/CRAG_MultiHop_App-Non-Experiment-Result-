@@ -22,9 +22,9 @@ function setup(wsUrl) {
     clearTimeout: id => timers.delete(id),
   };
   vm.runInNewContext(compiled, env);
-  const start = () => env.exports.generateChatStream('question', 'alice', () => {},
+  const start = (locale = 'en', messages) => env.exports.generateChatStream('question', 'alice', () => {},
     result => results.push(result), error => errors.push(error),
-    { corpus: 'user', use_reranker: false }, { openrouter: 'test-key' });
+    { corpus: 'user', use_reranker: false }, { openrouter: 'test-key' }, locale, messages);
   const retry = () => {
     const entry = [...timers].find(([, timer]) => timer.delay < 15_000);
     assert.ok(entry, 'a reconnect should be scheduled');
@@ -41,6 +41,11 @@ test('configured WebSocket origin and separate settings reach the server', () =>
   assert.equal(socket.sent[0].CONFIG.corpus, 'user');
   assert.equal(socket.sent[0].KEYS.openrouter, 'test-key');
   assert.equal(socket.sent[0].CONFIG.openrouter, undefined);
+});
+
+test('selected locale is sent with each chat request', () => {
+  const app = setup(); app.start('ja'); app.sockets[0].onopen();
+  assert.equal(app.sockets[0].sent[0].LOCALE, 'ja');
 });
 
 test('successful answers close the stream and clear timers', () => {
@@ -81,6 +86,14 @@ test('invalid frames end the loading state with an error', () => {
   app.sockets[0].onmessage({ data: 'invalid JSON' });
   assert.equal(app.errors.length, 1);
   assert.equal(app.timers.size, 0);
+});
+
+test('WebSocket client errors use localized copy when supplied', () => {
+  const app = setup();
+  app.start('es', { invalidResponse: 'Respuesta no válida.' });
+  app.sockets[0].onopen();
+  app.sockets[0].onmessage({ data: 'invalid JSON' });
+  assert.deepEqual(app.errors, ['Respuesta no válida.']);
 });
 
 test('normal closure without a result still reports the missing answer', () => {

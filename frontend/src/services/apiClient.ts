@@ -14,6 +14,13 @@ export const apiClient = axios.create({
     timeout: 60_000,
 });
 
+apiClient.interceptors.request.use((config) => {
+    if (typeof window !== "undefined") {
+        config.headers.set("Accept-Language", window.localStorage.getItem("app_locale") || "en");
+    }
+    return config;
+});
+
 /**
  * Returns true for errors that are worth retrying automatically:
  * network failures (no response at all) and 502/503/504 from the

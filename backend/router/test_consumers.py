@@ -164,6 +164,10 @@ class QueryStreamConfigTests(unittest.IsolatedAsyncioTestCase):
         await self._receive({"USER": "bob", "QUERY": "who?"})
         self.assertEqual(self.engine.run.call_args.kwargs["conversation_id"], 7)
 
+    async def test_selected_language_is_passed_to_the_pipeline(self):
+        await self._receive({"USER": "bob", "QUERY": "who?", "LOCALE": "ja"})
+        self.assertEqual(self.engine.run.call_args.kwargs["language"], "ja")
+
     async def test_the_result_frame_is_forwarded_to_the_browser(self):
         await self._receive({"USER": "bob", "QUERY": "who?"})
         stages = [payload.get("stage") for payload in self.sent]

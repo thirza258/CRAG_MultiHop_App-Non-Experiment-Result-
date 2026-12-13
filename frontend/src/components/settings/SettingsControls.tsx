@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
 /**
@@ -208,6 +209,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
   disabled = false,
   unit,
 }) => {
+  const { t } = useTranslation("settings");
   const isDefault = value === null;
   const shown = isDefault ? fallback : value;
   const id = `num-${label.replace(/\s+/g, "-").toLowerCase()}`;
@@ -223,7 +225,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
         </label>
         {isDefault ? (
           <span id={`${id}-state`} className="text-[10px] text-[hsl(var(--muted-foreground))]">
-            Server default
+            {t("serverDefault")}
           </span>
         ) : (
           <span id={`${id}-state`} className="flex items-center gap-1.5">
@@ -235,7 +237,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
               type="button"
               onClick={() => onChange(null)}
               disabled={disabled}
-              title="Go back to the server's configured value"
+              title={t("resetServerValue")}
               className="text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--primary))]"
             >
               <RotateCcw className="h-2.5 w-2.5" aria-hidden="true" />

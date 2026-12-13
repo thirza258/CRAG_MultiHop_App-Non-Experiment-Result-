@@ -1,0 +1,36 @@
+{
+  "backHome": "मुखपृष्ठ पर जाएँ",
+  "privacyTitle": "गोपनीयता नीति",
+  "termsTitle": "सेवा की शर्तें",
+  "effectiveDate": "CRAG Multi-Hop RAG प्लेटफ़ॉर्म · प्रभावी: नवंबर 2026",
+  "privacy": {
+    "hostingHeading": "1. पूरी तरह self-hosted सेवा और स्थानीय डेटा अलगाव",
+    "hostingBody": "CRAG Multi-Hop एक open-source, पूरी तरह self-hosted corrective retrieval-augmented generation इंजन है। अपलोड किए गए सभी PDF दस्तावेज़, निकाले गए टेक्स्ट खंड, ChromaDB में रखे vector embeddings, session logs और मूल्यांकन मेट्रिक्स केवल आपके self-hosted सर्वर पर रहते हैं।",
+    "telemetryBody": "इस प्लेटफ़ॉर्म में telemetry, tracking beacons, cross-site analytics या डेटा से कमाई करने वाली प्रक्रियाएँ नहीं हैं। आपकी स्पष्ट कार्रवाई के बिना शोध सामग्री आपके self-hosted डेटाबेस की सीमा से बाहर नहीं जाती।",
+    "providerHeading": "2. AI inference और OpenRouter सेवा प्रदाता की जानकारी",
+    "providerBody": "क्वेरी को बाँटने, multi-hop reasoning, स्रोतों के सुधारात्मक मूल्यांकन या अंतिम उत्तर तैयार करने के दौरान backend, OpenRouter के माध्यम से बड़े भाषा मॉडल से संपर्क करता है।",
+    "architectureLead": "इस व्यवस्था में:",
+    "promptTransfer": "क्वेरी का उत्तर देने के लिए आवश्यक prompt और न्यूनतम retrieved context ही TLS के ज़रिए OpenRouter के API endpoints तक भेजे जाते हैं।",
+    "databaseTransfer": "आपका पूरा निजी दस्तावेज़ डेटाबेस बाहरी model hosts के साथ sync या share नहीं किया जाता।",
+    "providerPolicies": "बाहरी AI प्रदाता की नीतियाँ",
+    "providerPrivacyLink": "OpenRouter की गोपनीयता नीति",
+    "providerTermsLink": "OpenRouter की सेवा शर्तें",
+    "storageHeading": "3. दस्तावेज़ और cache प्रबंधन",
+    "storageBody": "अपलोड किए गए दस्तावेज़ और बीच में बने vector representations containerized local volumes में रखे जाते हैं। व्यवस्थापक project commands से कभी भी vector database खाली या indices साफ़ कर सकते हैं।",
+    "contactHeading": "4. गोपनीयता संपर्क",
+    "contactBody": "डेटा गोपनीयता या सर्वर संचालन के बारे में प्रश्न हों तो संपर्क करें:"
+  },
+  "terms": {
+    "acceptanceHeading": "1. शर्तों की स्वीकृति",
+    "acceptanceBody": "इस self-hosted CRAG Multi-Hop instance का उपयोग करके आप इन सेवा शर्तों का पालन करने के लिए सहमत होते हैं। यह सॉफ़्टवेयर शोध, दस्तावेज़ मूल्यांकन और तकनीकी प्रयोग के लिए है।",
+    "aiHeading": "2. AI आउटपुट और शैक्षणिक सूचना",
+    "aiBody": "Multi-hop pipeline से बने उत्तर, उद्धरण और मूल्यांकन मेट्रिक्स कृत्रिम बुद्धिमत्ता पर आधारित हैं; इन्हें मूल स्रोतों से जाँचना आवश्यक है।",
+    "verificationBody": "रखरखावकर्ता यह दावा नहीं करते कि hallucination बिल्कुल नहीं होगा या परिणाम वैज्ञानिक रूप से अचूक हैं। दिए गए chunk उद्धरणों को मूल स्रोत पांडुलिपियों से हमेशा मिलाएँ।",
+    "useHeading": "3. स्वीकार्य उपयोग",
+    "useBody": "अनुपालन नियंत्रण के बिना गोपनीय व्यक्तिगत स्वास्थ्य जानकारी को संसाधित करने के लिए इस pipeline का उपयोग न करें। OpenRouter की सेवा शर्तों में बताई गई upstream model provider नीतियों का उल्लंघन करने वाली queries भी न भेजें।",
+    "warrantyHeading": "4. वारंटी अस्वीकरण",
+    "warrantyBody": "यह एप्लिकेशन “जैसा है” के आधार पर, किसी भी प्रकार की वारंटी के बिना दिया जाता है। लेखक या कॉपीराइट धारक किसी भी दावे, नुकसान या अन्य दायित्व के लिए उत्तरदायी नहीं होंगे।",
+    "contactHeading": "5. शर्तों के लिए संपर्क",
+    "contactBody": "उपयोग की शर्तों के बारे में पूछताछ के लिए संपर्क करें:"
+  }
+}

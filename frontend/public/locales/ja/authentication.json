@@ -1,0 +1,10 @@
+{
+  "missingFields": "ユーザー名とメールアドレスを入力してください。",
+  "signUpFailed": "登録に失敗しました。",
+  "signIn": "サインイン",
+  "researchBuild": "CRAG MultiHop RAG — 研究版",
+  "username": "ユーザー名",
+  "email": "メールアドレス",
+  "login": "ログイン",
+  "goBack": "戻る"
+}

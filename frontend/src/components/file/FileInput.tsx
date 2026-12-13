@@ -1,4 +1,5 @@
 import React, { RefObject, ChangeEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 
 interface FileUploadProps {
@@ -15,13 +16,15 @@ export const FileUploadSection: React.FC<FileUploadProps> = ({
   disabled,
   fileName,
   onClear,
-}) => (
+}) => {
+  const { t } = useTranslation("chat");
+  return (
   <div className="mb-2 w-full">
     <label
       htmlFor="file-upload"
       className="block text-sm font-medium mb-2"
     >
-      Upload File
+      {t("uploadFile", { defaultValue: "Upload File" })}
     </label>
 
     <div className="flex items-center gap-2">
@@ -43,19 +46,20 @@ export const FileUploadSection: React.FC<FileUploadProps> = ({
           onClick={onClear}
           className="text-sm text-[hsl(var(--primary))] hover:underline"
         >
-          Remove
+          {t("remove", { defaultValue: "Remove" })}
         </button>
       )}
     </div>
-    <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">PDF, TXT, or Markdown · up to 20 MB</p>
+    <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">{t("acceptedFileTypes", { defaultValue: "PDF, TXT, or Markdown · up to 20 MB" })}</p>
 
     {fileName && (
       <p className="mt-1 truncate text-sm text-[hsl(var(--muted-foreground))]">
-        Selected: {fileName}
+        {t("selectedFile", { name: fileName, defaultValue: `Selected: ${fileName}` })}
       </p>
     )}
   </div>
-);
+  );
+}
 
 
 export default FileUploadSection;

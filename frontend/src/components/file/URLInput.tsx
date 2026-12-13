@@ -1,4 +1,5 @@
 import React, { ChangeEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 
 interface UrlInputProps {
@@ -11,10 +12,12 @@ interface UrlInputProps {
     value,
     onChange,
     disabled,
-  }) => (
+  }) => {
+    const { t } = useTranslation("chat");
+    return (
     <div className="mb-2">
       <label htmlFor="url-input" className="block text-sm font-medium mb-2">
-        Enter URL:
+        {t("enterUrl", { defaultValue: "Enter URL:" })}
       </label>
       <input
         id="url-input"
@@ -28,6 +31,7 @@ interface UrlInputProps {
         }`}
       />
     </div>
-  );
+    );
+  };
 
   export default UrlInputSection;

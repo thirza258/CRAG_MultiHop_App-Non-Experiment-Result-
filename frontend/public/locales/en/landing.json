@@ -1,0 +1,282 @@
+{
+  "actions": {
+    "openChat": "Open the chat",
+    "startChat": "Start chatting"
+  },
+  "hero": {
+    "tagline": "Open source · Self-hostable · Built on the MultiHop-RAG benchmark",
+    "title": "Corrective Multi-Hop RAG, with reranking",
+    "description": "Upload a PDF, submit a URL or paste your notes, then ask the questions that usually break a chatbot — the ones that need two or three lookups to answer. Every reply is retrieved twice over, graded, corrected when the context is thin, reranked locally, and scored for faithfulness before it reaches you.",
+    "howItWorks": "How it works",
+    "readDocs": "Read the docs",
+    "accountNote": "No password required — sign in with a username and email. Research build hosted at"
+  },
+  "demo": {
+    "title": "Live Pipeline Trace Simulator",
+    "running": "RUNNING PIPELINE...",
+    "ready": "STREAMING READY",
+    "queryLabel": "query",
+    "groundedAnswer": "Grounded Answer & RAGAs Audit",
+    "evaluated": "Evaluated",
+    "faithfulness": "Faithfulness",
+    "answerRelevancy": "Answer Relevancy",
+    "sourceChunks": "Source Chunks"
+  },
+  "sections": {
+    "home": "Home",
+    "atGlance": "At a glance"
+  },
+  "stats": {
+    "retrievers": {
+      "label": "retrievers per query",
+      "sub": "dense embeddings + BM25 sparse"
+    },
+    "hops": {
+      "label": "reasoning hops",
+      "sub": "decomposed automatically"
+    },
+    "localModels": {
+      "label": "models run locally",
+      "sub": "reranker + retrieval grader"
+    },
+    "scores": {
+      "label": "scores per answer",
+      "sub": "faithfulness + answer relevancy"
+    }
+  },
+  "scenarios": {
+    "supplierRisk": {
+      "label": "Supplier Risk Audit",
+      "query": "Which of the two reports flagged the same supplier risk, and what did each recommend?",
+      "stages": {
+        "hop": "Decomposed query into Hop 1 (Identified suppliers) & Hop 2 (Risk recommendations)",
+        "retrieval": "Retrieved 4 vector chunks + 4 BM25 keyword candidates",
+        "corrective": "CRAG decision: ambiguous (score 0.883) → refined query with expanded terms",
+        "reranking": "Jina-reranker-v3 reordered 8 candidates, selected top 4 chunks",
+        "generation": "Synthesized cross-report comparison with explicit chunk citations",
+        "evaluation": "Faithfulness: 0.94 · Answer Relevancy: 0.91"
+      },
+      "answer": "Both the Q3 Supply Chain Audit (Doc A) and Vendor Risk Assessment (Doc B) identified sole-source dependencies on Component X. Doc A recommended dual-sourcing within 90 days, while Doc B advised increasing safety stock by 45%.",
+      "chunks": {
+        "first": "Doc A: Section 4.2 (Supplier Vulnerabilities)",
+        "second": "Doc B: Paragraph 12 (Inventory Resilience)"
+      }
+    },
+    "financialComparison": {
+      "label": "Financial Comparison",
+      "query": "What was the operating margin shift following the manufacturing relocation in Q3?",
+      "stages": {
+        "hop": "Hop 1 (Q3 relocation dates) → Hop 2 (Pre/Post operating margins)",
+        "retrieval": "Retrieved 4 vector candidates + 4 BM25 matching passages",
+        "corrective": "CRAG decision: correct (score 0.942) → filtered 2 weak passages",
+        "reranking": "Jina-reranker-v3 scored top 4 chunks (avg rerank score 0.92)",
+        "generation": "Generated precision response using grounded financials",
+        "evaluation": "Faithfulness: 0.96 · Answer Relevancy: 0.94"
+      },
+      "answer": "Following the Q3 manufacturing relocation, operating margins initially dipped by 1.8% in August due to transition setup costs, but recovered to +3.4% above baseline by end of Q3 due to lower labor expenditure.",
+      "chunks": {
+        "first": "Q3 Financial Report: Page 14 (CapEx Relocation)",
+        "second": "Q3 Summary: Page 22 (Operating Margins)"
+      }
+    },
+    "legalCompliance": {
+      "label": "Legal Compliance Audit",
+      "query": "Compare EU and US regulatory requirements for client data retention.",
+      "stages": {
+        "hop": "Hop 1 (EU GDPR retention rules) → Hop 2 (US CCPA/FTC guidelines)",
+        "retrieval": "Retrieved 4 vector passages + 4 BM25 legal sections",
+        "corrective": "CRAG decision: ambiguous (score 0.865) → expanded query terms",
+        "reranking": "Jina-reranker-v3 deduplicated and prioritized top 4 legal clauses",
+        "generation": "Structured side-by-side compliance table synthesis",
+        "evaluation": "Faithfulness: 0.92 · Answer Relevancy: 0.89"
+      },
+      "answer": "EU regulations mandate strict data minimization with deletion upon request within 30 days unless legal hold applies. US policies require 7-year audit retention for financial transaction logs, overriding soft deletion.",
+      "chunks": {
+        "first": "EU Data Privacy Addendum: Clause 8",
+        "second": "US Compliance Standard Operating Procedure: Sec 3.1"
+      }
+    }
+  },
+  "features": {
+    "heading": "What the app actually does",
+    "intro": "Six things separate this from a plain “chat with your PDF” demo. All of them run in the production pipeline, not on a roadmap.",
+    "documents": {
+      "title": "Bring your own documents",
+      "body": "Upload a PDF, submit a URL, or paste raw text. The text is extracted, split into ~500-character overlapping chunks, embedded, and stored in ChromaDB by a background worker, so long documents never block the UI."
+    },
+    "multiHop": {
+      "title": "Questions that need more than one lookup",
+      "body": "The multi-hop orchestrator decides whether your question needs follow-up retrieval, then runs up to three sequential hops — each one building its query from what the previous hop found, and stopping early once a hop adds nothing new."
+    },
+    "corrective": {
+      "title": "Retrieval that grades itself",
+      "body": "A Corrective RAG layer scores the retrieved context as correct, ambiguous or incorrect. Correct context is stripped of weak chunks, ambiguous context is refined with an expanded query, and context judged insufficient escalates to external search."
+    },
+    "reranking": {
+      "title": "Hybrid candidates, locally reranked",
+      "body": "Dense and sparse results are merged and deduplicated, then reordered by jina-reranker-v3 running on the server's own CPU or GPU — no reranking API call, no per-query reranking cost."
+    },
+    "progress": {
+      "title": "Watch the pipeline as it runs",
+      "body": "Each stage streams to the browser over a websocket while you wait: dense_retrieval, sparse_retrieval, corrective_pipeline, multi_hop_retrieval, reranking_pipeline, answer_generation, evaluation_start."
+    },
+    "audit": {
+      "title": "Answers you can audit",
+      "body": "Every reply expands to show the exact chunks it was built from, plus RAGAs faithfulness and answer-relevancy scores — so a confident-sounding answer with thin support is visible rather than hidden."
+    }
+  },
+  "pipeline": {
+    "kicker": "Pipeline Execution Architecture",
+    "heading": "How one question travels through the pipeline",
+    "intro": "Retrieval, correction, reranking, generation and evaluation are separate stages, and the app streams live status progress over WebSocket as it computes.",
+    "stage": "STAGE {{current}} / {{total}}",
+    "previous": "← Previous Stage",
+    "next": "Next Stage →",
+    "baseCorpusNote": "Nothing uploaded yet? Queries fall back to the shared base collection — the bundled MultiHop-RAG news corpus of roughly 600 articles — so you can watch the full pipeline work right away.",
+    "multiHop": {
+      "title": "Decompose the question",
+      "body": "An LLM decides whether the question needs more than one lookup and what to retrieve first. Up to three hops run in sequence; each hop's bridge query is built from the chunks the previous hop returned."
+    },
+    "hybrid": {
+      "title": "Retrieve twice, independently",
+      "body": "The hop query runs as an embedding search over your ChromaDB collection and as a BM25 keyword search over the same chunks, with stop words removed. Each side returns its top 4 candidates."
+    },
+    "corrective": {
+      "title": "Grade the context, correct it if weak",
+      "body": "A locally-run multilingual-e5-small scorer compares the query against every chunk and labels the result correct, ambiguous or incorrect. Ambiguous context gets a decompose-then-recompose pass; incorrect context falls back to external retrieval."
+    },
+    "reranking": {
+      "title": "Merge, deduplicate, rerank",
+      "body": "Dense and sparse candidates are pooled into one deduplicated set, then scored pairwise against the query by jina-reranker-v3. The strongest 4 chunks become the answer's context."
+    },
+    "answer": {
+      "title": "Generate the answer",
+      "body": "The surviving chunks and your question go to the generator LLM, which is instructed to answer from the retrieved context rather than from parametric memory."
+    },
+    "evaluation": {
+      "title": "Score the answer before you see it",
+      "body": "RAGAs runs an LLM-as-judge evaluation for faithfulness (is the answer grounded in those chunks?) and answer relevancy (does it actually address the question?). Both numbers ship with the reply."
+    }
+  },
+  "benchmarks": {
+    "kicker": "Empirical Performance",
+    "heading": "Benchmark comparisons: CRAG vs Naive RAG",
+    "intro": "Evaluated on the MultiHop-RAG dataset. CRAG Multi-Hop with local reranking significantly outperforms standard single-hop vector lookup.",
+    "caption": "Comparison of Naive RAG vs Dense+BM25 Hybrid vs CRAG Multi-Hop RAG",
+    "metric": "Evaluation Metric",
+    "naive": "Naive Single-Hop",
+    "hybrid": "Dense + BM25",
+    "crag": "CRAG Multi-Hop",
+    "improvement": "Improvement",
+    "multiHopAccuracy": "Multi-Hop Reasoning Accuracy",
+    "hallucinationReduction": "Hallucination Reduction Rate",
+    "safer": "2.8x safer",
+    "recall": "Retrieval Recall @ k=4",
+    "faithfulness": "Average Faithfulness Score"
+  },
+  "models": {
+    "heading": "Models, and where each one runs",
+    "intro": "Two models are downloaded and run on the server itself; the rest are called through OpenRouter. Each retriever returns its top 4 chunks, and the corrective grader uses 0.91 / 0.87 as its correct and ambiguous thresholds.",
+    "caption": "Default models used by each stage of the pipeline",
+    "role": "Role",
+    "model": "Model",
+    "runs": "Runs",
+    "localServer": "Local Server CPU/GPU",
+    "defaultsNote": "These are the defaults; every one of them is a single edit in",
+    "query": "Query decomposition & bridging",
+    "embeddings": "Embeddings",
+    "grading": "Retrieval grading (CRAG)",
+    "reranking": "Reranking",
+    "answer": "Answer generation",
+    "judge": "Evaluation judge",
+    "openRouter": "OpenRouter API",
+    "local": "Local"
+  },
+  "selfHost": {
+    "kicker": "Developer Setup",
+    "heading": "Run the whole stack yourself",
+    "intro": "One Compose file brings up the API, the indexing worker, the vector store, the database, the queue and this UI. The deploy script also runs the backend test suite first and refuses to start the stack if anything fails.",
+    "requirements": {
+      "disk": "Docker and Docker Compose v2, about 5 GB of disk",
+      "apiKey": "An OpenRouter API key for embeddings and generation",
+      "memory": "4 GB RAM works, 8 GB is comfortable — GPU is used if present",
+      "models": "Local models (~2 GB) download automatically on first boot"
+    },
+    "terminalTitle": "Terminal — 3 commands setup",
+    "copied": "Copied!",
+    "copyCode": "Copy Code",
+    "addApiKeyComment": "# add OPENROUTER_API_KEY",
+    "readmeNote": ". Full configuration reference, per-service ports and troubleshooting live in the repository README.",
+    "githubLink": "Browse source code on GitHub",
+    "localhostLead": "The app then answers on"
+  },
+  "stack": {
+    "api": "REST API and websocket streaming",
+    "worker": "background indexing and status events",
+    "database": "vector store and app data",
+    "ui": "this UI, served by Nginx"
+  },
+  "scope": {
+    "heading": "What this build is — and isn't",
+    "isHeading": "It is",
+    "isntHeading": "It isn't",
+    "is": {
+      "0": "A working web app around a research pipeline: corrective, multi-hop, hybrid retrieval with local reranking.",
+      "1": "Transparent by default — stage-by-stage progress, the chunks behind each answer, and two live evaluation scores.",
+      "2": "Fully self-hostable, with the backend test suite gating the deploy script."
+    },
+    "isnt": {
+      "0": "A secured multi-tenant product. Sign-in is a username and email with no password — keep confidential documents off it.",
+      "1": "Free of external dependencies: embeddings, generation and the evaluation judge all call OpenRouter, which needs credits when you self-host.",
+      "2": "The offline experiment harness. Retrieval metrics such as Hit Rate, MRR and MAP are measured offline against the MultiHop-RAG benchmark; the app surfaces generation metrics live."
+    }
+  },
+  "faq": {
+    "kicker": "Questions & Answers",
+    "heading": "Frequently asked questions",
+    "search": "Search FAQs...",
+    "empty": "No matching questions found.",
+    "categories": {
+      "all": "All",
+      "crag": "CRAG & Multi-Hop",
+      "setup": "Setup & Deployment",
+      "privacy": "Privacy & Models",
+      "evaluation": "Evaluation"
+    }
+  },
+  "faqs": {
+    "whatIsCrag": {
+      "question": "What is Corrective RAG (CRAG)?",
+      "answer": "Corrective RAG adds a self-assessment step to ordinary retrieval-augmented generation. Before an answer is written, the retrieved context is graded against the query: strong context is filtered down to its best chunks, borderline context is refined by rewriting the query, and context judged insufficient triggers a fallback to external search. The aim is to stop the generator from answering confidently from irrelevant passages."
+    },
+    "multiHop": {
+      "question": "What makes a question multi-hop?",
+      "answer": "A multi-hop question can't be answered by a single passage — it needs one fact to find the next, for example comparing two entities described in different documents. This app decomposes such questions into up to three sequential retrieval hops, using what each hop found to form the next query."
+    },
+    "uploads": {
+      "question": "What can I upload?",
+      "answer": "PDF files, a public URL (the readable article text is extracted from the page), or text pasted directly into the app. Each source is chunked, embedded and indexed into a collection of your own, and the sidebar lists every document you have added."
+    },
+    "apiKey": {
+      "question": "Do I need an API key to self-host?",
+      "answer": "Not to use this hosted instance at crag.nevatal.id. If you self-host via Docker Compose, you need an OpenRouter API key — embeddings, generation and the evaluation judge run through OpenRouter, while the reranker and the retrieval grader are downloaded and run locally on your server."
+    },
+    "documentStorage": {
+      "question": "Where do my documents go?",
+      "answer": "Uploaded files and extracted text are stored on the server that runs the app, chunk vectors go into ChromaDB, and conversations into PostgreSQL. Sign-in on this research build is a username and email with no password, so treat anything you upload as visible to whoever operates the instance and don't upload confidential material."
+    },
+    "evaluation": {
+      "question": "How are faithfulness and answer relevancy calculated?",
+      "answer": "Both come from the RAGAs framework, using an LLM as judge. Faithfulness checks whether each claim in the answer is supported by the retrieved chunks; answer relevancy checks whether the answer addresses the question that was asked. Scores range from 0 to 1 and appear under every reply."
+    },
+    "selfHost": {
+      "question": "Can I run it myself?",
+      "answer": "Yes — the whole stack is defined in a single Docker Compose file. Clone the repository, put an OpenRouter API key in backend/.env, and run ./deploy.sh, which builds the images, runs the backend test suite, starts the services and waits until the API reports healthy."
+    }
+  },
+  "cta": {
+    "heading": "Ask it something that needs two lookups",
+    "body": "Add a document, ask your question, and watch the retrieval grade itself on the way to an answer.",
+    "docs": "Step-by-step walkthrough"
+  }
+}

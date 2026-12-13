@@ -1,0 +1,47 @@
+{
+  "eyebrow": "Tentang proyek",
+  "title": "Pipeline riset yang bisa Anda ajak berinteraksi",
+  "introBeforeBrand": "Proyek ini menerapkan dan mengevaluasi pipeline retrieval-augmented generation terpadu yang terdiri dari tiga lapisan. Aplikasi web menampilkan cara kerja setiap lapisan saat menjawab pertanyaan. Riset ini menggunakan benchmark",
+  "introAfterBrand": ", dan versi yang diterapkan menjalankan pipeline yang sama dengan eksperimen.",
+  "layers": {
+    "heading": "Tiga lapisan",
+    "core": {
+      "title": "Retriever inti",
+      "body": "Retrieval dense menggunakan embedding dan retrieval sparse BM25 pada potongan teks yang sama. Tahap hybrid menggabungkan kedua kumpulan kandidat, menghapus duplikat, lalu mengurutkan ulang hasil yang tersisa dengan cross-encoder."
+    },
+    "corrective": {
+      "title": "RAG korektif (CRAG)",
+      "body": "Konteks hasil retrieval dinilai sendiri sebagai benar, ambigu, atau keliru. Konteks yang benar disaring hingga tersisa potongan terkuat; konteks ambigu diperbaiki dengan menguraikan lalu menyusun kembali kueri; konteks yang tidak memadai memicu retrieval cadangan di luar indeks."
+    },
+    "multiHop": {
+      "title": "Orkestrator multi-hop",
+      "body": "Pertanyaan yang jawabannya tersebar di beberapa dokumen diuraikan menjadi langkah retrieval berurutan, hingga tiga langkah. Kueri penghubung di tiap langkah dibuat berdasarkan hasil retrieval sebelumnya."
+    }
+  },
+  "evaluation": {
+    "heading": "Cara evaluasi",
+    "body": "Pipeline dinilai pada benchmark MultiHop-RAG untuk retrieval dan generation. Aplikasi web menghitung dan menampilkan faithfulness serta relevansi jawaban untuk setiap jawaban, karena keduanya dapat diukur tanpa referensi jawaban acuan."
+  },
+  "metrics": {
+    "retrieval": "Retrieval (diukur secara offline)",
+    "generation": "Generasi",
+    "hitRate": "Tingkat kecocokan",
+    "faithfulness": "Faithfulness RAGAs",
+    "answerRelevancy": "Relevansi jawaban RAGAs",
+    "answerCorrectness": "Ketepatan jawaban RAGAs"
+  },
+  "scope": {
+    "heading": "Cakupan penerapan ini",
+    "account": "Saat masuk, Anda mengisi nama pengguna dan alamat email tanpa membuat kata sandi. Koleksi dokumen tiap pengguna dipisahkan, tetapi pemisahan ini bukan perlindungan keamanan. Jangan unggah materi rahasia.",
+    "providers": "OpenRouter menyediakan model untuk embedding, pembuatan jawaban, dan penilaian. Reranker dan penilai retrieval diunduh satu kali lalu dijalankan di server. Karena itu, jawaban bergantung pada ketersediaan model pihak ketiga.",
+    "experiments": "Perangkat eksperimen offline — metrik retrieval, proses benchmark, dan perbandingan dengan jawaban acuan — tidak termasuk dalam aplikasi web ini. Yang tersedia adalah pipeline dan penilaian generation secara langsung."
+  },
+  "references": {
+    "heading": "Referensi",
+    "corrective": "lapisan penilaian mandiri dan koreksi",
+    "benchmark": "benchmark dan korpus berita yang disertakan",
+    "metrics": "metrik generation"
+  },
+  "walkthrough": "Lihat panduan penggunaan",
+  "source": "Baca kode sumber"
+}

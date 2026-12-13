@@ -2,79 +2,83 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Github } from "lucide-react";
 import { REPO_URL, SITE_NAME } from "../lib/seo";
+import { localizedPath, useLocale } from "../i18n/locales";
+import { useTranslation } from "react-i18next";
 
-const Footer: React.FC = () => (
+const Footer: React.FC = () => {
+  const locale = useLocale();
+  const { t } = useTranslation("navigation");
+  return (
   <footer className="border-t border-border bg-[hsl(var(--muted))]">
     <div className="mx-auto max-w-6xl px-6 py-12">
       <div className="grid gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <p className="font-bold text-foreground">{SITE_NAME}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            A Corrective RAG + multi-hop + reranking pipeline with a web UI,
-            built as a research project on the MultiHop-RAG benchmark.
+            {t("footerDescription", { defaultValue: "A Corrective RAG, multi-hop, and reranking pipeline with a web interface, built as a research project on the MultiHop-RAG benchmark." })}
           </p>
         </div>
 
-        <nav aria-label="Site" className="text-sm">
+        <nav aria-label={t("siteNavigation", { defaultValue: "Site" })} className="text-sm">
           <p className="font-semibold uppercase tracking-wider text-xs text-primary">
-            Pages
+            {t("pageLinks", { defaultValue: "Pages" })}
           </p>
           <ul className="mt-3 space-y-2 text-muted-foreground">
             <li>
-              <Link to="/" className="hover:text-primary transition-colors">
-                Home
+              <Link to={localizedPath("/", locale)} className="hover:text-primary transition-colors">
+                {t("home", { defaultValue: "Home" })}
               </Link>
             </li>
             <li>
-              <Link to="/chat" className="hover:text-primary transition-colors">
-                Chat
+              <Link to={localizedPath("/chat", locale)} className="hover:text-primary transition-colors">
+                {t("chat", { defaultValue: "Chat" })}
               </Link>
             </li>
             <li>
-              <Link to="/docs" className="hover:text-primary transition-colors">
-                Docs
+              <Link to={localizedPath("/docs", locale)} className="hover:text-primary transition-colors">
+                {t("docs", { defaultValue: "Docs" })}
               </Link>
             </li>
             <li>
-              <Link to="/about" className="hover:text-primary transition-colors">
-                About
+              <Link to={localizedPath("/about", locale)} className="hover:text-primary transition-colors">
+                {t("about", { defaultValue: "About" })}
               </Link>
             </li>
             <li>
-              <Link to="/privacy" className="hover:text-primary transition-colors">
-                Privacy Policy
+              <Link to={localizedPath("/privacy", locale)} className="hover:text-primary transition-colors">
+                {t("privacy", { defaultValue: "Privacy Policy" })}
               </Link>
             </li>
             <li>
-              <Link to="/terms" className="hover:text-primary transition-colors">
-                Terms of Service
+              <Link to={localizedPath("/terms", locale)} className="hover:text-primary transition-colors">
+                {t("terms", { defaultValue: "Terms of Service" })}
               </Link>
             </li>
           </ul>
         </nav>
 
-        <nav aria-label="On this page" className="text-sm">
+        <nav aria-label={t("referenceLinks", { defaultValue: "Reference" })} className="text-sm">
           <p className="font-semibold uppercase tracking-wider text-xs text-primary">
-            Reference
+            {t("referenceLinks", { defaultValue: "Reference" })}
           </p>
           <ul className="mt-3 space-y-2 text-muted-foreground">
             {/* Plain anchors: the browser handles cross-page hash scrolling. */}
             <li>
               <a
-                href="/#how-it-works"
+                href={localizedPath("/#how-it-works", locale)}
                 className="hover:text-primary transition-colors"
               >
-                Pipeline stages
+                {t("pipelineStages", { defaultValue: "Pipeline stages" })}
               </a>
             </li>
             <li>
-              <a href="/#models" className="hover:text-primary transition-colors">
-                Models used
+              <a href={localizedPath("/#models", locale)} className="hover:text-primary transition-colors">
+                {t("modelsUsed", { defaultValue: "Models used" })}
               </a>
             </li>
             <li>
-              <a href="/#self-host" className="hover:text-primary transition-colors">
-                Self-hosting
+              <a href={localizedPath("/#self-host", locale)} className="hover:text-primary transition-colors">
+                {t("selfHosting", { defaultValue: "Self-hosting" })}
               </a>
             </li>
             <li>
@@ -94,14 +98,13 @@ const Footer: React.FC = () => (
 
       <div className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground space-y-1">
         <p>
-          Research build, developed for academic purposes. Answers are generated by
-          language models and should be checked against the retrieved sources shown
-          with each reply.
+          {t("researchDisclaimer", { defaultValue: "Research build for academic purposes. Answers are generated by language models and should be checked against the retrieved sources shown with each reply." })}
         </p>
-        <p>This project is under nevatal.id for educational purposes.</p>
+        <p>{t("educationalNotice", { defaultValue: "This project is maintained by nevatal.id for educational purposes." })}</p>
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default Footer;
