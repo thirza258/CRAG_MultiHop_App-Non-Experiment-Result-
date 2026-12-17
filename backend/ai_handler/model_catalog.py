@@ -38,6 +38,8 @@ REQUEST_TIMEOUT_SECONDS = 10
 #: are deliberately included so the fallback can always express them.
 FALLBACK_CATALOG = {
     "chat": [
+        {"id": "openrouter/free", "name": "OpenRouter: Free Models Router"},
+        {"id": "google/gemma-4-26b-a4b-it:free", "name": "Google: Gemma 4 26B A4B (free)"},
         {"id": "mistralai/mistral-nemo", "name": "Mistral: Mistral Nemo"},
         {"id": "qwen/qwen3-30b-a3b-instruct-2507", "name": "Qwen: Qwen3 30B A3B Instruct"},
         {"id": "google/gemini-2.0-flash-001", "name": "Google: Gemini 2.0 Flash"},
@@ -53,6 +55,8 @@ FALLBACK_CATALOG = {
         {"id": "baai/bge-m3", "name": "BAAI: bge-m3"},
         {"id": "qwen/qwen3-embedding-4b", "name": "Qwen: Qwen3 Embedding 4B"},
         {"id": "mistralai/mistral-embed-2312", "name": "Mistral: Mistral Embed"},
+        {"id": "nvidia/nemotron-3.5-embed-1b:free", "name": "NVIDIA: Nemotron 3.5 Embed 1B (free)"},
+        {"id": "nvidia/nemotron-3.5-embed-8b:free", "name": "NVIDIA: Nemotron 3.5 Embed 8B (free)"},
     ],
 }
 

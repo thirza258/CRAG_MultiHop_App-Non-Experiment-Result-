@@ -2,17 +2,18 @@ import numpy as np
 from typing import List, Dict, Any, Optional
 from openai import OpenAI
 from sklearn.metrics.pairwise import cosine_similarity
-from ai_handler.openrouter import MissingAPIKeyError, openrouter_client
+from ai_handler.openrouter import (
+    MissingAPIKeyError,
+    create_embeddings_with_fallback,
+    openrouter_client,
+)
 from chroma.chroma_settings import get_chroma_client
-from common.runtime import api_keys as api_keys_module
 from common.runtime.context import (
-    request_secrets,
     resolve_embedding_model,
     resolve_param,
 )
 from emitter.status import NULL_EMITTER
 import logging
-from math import ceil
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +23,7 @@ class DenseRAG:
         # The *configured* embedding model. A request may pin a different one —
         # always read it through active_embedding_model, never this attribute.
         self.embedding_model = config.get('embedding_model', 'openai/text-embedding-3-small')
+        self.last_embedding_model: Optional[str] = None
 
         self.llm_model = config.get('llm_model', "google/gemini-3-flash-preview")
         self._configured_top_k = config.get('top_k', 5)
@@ -68,7 +70,14 @@ class DenseRAG:
         """
         return resolve_embedding_model(self.embedding_model)
 
-    def _get_embeddings(self, texts: List[str], batch_size: int = 100, *, fail_on_error: bool = False) -> List[List[float]]:
+    def _get_embeddings(
+        self,
+        texts: List[str],
+        batch_size: int = 100,
+        *,
+        fail_on_error: bool = False,
+        allow_fallback: bool = True,
+    ) -> List[List[float]]:
         try:
             # Callers (_build_index) align embeddings with their
             # input positionally, so coerce odd entries instead of dropping them.
@@ -98,7 +107,6 @@ class DenseRAG:
         if not batch_size or batch_size < 1:
             batch_size = len(cleaned_texts)
 
-        all_embeddings = []
         embedding_model = self.active_embedding_model
 
         try:
@@ -113,32 +121,17 @@ class DenseRAG:
 
         logger.info(f"[DENSE] Fetching embeddings for {len(cleaned_texts)} texts using model {embedding_model}...")
 
-        for i in range(0, len(cleaned_texts), batch_size):
-            batch = cleaned_texts[i : i + batch_size]
-            try:
-                
-                response = client.embeddings.create(
-                    input=batch,
-                    model=embedding_model,
-                    encoding_format="float"
-                )
-                    
-                if not response.data:
-                    logger.warning(f"[DENSE] Warning: No embedding data received for batch {i // batch_size}")
-                    continue
-                    
-                all_embeddings.extend([data.embedding for data in response.data])
-
-                logger.info(f"[DENSE] Embedded batch {i // batch_size + 1} / {ceil(len(cleaned_texts) / batch_size)}")
-
-            except Exception as e:
-                if fail_on_error:
-                    raise
-                logger.error(
-                    f"[DENSE] Error fetching embeddings for batch {i // batch_size}: "
-                    f"{api_keys_module.scrub(str(e), request_secrets())}"
-                )
-                continue
+        all_embeddings, used_model = create_embeddings_with_fallback(
+            client,
+            cleaned_texts,
+            embedding_model,
+            batch_size=batch_size,
+            encoding_format="float",
+            fail_on_error=fail_on_error,
+            allow_fallback=allow_fallback,
+            log_prefix="[DENSE]",
+        )
+        self.last_embedding_model = used_model
 
         if len(all_embeddings) != len(cleaned_texts):
             logger.warning(f"[DENSE] Warning: expected {len(cleaned_texts)} embeddings, got {len(all_embeddings)}")

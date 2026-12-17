@@ -89,27 +89,38 @@ class SignUpAPITests(TestCase):
         self.assertEqual(second.json()["data"]["response"], "User already exists")
         self.assertEqual(GuestUser.objects.filter(username="bob").count(), 1)
 
-    def test_sign_up_with_a_taken_username_and_a_new_email_returns_500(self):
+    def test_sign_up_with_a_taken_username_and_a_new_email_returns_409(self):
         self._post(EMAIL="bob@example.com", USERNAME="bob")
 
         resp = self._post(EMAIL="bob+typo@example.com", USERNAME="bob")
 
-        # KNOWN BUG: get_or_create() matches on (email, username) together, so a
-        # returning user who mistypes their email misses the lookup, hits the
-        # unique-username constraint and gets an opaque 500 instead of a 409/400.
-        self.assertEqual(resp.status_code, 500)
+        self.assertEqual(resp.status_code, 409)
+        body = resp.json()
+        self.assertEqual(body["status"], 409)
+        self.assertEqual(body["data"], {"code": "duplicate_username", "field": "username"})
+        self.assertIn("username", body["message"].lower())
         self.assertEqual(GuestUser.objects.filter(username="bob").count(), 1)
         self.assertFalse(
             GuestUser.objects.filter(email="bob+typo@example.com").exists()
         )
 
+    def test_sign_up_with_a_taken_email_and_a_new_username_returns_409(self):
+        self._post(EMAIL="bob@example.com", USERNAME="bob")
+
+        resp = self._post(EMAIL="bob@example.com", USERNAME="bob2")
+
+        self.assertEqual(resp.status_code, 409)
+        body = resp.json()
+        self.assertEqual(body["status"], 409)
+        self.assertEqual(body["data"], {"code": "duplicate_email", "field": "email"})
+        self.assertIn("email", body["message"].lower())
+        self.assertEqual(GuestUser.objects.filter(email="bob@example.com").count(), 1)
+        self.assertFalse(GuestUser.objects.filter(username="bob2").exists())
+
     def test_sign_up_rejects_a_malformed_email(self):
         resp = self._post(EMAIL="not-an-email", USERNAME="bob")
 
-        # KNOWN BUG: is_valid(raise_exception=True) raises a DRF ValidationError
-        # that the view's blanket `except Exception` swallows, so DRF never gets
-        # to turn it into a 400. The rejection is correct, the status code is not.
-        self.assertEqual(resp.status_code, 500)
+        self.assertEqual(resp.status_code, 400)
         self.assertIn("EMAIL", resp.json()["message"])
         self.assertFalse(GuestUser.objects.exists())
 

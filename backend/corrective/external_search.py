@@ -8,7 +8,11 @@ import unicodedata
 import requests
 from typing import List, Dict, Any
 from .query_expander import QueryExpander
-from ai_handler.openrouter import MissingAPIKeyError, openrouter_client
+from ai_handler.openrouter import (
+    MissingAPIKeyError,
+    create_embeddings_with_fallback,
+    openrouter_client,
+)
 from common.runtime import api_keys as api_keys_module
 from common.runtime.context import (
     news_api_key,
@@ -107,8 +111,10 @@ class ExternalSearcher:
         Returns a flat list of embeddings in the same order as `texts`,
         or None if any batch fails.
         """
+        if not texts:
+            return []
+
         cleaned_texts = [text.replace("\n", " ") for text in texts]
-        all_embeddings = []
         embedding_model = self.active_embedding_model
 
         try:
@@ -119,26 +125,16 @@ class ExternalSearcher:
             logger.info(f"Cannot embed external chunks — {e}")
             return None
 
-        for i in range(0, len(cleaned_texts), batch_size):
-            batch = cleaned_texts[i : i + batch_size]
-            try:
-                response = client.embeddings.create(
-                    input=batch,
-                    model=embedding_model
-                )
-                if not response.data or len(response.data) != len(batch):
-                    logger.info(f"Warning: batch {i // batch_size} returned {len(response.data or [])} embeddings, expected {len(batch)} — aborting")
-                    return None 
-                
-                batch_embeddings = [item.embedding for item in sorted(response.data, key=lambda x: x.index)]
-                all_embeddings.extend(batch_embeddings)
-
-            except Exception as e:
-                logger.info(
-                    f"Error fetching embeddings for batch {i // batch_size}: "
-                    f"{api_keys_module.scrub(str(e), request_secrets())}"
-                )
-                return None 
+        all_embeddings, _ = create_embeddings_with_fallback(
+            client,
+            cleaned_texts,
+            embedding_model,
+            batch_size=batch_size,
+            sort_by_index=True,
+            require_full_batch=True,
+            fail_on_error=False,
+            log_prefix="[ExternalSearch]",
+        )
 
         if len(all_embeddings) != len(texts):
             logger.info(f"Warning: expected {len(texts)} embeddings, got {len(all_embeddings)}")

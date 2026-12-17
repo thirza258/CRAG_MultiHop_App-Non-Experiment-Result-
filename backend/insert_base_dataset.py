@@ -197,7 +197,9 @@ def index_corpus(collection, df: pd.DataFrame) -> None:
     if not success:
         raise RuntimeError("Some batches failed to insert. Re-run to retry.")
 
-    _record_collection(BASE_EMBEDDING_MODEL, len(all_documents))
+    used_model = getattr(dense_embeddings, "last_embedding_model", None)
+    actual_model = used_model if isinstance(used_model, str) and used_model else BASE_EMBEDDING_MODEL
+    _record_collection(actual_model, len(all_documents))
 
     print("Base dataset indexing completed successfully.")
 

@@ -268,6 +268,33 @@ class GetEmbeddingsTests(unittest.TestCase):
         self.assertEqual(self.batches, [["a", "b", "c"]])
         self.assertEqual(len(embeddings), 3)
 
+    def test_falls_back_to_free_embedding_model_on_402_and_records_model(self):
+        err = RuntimeError("Insufficient credits")
+        err.status_code = 402
+        self.client.embeddings.create.side_effect = [
+            err,
+            _embedding_response([[0.7, 0.8]]),
+        ]
+
+        with mock.patch(
+            "ai_handler.openrouter.get_session_free_embedding_models",
+            return_value=["nvidia/nemotron-3.5-embed-8b:free"],
+        ):
+            embeddings = self.rag._get_embeddings(["only one"], fail_on_error=True)
+
+        self.assertEqual(embeddings, [[0.7, 0.8]])
+        self.assertEqual(self.rag.last_embedding_model, "nvidia/nemotron-3.5-embed-8b:free")
+
+    def test_skips_fallback_when_allow_fallback_is_false(self):
+        err = RuntimeError("Insufficient credits")
+        err.status_code = 402
+        self.client.embeddings.create.side_effect = err
+
+        with self.assertRaises(RuntimeError):
+            self.rag._get_embeddings(["only one"], fail_on_error=True, allow_fallback=False)
+
+        self.client.embeddings.create.assert_called_once()
+
 
 @unittest.skipIf(DenseRAG is None, f"dense_rag unavailable: {IMPORT_ERROR}")
 class RetrieveTests(unittest.TestCase):

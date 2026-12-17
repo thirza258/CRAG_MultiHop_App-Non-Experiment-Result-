@@ -975,3 +975,35 @@ class ExternalTopKTests(unittest.TestCase):
 
         with _with_params():
             self.assertEqual(searcher.top_k, 5)
+
+
+@unittest.skipIf(ExternalSearcher is None, f"external_search unavailable: {IMPORT_ERROR}")
+class ExternalEmbeddingFallbackTests(unittest.TestCase):
+    def test_falls_back_to_shuffled_free_model_on_402(self):
+        searcher = object.__new__(ExternalSearcher)
+        searcher.embedding_model = "google/gemini-embedding-2-preview"
+
+        err = RuntimeError("Insufficient credits")
+        err.status_code = 402
+
+        fb_resp = mock.Mock()
+        fb_resp.data = [
+            mock.Mock(embedding=[0.4, 0.5], index=1),
+            mock.Mock(embedding=[0.1, 0.2], index=0),
+        ]
+
+        client = mock.Mock()
+        client.embeddings.create.side_effect = [err, fb_resp]
+
+        with mock.patch("corrective.external_search.openrouter_client", return_value=client), \
+                mock.patch(
+                    "ai_handler.openrouter.get_session_free_embedding_models",
+                    return_value=["nvidia/nemotron-3.5-embed-8b:free"],
+                ):
+            vectors = searcher._get_embeddings(["query", "chunk"])
+
+        self.assertEqual(vectors, [[0.1, 0.2], [0.4, 0.5]])
+        self.assertEqual(
+            [c.kwargs["model"] for c in client.embeddings.create.call_args_list],
+            ["google/gemini-embedding-2-preview", "nvidia/nemotron-3.5-embed-8b:free"],
+        )

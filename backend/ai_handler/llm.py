@@ -4,12 +4,20 @@ import logging
 import os
 import random
 import time
-from typing import Any, Optional
+from typing import Optional
 from openai import OpenAI
 
-from ai_handler.openrouter import MissingAPIKeyError, openrouter_client
+from ai_handler.openrouter import (
+    MissingAPIKeyError,
+    is_credit_exhausted_error,
+    openrouter_client,
+)
 from common.runtime import api_keys as api_keys_module
-from common.runtime.context import request_secrets, resolve_llm_model
+from common.runtime.context import (
+    get_or_set_session_free_models,
+    request_secrets,
+    resolve_llm_model,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -18,13 +26,16 @@ _MAX_ATTEMPTS = 3
 FREE_OPENROUTER_MODELS = [
     "openrouter/free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "dots-studio/dots-3-note-preview:free",
-    "recursive/flint-v1.0:free",
-    "liquid/lfm-3-1.7b:free",
-    "baidu/ernie-5.5-flash-preview:free",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "nvidia/nemotron-3.5-lightning:free",
     "google/gemma-4-26b-a4b-it:free",
     "google/gemma-4-31b-it:free",
+    "liquid/lfm-3-1.7b:free",
+    "recursive/flint-v1.1:free",
+    "z-ai/glm-5.3:free",
+    "scaledown/toolcall:free",
+    "scaledown/toolcall-fast:free",
 ]
 
 
@@ -34,39 +45,9 @@ def get_shuffled_free_models() -> list[str]:
     return models
 
 
-def is_credit_exhausted_error(exc_or_status: Any, message: str = "") -> bool:
-    code = None
-    if isinstance(exc_or_status, int):
-        code = exc_or_status
-    else:
-        for attr in ("status_code", "http_status", "code"):
-            val = getattr(exc_or_status, attr, None)
-            if isinstance(val, int):
-                code = val
-                break
-        if code is None and hasattr(exc_or_status, "response"):
-            resp = getattr(exc_or_status, "response", None)
-            code = getattr(resp, "status_code", None)
-
-    msg_str = f"{exc_or_status} {message}".lower()
-    if code == 402:
-        return True
-
-    if "rate limit" in msg_str and not any(k in msg_str for k in ("credit", "payment", "balance")):
-        return False
-
-    credit_keywords = (
-        "402",
-        "credit",
-        "payment required",
-        "run out of credits",
-        "insufficient balance",
-        "insufficient credits",
-        "insufficient_quota",
-        "exceeded your current quota",
-        "out of credit",
-    )
-    return any(kw in msg_str for kw in credit_keywords)
+def get_session_free_models() -> list[str]:
+    """Return free OpenRouter chat models shuffled once per runtime session."""
+    return get_or_set_session_free_models("llm", get_shuffled_free_models)
 
 
 def _chat_with_retry(client: OpenAI, provider: str, model: str, prompt: str, temperature: float) -> str:
@@ -87,7 +68,9 @@ def _chat_with_retry(client: OpenAI, provider: str, model: str, prompt: str, tem
                     "OpenRouter credits exhausted (%s), falling back to shuffled free models",
                     api_keys_module.scrub(str(e), request_secrets()),
                 )
-                for free_model in get_shuffled_free_models():
+                for free_model in get_session_free_models():
+                    if free_model == model:
+                        continue
                     try:
                         logger.info("Retrying with free fallback model: %s", free_model)
                         fb_response = client.chat.completions.create(
@@ -100,7 +83,11 @@ def _chat_with_retry(client: OpenAI, provider: str, model: str, prompt: str, tem
                             logger.info("Fallback succeeded with free model: %s", free_model)
                             return fb_text
                     except Exception as fb_exc:
-                        logger.warning("Free model %s failed: %s", free_model, fb_exc)
+                        logger.warning(
+                            "Free model %s failed: %s",
+                            free_model,
+                            api_keys_module.scrub(str(fb_exc), request_secrets()),
+                        )
                         continue
             # SDK exceptions quote the failing request, which can include the
             # Authorization header — so scrub before this reaches a log file.

@@ -117,12 +117,18 @@ class DocumentChunker:
         if not sentences:
             return[]
 
+        from ai_handler.openrouter import create_embeddings_with_fallback
+
         try:
-            embeddings_resp = self.client.embeddings.create(
-                input=sentences,
-                model=self.embedding_model
+            vecs, _ = create_embeddings_with_fallback(
+                self.client,
+                sentences,
+                self.embedding_model,
+                batch_size=len(sentences),
+                require_full_batch=True,
+                fail_on_error=True,
+                log_prefix="[Chunker]",
             )
-            vecs =[d.embedding for d in embeddings_resp.data]
         except Exception as e:
             # Returning `sentences` here would index the document one sentence
             # per chunk and report success. Semantic chunking is a choice the

@@ -4,13 +4,13 @@ This report covers keys present in the English JSON catalogs only. It does not c
 
 | Locale | Catalog entries translated | Coverage |
 |---|---:|---:|
-| en | 555/555 | 100.0% |
-| zh-CN | 555/555 | 100.0% |
-| ja | 555/555 | 100.0% |
-| hi | 555/555 | 100.0% |
-| id | 555/555 | 100.0% |
-| es | 555/555 | 100.0% |
-| ru | 555/555 | 100.0% |
+| en | 567/567 | 100.0% |
+| zh-CN | 567/567 | 100.0% |
+| ja | 567/567 | 100.0% |
+| hi | 567/567 | 100.0% |
+| id | 567/567 | 100.0% |
+| es | 567/567 | 100.0% |
+| ru | 567/567 | 100.0% |
 
 ## By namespace
 
@@ -30,13 +30,13 @@ This report covers keys present in the English JSON catalogs only. It does not c
 
 | Locale | Translated | Coverage |
 |---|---:|---:|
-| en | 8/8 | 100.0% |
-| zh-CN | 8/8 | 100.0% |
-| ja | 8/8 | 100.0% |
-| hi | 8/8 | 100.0% |
-| id | 8/8 | 100.0% |
-| es | 8/8 | 100.0% |
-| ru | 8/8 | 100.0% |
+| en | 20/20 | 100.0% |
+| zh-CN | 20/20 | 100.0% |
+| ja | 20/20 | 100.0% |
+| hi | 20/20 | 100.0% |
+| id | 20/20 | 100.0% |
+| es | 20/20 | 100.0% |
+| ru | 20/20 | 100.0% |
 
 ### chat
 

@@ -331,5 +331,42 @@ class RuntimeSettingsTests(unittest.TestCase):
         self.assertEqual(pinned.llm_model, "openai/gpt-4o")
 
 
+@unittest.skipIf(rc is None, f"common.runtime.context unavailable: {IMPORT_ERROR}")
+class SessionFreeEmbeddingOrderTests(unittest.TestCase):
+    def test_reuses_same_order_within_a_session_and_reshuffles_next_session(self):
+        orders = [["m1:free", "m2:free"], ["m2:free", "m1:free"]]
+        factory = mock.Mock(side_effect=orders)
+
+        with rc.use_runtime(rc.RuntimeSettings()):
+            first = rc.get_or_set_session_free_embedding_models(factory)
+            second = rc.get_or_set_session_free_embedding_models(factory)
+            with rc.use_runtime(rc.current_runtime().with_embedding_model("x/y")):
+                nested = rc.get_or_set_session_free_embedding_models(factory)
+
+        self.assertEqual(first, ["m1:free", "m2:free"])
+        self.assertEqual(second, ["m1:free", "m2:free"])
+        self.assertEqual(nested, ["m1:free", "m2:free"])
+        self.assertEqual(factory.call_count, 1)
+
+        with rc.use_runtime(rc.RuntimeSettings()):
+            next_session = rc.get_or_set_session_free_embedding_models(factory)
+
+        self.assertEqual(next_session, ["m2:free", "m1:free"])
+        self.assertEqual(factory.call_count, 2)
+
+    def test_outside_session_calls_factory_fresh_every_time(self):
+        factory = mock.Mock(side_effect=[["a:free", "b:free"], ["b:free", "a:free"]])
+
+        self.assertEqual(
+            rc.get_or_set_session_free_embedding_models(factory),
+            ["a:free", "b:free"],
+        )
+        self.assertEqual(
+            rc.get_or_set_session_free_embedding_models(factory),
+            ["b:free", "a:free"],
+        )
+        self.assertEqual(factory.call_count, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

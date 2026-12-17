@@ -104,6 +104,18 @@ class RAGResponse(BaseModel):
         )
 
     @staticmethod
+    def response_409(error: str, data: dict | None = None):
+        return JsonResponse({
+            "status": 409,
+            "message": error,
+            "timestamp": time.time(),
+            "data": data,
+        }
+        , status=409
+        , content_type="application/json"
+        )
+
+    @staticmethod
     def response_201(response: str | dict):
         return JsonResponse({
             "status": 201,

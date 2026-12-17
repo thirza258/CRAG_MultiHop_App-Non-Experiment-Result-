@@ -354,6 +354,35 @@ class SemanticChunkingTests(unittest.TestCase):
         self.assertEqual(self._chunker(client).chunk(""), [])
         self.assertEqual(client.calls, [])
 
+    def test_semantic_chunking_falls_back_to_free_model_on_402(self):
+        calls = []
+
+        def create(input, model):
+            calls.append((list(input), model))
+            if model == "openai/text-embedding-3-small":
+                err = RuntimeError("Insufficient credits")
+                err.status_code = 402
+                raise err
+            return SimpleNamespace(
+                data=[
+                    SimpleNamespace(embedding=vec)
+                    for vec in [[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]]
+                ]
+            )
+
+        client = SimpleNamespace(embeddings=SimpleNamespace(create=create))
+        with mock.patch(
+            "ai_handler.openrouter.get_session_free_embedding_models",
+            return_value=["nvidia/nemotron-3.5-embed-1b:free"],
+        ):
+            chunks = self._chunker(client).chunk(self.TEXT)
+
+        self.assertEqual(chunks, ["Cats purr. Cats nap.", "Bridges span rivers."])
+        self.assertEqual(
+            [model for _, model in calls],
+            ["openai/text-embedding-3-small", "nvidia/nemotron-3.5-embed-1b:free"],
+        )
+
 
 # ──────────────────────────────────────────────────────────────────────
 # emitter/status.py

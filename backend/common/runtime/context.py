@@ -33,7 +33,7 @@ import re
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
-from typing import Any, Dict
+from typing import Any, Callable, Dict, Optional, Sequence
 
 from common.runtime import api_keys as api_keys_module
 
@@ -147,6 +147,10 @@ class RuntimeSettings:
 EMPTY_RUNTIME = RuntimeSettings()
 
 _RUNTIME: ContextVar[RuntimeSettings] = ContextVar("rag_runtime", default=EMPTY_RUNTIME)
+_SESSION_ACTIVE: ContextVar[bool] = ContextVar("rag_session_active", default=False)
+_SESSION_FREE_MODELS: ContextVar[Optional[dict[str, tuple[str, ...]]]] = ContextVar(
+    "rag_session_free_models", default=None
+)
 
 
 def current_runtime() -> RuntimeSettings:
@@ -167,6 +171,14 @@ def use_runtime(settings: RuntimeSettings):
     """
     if not isinstance(settings, RuntimeSettings):
         settings = EMPTY_RUNTIME
+    session_already_active = _SESSION_ACTIVE.get()
+    session_token = _SESSION_ACTIVE.set(True)
+    # Only a top-level runtime entry starts a new session; nested calls (such
+    # as pinning an embedding model mid-index) keep the session's shuffled
+    # fallback order so the whole session stays consistent.
+    models_token = (
+        None if session_already_active else _SESSION_FREE_MODELS.set(None)
+    )
     token = _RUNTIME.set(settings)
     try:
         yield settings
@@ -178,6 +190,43 @@ def use_runtime(settings: RuntimeSettings):
             # block was entered and exited across an await boundary). Clearing
             # is still better than leaving another request's key installed.
             _RUNTIME.set(EMPTY_RUNTIME)
+        try:
+            _SESSION_ACTIVE.reset(session_token)
+        except ValueError:
+            _SESSION_ACTIVE.set(False)
+        if models_token is not None:
+            try:
+                _SESSION_FREE_MODELS.reset(models_token)
+            except ValueError:
+                _SESSION_FREE_MODELS.set(None)
+
+
+def get_or_set_session_free_models(
+    kind: str,
+    factory: Callable[[], Sequence[str]],
+) -> list[str]:
+    """Return the shuffled free model order for ``kind`` in the active session.
+
+    Inside a ``use_runtime`` session, ``factory()`` runs once per ``kind`` on
+    first fallback and the resulting order is reused for the rest of that
+    session, then cleared on exit so the next session shuffles anew. Outside a
+    session, ``factory()`` runs fresh on every call.
+    """
+    if not _SESSION_ACTIVE.get():
+        return list(factory())
+    cached = _SESSION_FREE_MODELS.get() or {}
+    if kind not in cached:
+        chosen = tuple(factory())
+        _SESSION_FREE_MODELS.set({**cached, kind: chosen})
+        return list(chosen)
+    return list(cached[kind])
+
+
+def get_or_set_session_free_embedding_models(
+    factory: Callable[[], Sequence[str]],
+) -> list[str]:
+    """Session-scoped shuffled free embedding models."""
+    return get_or_set_session_free_models("embedding", factory)
 
 
 def pin_embedding_model(model: str) -> RuntimeSettings:

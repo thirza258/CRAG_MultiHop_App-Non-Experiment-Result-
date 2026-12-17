@@ -211,6 +211,10 @@ class AppRAGPipeline():
         )
         user_collection = UserCollection.objects.select_for_update().get(pk=user_collection.pk)
 
+        already_indexed = bool(
+            getattr(user_collection, "chunk_count", 0)
+            and getattr(user_collection, "embedding_model", "")
+        )
         # Fixed before anything is embedded, and recorded afterwards, so the
         # value on the record is always the model that actually produced the
         # vectors — query-time pinning reads it and has to be able to trust it.
@@ -253,7 +257,16 @@ class AppRAGPipeline():
         # request: a Celery worker thread indexes one document after another, and
         # a ContextVar left set would follow it into the next one.
         with use_runtime(current_runtime().with_embedding_model(embedding_model)):
-            embeddings = self.dense_rag._get_embeddings(texts, min(len(texts), 50), fail_on_error=True)
+            embeddings = self.dense_rag._get_embeddings(
+                texts,
+                min(len(texts), 50),
+                fail_on_error=True,
+                allow_fallback=not already_indexed,
+            )
+            if not already_indexed:
+                used_model = getattr(self.dense_rag, "last_embedding_model", None)
+                if isinstance(used_model, str) and used_model:
+                    embedding_model = used_model
 
         # Misaligned embeddings would attach each vector to the wrong chunk, so
         # this is a hard stop rather than a partial insert, even if the provider
